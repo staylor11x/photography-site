@@ -1,0 +1,34 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.pem
+.vscode/
+.idea/
+
+# Dependencies
+node_modules/
+
+# Build / framework output
+dist/
+build/
+out/
+.next/
+.astro/
+.vercel/
+
+# Environment
+.env
+.env*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Test / coverage
+coverage/
