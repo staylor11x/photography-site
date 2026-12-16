@@ -1,0 +1,24 @@
+---
+import CollectionLayout from '../../layouts/CollectionLayout.astro';
+import CollectionImage from '../../components/CollectionImage.astro';
+import { getCollections } from '../../lib/collections';
+
+export function getStaticPaths() {
+  return getCollections().map((collection) => ({
+    params: { slug: collection.slug },
+    props: { collection },
+  }));
+}
+
+const { collection } = Astro.props;
+---
+
+<CollectionLayout collection={collection}>
+  <div class="collection-images">
+    {
+      collection.images.map((image, index) => (
+        <CollectionImage image={image} collectionTitle={collection.title} priority={index === 0} />
+      ))
+    }
+  </div>
+</CollectionLayout>
