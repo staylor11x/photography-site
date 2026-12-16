@@ -1,0 +1,25 @@
+schemaVersion: 1
+title: "Jodipan"
+slug: jodipan
+year: 2026
+orientation: portrait
+cover: "DSC02178.jpg"
+layout: grid
+columns: 2
+images:
+  - file: "DSC02178.jpg"
+  - file: "DSC02185.jpg"
+  - file: "DSC02190.jpg"
+  - file: "DSC02211.jpg"
+  - file: "DSC02219.jpg"
+  - file: "DSC02224.jpg"
+  - file: "DSC02227.jpg"
+  - file: "DSC02231.jpg"
+  - file: "DSC02243.jpg"
+  - file: "DSC02253.jpg"
+  - file: "DSC02255.jpg"
+  - file: "DSC02264.jpg"
+  - file: "DSC02275.jpg"
+  - file: "DSC02277.jpg"
+  - file: "DSC02278.jpg"
+  - file: "DSC02281.jpg"

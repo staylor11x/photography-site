@@ -12,9 +12,10 @@ const { image, collectionTitle, sizes, priority = false } = Astro.props;
 const alt = image.caption ? '' : `${collectionTitle} photograph`;
 const webpSrcset = image.variants.map((variant) => `${variant.webpUrl} ${variant.width}w`).join(', ');
 const jpgSrcset = image.variants.map((variant) => `${variant.jpgUrl} ${variant.width}w`).join(', ');
+const orientation = image.height > image.width ? 'portrait' : 'landscape';
 ---
 
-<figure class="collection-figure">
+<figure class="collection-figure" data-orientation={orientation}>
   <picture>
     <source type="image/webp" srcset={webpSrcset} sizes={sizes} />
     <img

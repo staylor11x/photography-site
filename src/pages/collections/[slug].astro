@@ -16,7 +16,11 @@ const sizes =
     ? '(min-width: 92rem) 92rem, 100vw'
     : collection.layout === 'portrait'
       ? '(min-width: 44rem) 44rem, 100vw'
-      : '(min-width: 68rem) 68rem, 100vw';
+      : collection.layout === 'grid'
+        ? collection.columns === 1
+          ? '100vw'
+          : `(min-width: 56.25rem) ${Math.floor(100 / collection.columns)}vw, (min-width: 37.5rem) 45vw, 100vw`
+        : '(min-width: 68rem) 68rem, 100vw';
 ---
 
 <CollectionLayout collection={collection}>
@@ -33,3 +37,7 @@ const sizes =
     }
   </div>
 </CollectionLayout>
+
+<script>
+  import '../../scripts/collection-grid';
+</script>
