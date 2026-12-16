@@ -6,8 +6,8 @@ orientation: portrait
 description: >
   Small interruptions in the built environment: surfaces, shadows
   and repeated forms found while walking through the city.
-cover: 01.svg
+cover: 01.jpg
 layout: portrait
 images:
-  - file: 01.svg
-  - file: 02.svg
+  - file: 01.jpg
+  - file: 02.jpg

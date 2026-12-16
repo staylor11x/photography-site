@@ -4,7 +4,7 @@ Personal photography website for curated collections.
 
 ## Status
 
-Phase 2 technical foundation. The Astro site, homepage collection index, collection pages, and content validation are implemented with sample content. Image processing and deployment are tracked in issues #3-#4.
+Phase 2 technical foundation. The Astro site, homepage collection index, collection pages, content validation, and responsive sample images are implemented. Deployment is tracked in issue #4.
 
 ## Development
 
@@ -19,7 +19,9 @@ npm run preview
 
 - `src/` — Astro layouts, components, pages, and styles.
 - `content/collections/` — collection metadata in YAML.
-- `public/images/` — website-ready image assets.
+- `sample-images/` — small placeholder source images used for the demo.
+- `scripts/process_images.py` — local image derivative and manifest generator.
+- `public/images/` — website-ready image assets and collection manifests.
 - `docs/` — design specifications and repository templates.
 - `.github/` — agent definitions and repository instructions.
 
@@ -43,13 +45,56 @@ Optional fields:
 - `orientation` — `landscape` or `portrait`; defaults to `landscape`.
 - `theme.background` and `theme.foreground` — 3-, 6-, or 8-digit hex colours.
 
-Cover and image paths resolve relative to `/images/<slug>/` unless the value starts with `/`.
+Cover and image `file` values reference keys in the collection's image manifest, such as `01.jpg`.
 
 Theme colours default to the Phase 1 off-white palette. The `dark` layout defaults to a dark background with light text. An explicit collection theme overrides those defaults.
 
-Build-time validation checks the YAML schema, required fields, duplicate slugs, layout values, colour values, and cover/image file references.
+Build-time validation checks the YAML schema, required fields, duplicate slugs, layout values, colour values, image manifests, and cover/image variant references.
 
-Sample collections currently use placeholder SVGs. Real photographs and responsive WebP/AVIF derivatives are added in later Phase 2 work.
+Sample collections use placeholder images processed into responsive derivatives.
+
+## Image processing
+
+Requires Python 3.11+ and Pillow 10.1.0. Install the documented dependency with:
+
+```bash
+python -m pip install -r scripts/requirements.txt
+```
+
+Run the processor with an input folder and collection slug:
+
+```bash
+python scripts/process_images.py sample-images/coastal-light coastal-light
+```
+
+Input images are read from the given folder:
+
+```text
+sample-images/coastal-light/
+  01.jpg
+  02.jpg
+```
+
+The script writes WebP and JPEG derivatives with long edges of 600, 1600, and 2400 pixels, preserving aspect ratio without cropping. It strips EXIF/GPS and other source metadata, and writes a manifest consumed by the site:
+
+```text
+public/images/coastal-light/
+  01-600.webp
+  01-600.jpg
+  01-1600.webp
+  01-1600.jpg
+  01-2400.webp
+  01-2400.jpg
+  02-600.webp
+  02-600.jpg
+  02-1600.webp
+  02-1600.jpg
+  02-2400.webp
+  02-2400.jpg
+  manifest.json
+```
+
+The site renders `<picture>` elements with WebP and JPEG `srcset` candidates, `sizes` hints, and manifest width/height values to prevent layout shift. The first visible collection image is eager-loaded; lower images are lazy-loaded.
 
 ## Notes
 

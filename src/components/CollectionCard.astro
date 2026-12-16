@@ -8,24 +8,33 @@ interface Props {
 
 const { collection, priority = false } = Astro.props;
 const isLandscape = collection.orientation === 'landscape';
-const width = isLandscape ? 1200 : 800;
-const height = isLandscape ? 800 : 1200;
+const sizes = isLandscape
+  ? '(min-width: 37.5rem) 50vw, 100vw'
+  : '(min-width: 56.25rem) 33vw, (min-width: 37.5rem) 50vw, 100vw';
+const webpSrcset = collection.coverImage.variants
+  .map((variant) => `${variant.webpUrl} ${variant.width}w`)
+  .join(', ');
+const jpgSrcset = collection.coverImage.variants
+  .map((variant) => `${variant.jpgUrl} ${variant.width}w`)
+  .join(', ');
 ---
 
-<a
-  class="collection-card"
-  href={`/collections/${collection.slug}/`}
-  data-orientation={collection.orientation}
->
+<a class="collection-card" href={`/collections/${collection.slug}/`} data-orientation={collection.orientation}>
   <div class="collection-cover">
-    <img
-      src={collection.coverUrl}
-      alt=""
-      width={width}
-      height={height}
-      loading={priority ? 'eager' : 'lazy'}
-      decoding="async"
-    />
+    <picture>
+      <source type="image/webp" srcset={webpSrcset} sizes={sizes} />
+      <img
+        src={collection.coverImage.src}
+        srcset={jpgSrcset}
+        sizes={sizes}
+        width={collection.coverImage.width}
+        height={collection.coverImage.height}
+        alt=""
+        loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchpriority={priority ? 'high' : undefined}
+      />
+    </picture>
   </div>
   <div class="collection-meta">
     <h2 class="collection-title">{collection.title}</h2>

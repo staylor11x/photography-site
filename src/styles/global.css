@@ -130,6 +130,11 @@ a {
   aspect-ratio: 2 / 3;
 }
 
+.collection-cover picture,
+.collection-figure picture {
+  display: block;
+}
+
 .collection-cover img {
   width: 100%;
   height: 100%;
