@@ -15,6 +15,7 @@ out/
 .next/
 .astro/
 .vercel/
+.firebase/
 
 # Environment
 .env
