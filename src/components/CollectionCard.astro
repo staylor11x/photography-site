@@ -12,7 +12,11 @@ const width = isLandscape ? 1200 : 800;
 const height = isLandscape ? 800 : 1200;
 ---
 
-<article class="collection-card" data-orientation={collection.orientation}>
+<a
+  class="collection-card"
+  href={`/collections/${collection.slug}/`}
+  data-orientation={collection.orientation}
+>
   <div class="collection-cover">
     <img
       src={collection.coverUrl}
@@ -27,4 +31,4 @@ const height = isLandscape ? 800 : 1200;
     <h2 class="collection-title">{collection.title}</h2>
     <span class="collection-year">{collection.year}</span>
   </div>
-</article>
+</a>

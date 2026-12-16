@@ -10,7 +10,7 @@ cover: 01.svg
 theme:
   background: "#171717"
   foreground: "#F3F1EB"
-layout: standard
+layout: dark
 images:
   - file: 01.svg
   - file: 02.svg

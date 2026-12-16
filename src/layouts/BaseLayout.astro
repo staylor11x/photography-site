@@ -4,11 +4,13 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  themeColor?: string;
 }
 
 const {
   title,
   description = 'A quiet archive of selected photographic collections.',
+  themeColor = '#F3F1EB',
 } = Astro.props;
 ---
 
@@ -19,7 +21,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#F3F1EB" />
+    <meta name="theme-color" content={themeColor} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

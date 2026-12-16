@@ -1,0 +1,17 @@
+---
+import type { CollectionImage as CollectionImageData } from '../lib/collections';
+
+interface Props {
+  image: CollectionImageData;
+  collectionTitle: string;
+  priority?: boolean;
+}
+
+const { image, collectionTitle, priority = false } = Astro.props;
+const alt = image.caption ? '' : `${collectionTitle} photograph`;
+---
+
+<figure class="collection-figure">
+  <img src={image.src} alt={alt} loading={priority ? 'eager' : 'lazy'} decoding="async" />
+  {image.caption && <figcaption>{image.caption}</figcaption>}
+</figure>

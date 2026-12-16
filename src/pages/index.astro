@@ -2,9 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import CollectionCard from '../components/CollectionCard.astro';
-import { getCollections } from '../lib/collections';
+import { getCollectionSummaries } from '../lib/collections';
 
-const collections = getCollections();
+const collections = getCollectionSummaries();
 ---
 
 <BaseLayout title="Photography">

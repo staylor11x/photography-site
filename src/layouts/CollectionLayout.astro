@@ -1,0 +1,34 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import type { Collection } from '../lib/collections';
+
+interface Props {
+  collection: Collection;
+}
+
+const { collection } = Astro.props;
+const pageTitle = `${collection.title} — Photography`;
+const pageDescription = collection.description ?? `Photographs from ${collection.title}.`;
+---
+
+<BaseLayout title={pageTitle} description={pageDescription} themeColor={collection.theme.background}>
+  <div
+    class="collection-page"
+    data-layout={collection.layout}
+    style={`--collection-background: ${collection.theme.background}; --collection-foreground: ${collection.theme.foreground};`}
+  >
+    <Header />
+    <main class="collection-main">
+      <a class="collection-back" href="/">Back to archive</a>
+      <header class="collection-header">
+        <div class="collection-heading">
+          <h1 class="collection-page-title">{collection.title}</h1>
+          <span class="collection-page-year">{collection.year}</span>
+        </div>
+        {collection.description && <p class="collection-description">{collection.description}</p>}
+      </header>
+      <slot />
+    </main>
+  </div>
+</BaseLayout>
