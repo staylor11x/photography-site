@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'astro/zod';
+import { withBase } from './url';
 
 export type CollectionLayout = 'standard' | 'wide' | 'portrait' | 'dark' | 'grid';
 export type CollectionOrientation = 'landscape' | 'portrait';
@@ -136,14 +137,14 @@ function isFile(filePath: string): boolean {
 }
 
 function resolveAsset(slug: string, value: string): ResolvedAsset {
-  const url = value.startsWith('/') ? value : `/images/${slug}/${value}`;
-  const filePath = resolve(publicRoot, `.${url}`);
+  const assetPath = value.startsWith('/') ? value : `/images/${slug}/${value}`;
+  const filePath = resolve(publicRoot, `.${assetPath}`);
 
   if (filePath !== publicRoot && !filePath.startsWith(`${publicRoot}${sep}`)) {
-    throw new Error(`asset path escapes public/: ${url}`);
+    throw new Error(`asset path escapes public/: ${assetPath}`);
   }
 
-  return { filePath, url };
+  return { filePath, url: withBase(assetPath) };
 }
 
 function formatError(error: unknown): string {
@@ -162,8 +163,9 @@ function sortCollections(collections: Collection[]): Collection[] {
 }
 
 function readManifest(slug: string, collectionFile: string, errors: string[]): ImageManifest | undefined {
-  const manifestFile = `/images/${slug}/manifest.json`;
-  const manifestPath = resolveAsset(slug, 'manifest.json').filePath;
+  const manifest = resolveAsset(slug, 'manifest.json');
+  const manifestFile = manifest.url;
+  const manifestPath = manifest.filePath;
 
   if (!isFile(manifestPath)) {
     errors.push(`${collectionFile}: image manifest not found: ${manifestFile}`);

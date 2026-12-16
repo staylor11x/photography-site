@@ -2,6 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import Header from '../components/Header.astro';
 import type { Collection } from '../lib/collections';
+import { withBase } from '../lib/url';
 
 interface Props {
   collection: Collection;
@@ -21,7 +22,7 @@ const pageDescription = collection.description ?? `Photographs from ${collection
   >
     <Header />
     <main class="collection-main">
-      <a class="collection-back" href="/">Back to archive</a>
+      <a class="collection-back" href={withBase('/')}>Back to archive</a>
       <header class="collection-header">
         <div class="collection-heading">
           <h1 class="collection-page-title">{collection.title}</h1>
