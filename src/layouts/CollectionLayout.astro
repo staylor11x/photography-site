@@ -16,7 +16,8 @@ const pageDescription = collection.description ?? `Photographs from ${collection
   <div
     class="collection-page"
     data-layout={collection.layout}
-    style={`--collection-background: ${collection.theme.background}; --collection-foreground: ${collection.theme.foreground};`}
+    data-columns={collection.columns}
+    style={`--collection-background: ${collection.theme.background}; --collection-foreground: ${collection.theme.foreground}; --collection-columns: ${collection.columns};`}
   >
     <Header />
     <main class="collection-main">

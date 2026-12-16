@@ -3,7 +3,7 @@ import { join, resolve, sep } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'astro/zod';
 
-export type CollectionLayout = 'standard' | 'wide' | 'portrait' | 'dark';
+export type CollectionLayout = 'standard' | 'wide' | 'portrait' | 'dark' | 'grid';
 export type CollectionOrientation = 'landscape' | 'portrait';
 
 export interface CollectionTheme {
@@ -41,6 +41,7 @@ export interface Collection {
   coverImage: ResponsiveImage;
   theme: CollectionTheme;
   layout: CollectionLayout;
+  columns: number;
   images: CollectionImage[];
 }
 
@@ -74,7 +75,8 @@ const collectionSchema = z.object({
       foreground: hexColour.optional(),
     })
     .optional(),
-  layout: z.enum(['standard', 'wide', 'portrait', 'dark']),
+  layout: z.enum(['standard', 'wide', 'portrait', 'dark', 'grid']),
+  columns: z.number().int().min(1).max(4).optional(),
   images: z
     .array(
       z.object({
@@ -111,6 +113,7 @@ const defaultThemes: Record<CollectionLayout, CollectionTheme> = {
   wide: { background: '#F3F1EB', foreground: '#292929' },
   portrait: { background: '#F3F1EB', foreground: '#292929' },
   dark: { background: '#171717', foreground: '#F3F1EB' },
+  grid: { background: '#F3F1EB', foreground: '#292929' },
 };
 
 interface ResolvedAsset {
@@ -294,6 +297,7 @@ export function getCollections(): Collection[] {
     collections.push({
       ...input,
       orientation: input.orientation ?? 'landscape',
+      columns: input.columns ?? 3,
       coverImage,
       theme: {
         background: input.theme?.background ?? defaults.background,

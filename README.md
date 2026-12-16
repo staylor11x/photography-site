@@ -4,7 +4,7 @@ Personal photography website for curated collections.
 
 ## Status
 
-Phase 2 technical foundation. The Astro site, homepage collection index, collection pages, content validation, responsive sample images, Firebase Hosting configuration, and GitHub Actions deployment workflow are implemented. Actual Firebase connection and first deployment require the manual setup steps in `docs/deployment.md`.
+Phase 2 technical foundation is complete. The Astro site, homepage collection index, collection pages, content validation, responsive sample images, Firebase Hosting configuration, and GitHub Actions deployment workflow are implemented. Phase 3 is adding the first real collection through the local publishing workflow; see `docs/curating-a-collection.md`. Actual Firebase connection and first deployment require the manual setup steps in `docs/deployment.md`.
 
 ## Development
 
@@ -22,7 +22,8 @@ npm run preview
 - `src/` — Astro layouts, components, pages, and styles.
 - `content/collections/` — collection metadata in YAML.
 - `sample-images/` — small placeholder source images used for the demo.
-- `scripts/process_images.py` — local image derivative and manifest generator.
+- `scripts/process_images.py` — local image derivative, manifest, and starter collection YAML generator.
+- `publishing/` — local, Git-ignored source exports used as image-processing input.
 - `public/images/` — website-ready image assets and collection manifests.
 - `firebase.json` — Firebase Hosting configuration for the `dist/` output.
 - `.firebaserc` — safe placeholder for local Firebase project selection.
@@ -40,16 +41,19 @@ Required fields:
 - `slug` — lowercase letters, numbers, and hyphens.
 - `year`
 - `cover`
-- `layout` — `standard`, `wide`, `portrait`, or `dark`.
+- `layout` — `standard`, `wide`, `portrait`, `dark`, or `grid`.
 - `images` — one or more entries with a `file` and optional `caption`.
 
 Optional fields:
 
 - `description`
 - `orientation` — `landscape` or `portrait`; defaults to `landscape`.
+- `columns` — desktop column count for the `grid` layout: `1`, `2`, `3`, or `4`; defaults to `3`.
 - `theme.background` and `theme.foreground` — 3-, 6-, or 8-digit hex colours.
 
 Cover and image `file` values reference keys in the collection's image manifest, such as `01.jpg`.
+
+Layout presets control the collection page: `standard` uses the default single column, `wide` allows a wider single column, `portrait` uses a narrower single column, `grid` uses the configured desktop column count (`columns`, 1–4) in a flowing masonry layout, collapsing to at most two columns on tablets and one on mobile, and `dark` keeps the standard width with a dark theme. Portrait images in one- or two-column grids are capped in height so more of the frame fits on screen.
 
 Theme colours default to the Phase 1 off-white palette. The `dark` layout defaults to a dark background with light text. An explicit collection theme overrides those defaults.
 
@@ -79,6 +83,10 @@ sample-images/coastal-light/
   02.jpg
 ```
 
+The script also generates a starter `content/collections/<slug>.yaml` with all source images in filename order, the first image as cover, and the current year. Edit the generated title, year, layout, description, and captions as needed. Existing YAML is left unchanged unless `--overwrite-yaml` is passed.
+
+Useful options include `--title`, `--year`, `--layout`, `--columns`, `--orientation`, `--description`, `--cover`, and `--no-yaml`.
+
 The script writes WebP and JPEG derivatives with long edges of 600, 1600, and 2400 pixels, preserving aspect ratio without cropping. It strips EXIF/GPS and other source metadata, and writes a manifest consumed by the site:
 
 ```text
@@ -99,6 +107,8 @@ public/images/coastal-light/
 ```
 
 The site renders `<picture>` elements with WebP and JPEG `srcset` candidates, `sizes` hints, and manifest width/height values to prevent layout shift. The first visible collection image is eager-loaded; lower images are lazy-loaded.
+
+For the complete process from selecting photographs through local preview and Git, see `docs/curating-a-collection.md`.
 
 ## Deployment
 

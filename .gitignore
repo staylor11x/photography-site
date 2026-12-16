@@ -8,6 +8,9 @@ Thumbs.db
 # Dependencies
 node_modules/
 
+# Local publishing inputs
+publishing/
+
 # Build / framework output
 dist/
 build/
