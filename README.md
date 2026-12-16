@@ -17,6 +17,8 @@ npm run build
 npm run preview
 ```
 
+The site is served under the `/photography/` base path in development, preview, and production. Open `http://localhost:4321/photography/` (or the URL printed by Astro if it uses a different port).
+
 ## Repository structure
 
 - `src/` — Astro layouts, components, pages, and styles.
@@ -32,7 +34,7 @@ npm run preview
 
 ## Collections
 
-Each collection is defined by one YAML file in `content/collections/`. Collection pages are generated at `/collections/<slug>/`.
+Each collection is defined by one YAML file in `content/collections/`. Collection pages are generated at `/photography/collections/<slug>/`.
 
 Required fields:
 

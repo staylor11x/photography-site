@@ -50,7 +50,7 @@ The slug controls the output folder and the collection URL:
 
 ```text
 public/images/<slug>/
-/collections/<slug>/
+/photography/collections/<slug>/
 ```
 
 ## 2. Select and export the photographs
@@ -290,10 +290,12 @@ Start the development server:
 npm run dev
 ```
 
+Open `http://localhost:4321/photography/` (or the URL printed by Astro if it uses a different port).
+
 Check:
 
 - The collection appears on the homepage with the intended cover.
-- `/collections/<slug>/` shows the images in YAML order.
+- `/photography/collections/<slug>/` shows the images in YAML order.
 - Captions appear on the intended images.
 - The layout preset and theme look correct.
 - Images are sharp and correctly sized.
@@ -306,6 +308,8 @@ To check the production build locally:
 npm run build
 npm run preview
 ```
+
+Preview also uses the `/photography/` base path; open `http://localhost:4321/photography/`.
 
 ## 7. Commit and open a pull request
 

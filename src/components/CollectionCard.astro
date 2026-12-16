@@ -1,5 +1,6 @@
 ---
 import type { CollectionSummary } from '../lib/collections';
+import { withBase } from '../lib/url';
 
 interface Props {
   collection: CollectionSummary;
@@ -19,7 +20,7 @@ const jpgSrcset = collection.coverImage.variants
   .join(', ');
 ---
 
-<a class="collection-card" href={`/collections/${collection.slug}/`} data-orientation={collection.orientation}>
+<a class="collection-card" href={withBase(`/collections/${collection.slug}/`)} data-orientation={collection.orientation}>
   <div class="collection-cover">
     <picture>
       <source type="image/webp" srcset={webpSrcset} sizes={sizes} />
