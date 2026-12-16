@@ -4,9 +4,11 @@ Personal photography website for curated collections.
 
 ## Status
 
-Phase 2 technical foundation. The Astro site, homepage collection index, collection pages, content validation, and responsive sample images are implemented. Deployment is tracked in issue #4.
+Phase 2 technical foundation. The Astro site, homepage collection index, collection pages, content validation, responsive sample images, Firebase Hosting configuration, and GitHub Actions deployment workflow are implemented. Actual Firebase connection and first deployment require the manual setup steps in `docs/deployment.md`.
 
 ## Development
+
+Requires Node.js 22.23.4 or newer.
 
 ```bash
 npm install
@@ -22,8 +24,10 @@ npm run preview
 - `sample-images/` — small placeholder source images used for the demo.
 - `scripts/process_images.py` — local image derivative and manifest generator.
 - `public/images/` — website-ready image assets and collection manifests.
-- `docs/` — design specifications and repository templates.
-- `.github/` — agent definitions and repository instructions.
+- `firebase.json` — Firebase Hosting configuration for the `dist/` output.
+- `.firebaserc` — safe placeholder for local Firebase project selection.
+- `docs/` — design specifications, deployment setup, and repository templates.
+- `.github/` — agent definitions, instructions, and CI workflows.
 
 ## Collections
 
@@ -95,6 +99,14 @@ public/images/coastal-light/
 ```
 
 The site renders `<picture>` elements with WebP and JPEG `srcset` candidates, `sizes` hints, and manifest width/height values to prevent layout shift. The first visible collection image is eager-loaded; lower images are lazy-loaded.
+
+## Deployment
+
+The site builds to `dist/` and deploys to Firebase Hosting through GitHub Actions. The workflow validates content and builds on pull requests and `main` pushes, deploys `main` to the live channel when `FIREBASE_DEPLOY_ENABLED` is `true`, and deploys PR preview channels when `FIREBASE_PREVIEW_ENABLED` is `true`.
+
+Required GitHub Actions secret: `FIREBASE_SERVICE_ACCOUNT`. Required variable: `FIREBASE_PROJECT_ID`. See `docs/deployment.md` for one-time Firebase setup, service account roles, preview channels, custom-domain notes, cost/quota checks, and manual deploy commands.
+
+Images are deployed as static Firebase Hosting assets in this version. No Firebase Storage bucket or upload workflow is configured.
 
 ## Notes
 
