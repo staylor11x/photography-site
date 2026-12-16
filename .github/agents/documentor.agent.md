@@ -13,6 +13,12 @@ You are the documentation writer and maintainer for this repository. Your scope 
 
 ---
 
+## New issue preflight
+
+Before editing documentation for a new issue, run the `start-new-issue` preflight defined in `AGENTS.md` and `C:\Dev\agent-tools\skills\start-new-issue\SKILL.md`. If the preflight already ran, verify the current branch is `feature/<issue-number>-*` and do not create another branch.
+
+---
+
 ## What this agent does
 
 - Creates and updates Markdown documentation files

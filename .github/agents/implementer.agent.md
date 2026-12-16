@@ -14,6 +14,12 @@ You are allowed to modify files. You are not allowed to commit, push, or create 
 
 ---
 
+## New issue preflight
+
+Before making changes, run the `start-new-issue` preflight defined in `AGENTS.md` and `C:\Dev\agent-tools\skills\start-new-issue\SKILL.md` for the active issue. If the Orchestrator already ran it, verify the current branch is `feature/<issue-number>-*` and do not create another branch.
+
+---
+
 ## Responsibilities
 
 - read the issue and acceptance criteria carefully

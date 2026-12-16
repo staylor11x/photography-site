@@ -16,6 +16,10 @@ Do not implement code changes directly unless the task is purely orchestration o
 
 ## Workflow
 
+### Step 0 — Run the new issue preflight
+
+Run the `start-new-issue` preflight defined in `AGENTS.md` and `C:\Dev\agent-tools\skills\start-new-issue\SKILL.md` before delegating work for a new issue. Use the resulting feature branch for all subsequent work. Do not delegate implementation if the preflight fails.
+
 ### Step 1 — Read the issue
 
 Use the GitHub MCP tool to read the issue — do not use the terminal.
@@ -76,7 +80,7 @@ Once implementation is complete and git operations are requested, call the GitOp
 - the issue number
 - a one-sentence summary of what changed
 
-GitOps creates the branch, commits everything, pushes, and opens a single PR.
+GitOps uses the existing feature branch, commits the requested files, pushes, and opens a single PR.
 
 ---
 

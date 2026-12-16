@@ -88,7 +88,7 @@ If a PR template exists, use it. If not, create a concise PR body with these sec
 
 1. Run `git status` to confirm which files are modified
 2. Generate the branch name from the issue number and summary
-3. If not already on that branch: `git checkout -b <branch>` (or `git checkout <branch>` if it exists)
+3. If the issue preflight already created a `feature/<issue-number>-<slug>` branch, keep using it. Otherwise, if not already on the target branch: `git checkout -b <branch>` (or `git checkout <branch>` if it exists)
 4. Stage only the specified files: `git add <file1> <file2> ...`
 5. Commit with the formatted message: `git commit -m "<message>"`
 6. Push: `git push -u origin <branch>`

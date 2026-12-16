@@ -35,6 +35,7 @@ description: "General repository guidance for the photography site project. Appl
 ## Repo workflow
 
 - Work from the active GitHub issue when one exists.
+- Before starting a new issue, run the `start-new-issue` preflight required by `AGENTS.md`.
 - Keep changes scoped to the issue being worked.
 - Update documentation when a decision or workflow meaningfully changes.
 - Do not invent repository scripts, templates, or conventions that do not exist unless the task explicitly includes creating them.
