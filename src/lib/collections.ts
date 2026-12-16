@@ -11,10 +11,23 @@ export interface CollectionTheme {
   foreground: string;
 }
 
-export interface CollectionImage {
+export interface ResponsiveImageVariant {
+  width: number;
+  height: number;
+  webpUrl: string;
+  jpgUrl: string;
+}
+
+export interface ResponsiveImage {
   file: string;
-  caption?: string;
   src: string;
+  width: number;
+  height: number;
+  variants: ResponsiveImageVariant[];
+}
+
+export interface CollectionImage extends ResponsiveImage {
+  caption?: string;
 }
 
 export interface Collection {
@@ -25,7 +38,7 @@ export interface Collection {
   description?: string;
   orientation: CollectionOrientation;
   cover: string;
-  coverUrl: string;
+  coverImage: ResponsiveImage;
   theme: CollectionTheme;
   layout: CollectionLayout;
   images: CollectionImage[];
@@ -36,7 +49,7 @@ export interface CollectionSummary {
   slug: string;
   year: number;
   orientation: CollectionOrientation;
-  coverUrl: string;
+  coverImage: ResponsiveImage;
 }
 
 const collectionsDirectory = join(process.cwd(), 'content', 'collections');
@@ -71,6 +84,27 @@ const collectionSchema = z.object({
     )
     .min(1),
 });
+
+const manifestVariantSchema = z.object({
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  webp: z.string().trim().min(1),
+  jpg: z.string().trim().min(1),
+});
+
+const manifestImageSchema = z.object({
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  variants: z.array(manifestVariantSchema).min(1),
+});
+
+const manifestSchema = z.object({
+  schemaVersion: z.literal(1),
+  collection: z.string().trim().min(1),
+  images: z.record(z.string(), manifestImageSchema),
+});
+
+type ImageManifest = z.infer<typeof manifestSchema>;
 
 const defaultThemes: Record<CollectionLayout, CollectionTheme> = {
   standard: { background: '#F3F1EB', foreground: '#292929' },
@@ -124,6 +158,82 @@ function sortCollections(collections: Collection[]): Collection[] {
   return collections.sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
 }
 
+function readManifest(slug: string, collectionFile: string, errors: string[]): ImageManifest | undefined {
+  const manifestFile = `/images/${slug}/manifest.json`;
+  const manifestPath = resolveAsset(slug, 'manifest.json').filePath;
+
+  if (!isFile(manifestPath)) {
+    errors.push(`${collectionFile}: image manifest not found: ${manifestFile}`);
+    return undefined;
+  }
+
+  let source: unknown;
+  try {
+    source = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  } catch (error) {
+    errors.push(`${collectionFile}: invalid image manifest: ${formatError(error)}`);
+    return undefined;
+  }
+
+  const parsed = manifestSchema.safeParse(source);
+  if (!parsed.success) {
+    errors.push(...formatSchemaError(manifestFile, parsed.error));
+    return undefined;
+  }
+
+  if (parsed.data.collection !== slug) {
+    errors.push(`${collectionFile}: image manifest collection must be "${slug}"`);
+  }
+
+  return parsed.data;
+}
+
+function resolveManifestImage(
+  collectionFile: string,
+  slug: string,
+  manifest: ImageManifest,
+  file: string,
+  field: string,
+  errors: string[],
+): ResponsiveImage | undefined {
+  const entry = manifest.images[file];
+  if (!entry) {
+    errors.push(`${collectionFile}: ${field}: image not found in manifest: ${file}`);
+    return undefined;
+  }
+
+  const variants: ResponsiveImageVariant[] = [];
+  for (const variant of entry.variants) {
+    try {
+      const webp = resolveAsset(slug, variant.webp);
+      const jpg = resolveAsset(slug, variant.jpg);
+      if (!isFile(webp.filePath)) {
+        errors.push(`${collectionFile}: ${field}: missing WebP variant: ${webp.url}`);
+      }
+      if (!isFile(jpg.filePath)) {
+        errors.push(`${collectionFile}: ${field}: missing JPEG variant: ${jpg.url}`);
+      }
+      variants.push({
+        width: variant.width,
+        height: variant.height,
+        webpUrl: webp.url,
+        jpgUrl: jpg.url,
+      });
+    } catch (error) {
+      errors.push(`${collectionFile}: ${field}: ${formatError(error)}`);
+    }
+  }
+
+  const fallback = variants[variants.length - 1];
+  return {
+    file,
+    src: fallback?.jpgUrl ?? '',
+    width: entry.width,
+    height: entry.height,
+    variants,
+  };
+}
+
 export function getCollections(): Collection[] {
   const errors: string[] = [];
   const collections: Collection[] = [];
@@ -154,34 +264,37 @@ export function getCollections(): Collection[] {
       slugs.set(input.slug, file);
     }
 
-    let cover: ResolvedAsset | undefined;
-    try {
-      cover = resolveAsset(input.slug, input.cover);
-      if (!isFile(cover.filePath)) {
-        errors.push(`${file}: cover image not found: ${cover.url}`);
-      }
-    } catch (error) {
-      errors.push(`${file}: cover: ${formatError(error)}`);
+    const manifest = readManifest(input.slug, file, errors);
+    if (!manifest) {
+      continue;
     }
 
+    const coverImage =
+      resolveManifestImage(file, input.slug, manifest, input.cover, 'cover', errors) ?? {
+        file: input.cover,
+        src: '',
+        width: 0,
+        height: 0,
+        variants: [],
+      };
+
     const images = input.images.map((image, index) => {
-      try {
-        const asset = resolveAsset(input.slug, image.file);
-        if (!isFile(asset.filePath)) {
-          errors.push(`${file}: images[${index}].file: image not found: ${asset.url}`);
-        }
-        return { ...image, src: asset.url };
-      } catch (error) {
-        errors.push(`${file}: images[${index}].file: ${formatError(error)}`);
-        return { ...image, src: '' };
-      }
+      const resolved = resolveManifestImage(
+        file,
+        input.slug,
+        manifest,
+        image.file,
+        `images[${index}].file`,
+        errors,
+      );
+      return resolved ? { ...image, ...resolved } : { ...image, src: '', width: 0, height: 0, variants: [] };
     });
 
     const defaults = defaultThemes[input.layout];
     collections.push({
       ...input,
       orientation: input.orientation ?? 'landscape',
-      coverUrl: cover?.url ?? '',
+      coverImage,
       theme: {
         background: input.theme?.background ?? defaults.background,
         foreground: input.theme?.foreground ?? defaults.foreground,
@@ -203,6 +316,6 @@ export function getCollectionSummaries(): CollectionSummary[] {
     slug: collection.slug,
     year: collection.year,
     orientation: collection.orientation,
-    coverUrl: collection.coverUrl,
+    coverImage: collection.coverImage,
   }));
 }

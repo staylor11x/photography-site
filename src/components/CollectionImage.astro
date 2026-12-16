@@ -4,14 +4,30 @@ import type { CollectionImage as CollectionImageData } from '../lib/collections'
 interface Props {
   image: CollectionImageData;
   collectionTitle: string;
+  sizes: string;
   priority?: boolean;
 }
 
-const { image, collectionTitle, priority = false } = Astro.props;
+const { image, collectionTitle, sizes, priority = false } = Astro.props;
 const alt = image.caption ? '' : `${collectionTitle} photograph`;
+const webpSrcset = image.variants.map((variant) => `${variant.webpUrl} ${variant.width}w`).join(', ');
+const jpgSrcset = image.variants.map((variant) => `${variant.jpgUrl} ${variant.width}w`).join(', ');
 ---
 
 <figure class="collection-figure">
-  <img src={image.src} alt={alt} loading={priority ? 'eager' : 'lazy'} decoding="async" />
+  <picture>
+    <source type="image/webp" srcset={webpSrcset} sizes={sizes} />
+    <img
+      src={image.src}
+      srcset={jpgSrcset}
+      sizes={sizes}
+      width={image.width}
+      height={image.height}
+      alt={alt}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchpriority={priority ? 'high' : undefined}
+    />
+  </picture>
   {image.caption && <figcaption>{image.caption}</figcaption>}
 </figure>

@@ -6,9 +6,9 @@ orientation: landscape
 description: >
   A study of low winter light along the coast, where the horizon
   softens and the land holds the last of the day.
-cover: 01.svg
+cover: 01.jpg
 layout: wide
 images:
-  - file: 01.svg
-  - file: 02.svg
+  - file: 01.jpg
+  - file: 02.jpg
     caption: Low tide, late afternoon.

@@ -11,13 +11,24 @@ export function getStaticPaths() {
 }
 
 const { collection } = Astro.props;
+const sizes =
+  collection.layout === 'wide'
+    ? '(min-width: 92rem) 92rem, 100vw'
+    : collection.layout === 'portrait'
+      ? '(min-width: 44rem) 44rem, 100vw'
+      : '(min-width: 68rem) 68rem, 100vw';
 ---
 
 <CollectionLayout collection={collection}>
   <div class="collection-images">
     {
       collection.images.map((image, index) => (
-        <CollectionImage image={image} collectionTitle={collection.title} priority={index === 0} />
+        <CollectionImage
+          image={image}
+          collectionTitle={collection.title}
+          sizes={sizes}
+          priority={index === 0}
+        />
       ))
     }
   </div>

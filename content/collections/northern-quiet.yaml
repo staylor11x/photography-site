@@ -6,8 +6,8 @@ orientation: landscape
 description: >
   Wide, still landscapes made in the north, with an emphasis on
   distance, weather and the space between things.
-cover: 01.svg
+cover: 01.jpg
 layout: standard
 images:
-  - file: 01.svg
-  - file: 02.svg
+  - file: 01.jpg
+  - file: 02.jpg
