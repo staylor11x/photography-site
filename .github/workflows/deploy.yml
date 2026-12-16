@@ -1,4 +1,4 @@
-name: Build and deploy to Firebase Hosting
+name: Build and deploy to Google Cloud Storage
 
 on:
   push:
@@ -6,6 +6,12 @@ on:
       - main
   pull_request:
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Show planned changes under the photography prefix without uploading
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -46,36 +52,11 @@ jobs:
     if: >-
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
       github.ref == 'refs/heads/main' &&
-      vars.FIREBASE_DEPLOY_ENABLED == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Download build output
-        uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: dist
-
-      - name: Deploy to Firebase Hosting live channel
-        uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
-          channelId: live
-
-  preview:
-    needs: build
-    if: >-
-      github.event_name == 'pull_request' &&
-      vars.FIREBASE_PREVIEW_ENABLED == 'true' &&
-      github.event.pull_request.head.repo.full_name == github.repository
+      (vars.GCS_DEPLOY_ENABLED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == true))
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      checks: write
-      pull-requests: write
+      id-token: write
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -86,10 +67,57 @@ jobs:
           name: dist
           path: dist
 
-      - name: Deploy to Firebase Hosting preview channel
-        uses: FirebaseExtended/action-hosting-deploy@v0
+      - name: Validate deployment configuration
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_WORKLOAD_IDENTITY_PROVIDER: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          GCP_SERVICE_ACCOUNT: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          GCS_BUCKET: ${{ vars.GCS_BUCKET }}
+        run: |
+          set -euo pipefail
+          for name in GCP_PROJECT_ID GCP_WORKLOAD_IDENTITY_PROVIDER GCP_SERVICE_ACCOUNT GCS_BUCKET; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Repository variable ${name} is required"
+              exit 1
+            fi
+          done
+          if [ "${GCS_BUCKET#*/}" != "${GCS_BUCKET}" ]; then
+            echo "::error::GCS_BUCKET must be a bucket name without slashes"
+            exit 1
+          fi
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v3
         with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
-          expires: 7d
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - name: Sync build output to photography prefix
+        env:
+          CLOUDSDK_CORE_PROJECT: ${{ vars.GCP_PROJECT_ID }}
+          GCS_BUCKET: ${{ vars.GCS_BUCKET }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == true }}
+        run: |
+          set -euo pipefail
+          DESTINATION="gs://${GCS_BUCKET}/photography/"
+          echo "Sync destination: ${DESTINATION}"
+
+          if [ "${DRY_RUN}" = "true" ]; then
+            echo "Dry run enabled: no objects will be uploaded or deleted."
+            gcloud storage rsync dist "${DESTINATION}" \
+              --recursive \
+              --delete-unmatched-destination-objects \
+              --dry-run
+            exit 0
+          fi
+
+          gcloud storage rsync dist "${DESTINATION}" \
+            --recursive \
+            --delete-unmatched-destination-objects
+
+          gcloud storage objects update "gs://${GCS_BUCKET}/photography/**" \
+            --cache-control="public, max-age=0, must-revalidate"
+          gcloud storage objects update "gs://${GCS_BUCKET}/photography/_astro/**" \
+            --cache-control="public, max-age=31536000, immutable"
+          gcloud storage objects update "gs://${GCS_BUCKET}/photography/images/**" \
+            --cache-control="public, max-age=86400"

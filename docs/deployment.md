@@ -1,126 +1,104 @@
 # Deployment
 
-The photography site is a static Astro build deployed to Firebase Hosting. GitHub Actions validates and builds the site, deploys `main` to the live channel when enabled, and can deploy preview channels for pull requests when enabled.
+The photography site is a static Astro build deployed to the `photography/` prefix of the existing Google Cloud Storage bucket `www.scott-taylor11.com`. The personal site is served at the bucket root by GCS static website hosting behind Cloudflare; the photography site is served at `https://www.scott-taylor11.com/photography/` from the same bucket without DNS changes.
 
-Deployment is independent from the personal site: this repository has its own workflow and does not call personal-site workflows or deploy files from the personal site.
+GitHub Actions validates and builds the site on pull requests and `main` pushes. Production deployment runs on `main` or manual dispatch only when explicitly enabled, using keyless Workload Identity Federation and a prefix-scoped GCS sync. Pull-request preview deployments are intentionally not supported because the Astro build has a fixed `/photography` base path.
+
+Deployment remains independent from the personal-site repository: this repository has its own workflow and does not call personal-site workflows. The existing bucket is in `europe-west2` (London); this setup does not create or move buckets.
 
 ## How the repository is configured
 
-- `firebase.json` publishes the Astro `dist/` directory, enables clean URLs and trailing slashes, and sets response headers:
-  - `/_astro/**` is cached for one year as immutable because Astro fingerprints those filenames.
-  - Image files are cached for one day. Current image derivative filenames are not fingerprinted, so they must not use immutable caching unless the naming scheme changes.
-  - HTML, JSON manifests, and other files default to `Cache-Control: public, max-age=0, must-revalidate`.
-  - Basic security headers are set for all responses: `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, and `Permissions-Policy`.
-- `.firebaserc` contains safe placeholders only. CI uses the `FIREBASE_PROJECT_ID` repository variable instead of relying on committed project identifiers.
-- `.github/workflows/deploy.yml` runs:
-  - A build job on pull requests, pushes to `main`, and manual dispatches. It runs `npm ci` and `npm run build`, uploads `dist/`, and validates YAML content, duplicate slugs, theme values, image manifests, and image variant references through the build.
-  - A deploy job on pushes to `main` or a manual dispatch from `main` when `FIREBASE_DEPLOY_ENABLED` is `true`.
-  - A preview job for same-repository pull requests when `FIREBASE_PREVIEW_ENABLED` is `true`. It deploys a Firebase Hosting preview channel, expires after 7 days, and comments the URL on the pull request.
-- Deployment and preview jobs are gated by repository variables so merging this configuration before Firebase is connected does not make `main` fail. The build job still validates every pull request and `main` push.
+- `.github/workflows/deploy.yml`:
+  - `build` runs on pull requests, pushes to `main`, and manual dispatches. It runs `npm ci` and `npm run build` (including YAML, image manifest, and derivative validation) and uploads `dist/` as an artifact.
+  - `deploy` runs for `main` pushes or manual dispatches from `main` when `GCS_DEPLOY_ENABLED` is `true`. A manual dispatch can also run with `dry_run` enabled while `GCS_DEPLOY_ENABLED` is not yet true.
+  - The deploy job uses `google-github-actions/auth@v3` with Workload Identity Federation and no long-lived service account keys.
+  - The destination is built as `gs://<GCS_BUCKET>/photography/`; the `photography/` prefix is fixed in the workflow and the bucket variable is checked for a non-empty value without slashes. The workflow cannot sync to the bucket root.
+  - `gcloud storage rsync dist gs://<bucket>/photography/ --recursive --delete-unmatched-destination-objects` makes the prefix match the current build and removes stale objects only beneath `photography/`.
+  - Object cache metadata is applied after a live sync: HTML, JSON, and other files use `public, max-age=0, must-revalidate`; `photography/_astro/**` uses `public, max-age=31536000, immutable`; `photography/images/**` uses `public, max-age=86400`.
+- `firebase.json` and `.firebaserc` are retained only as legacy placeholders for a possible future Firebase Storage evaluation and are not used by the active workflow. Firebase Hosting deployment is retired.
+- No GCP keys or tokens are stored in the repository. Repository variables supply environment-specific values.
 
-Images remain static Hosting assets for the initial version. Firebase Storage, a dedicated image bucket, and upload automation are not part of this setup. Moving images to object storage is a separate future decision.
+Images remain static assets under `/photography/images/` for the initial version. Moving images to Firebase Storage or a dedicated bucket is a separate future evaluation; Firebase Storage is not configured here.
 
 ## Prerequisites
 
-- Access to the Google Cloud/Firebase project and permission to manage Hosting, IAM, and service accounts.
-- Repository admin access to configure GitHub Actions secrets and variables.
+- Access to the Google Cloud project `personal-site-497615` and the existing bucket `www.scott-taylor11.com`.
+- Workload Identity Federation provider `projects/78372225567/locations/global/workloadIdentityPools/github-actions-pool/providers/github-provider` and service account `github-actions-deploy@personal-site-497615.iam.gserviceaccount.com`.
+- The separate IAM setup must allow `staylor11x/photography-site` to use the existing provider and service account before a live deploy or authenticated dry run can succeed.
+- Repository admin access to configure GitHub Actions variables.
 - Node.js 22.23.4 or newer and npm for local builds.
-- Optional: the Firebase CLI for manual deploys and preview channels.
+- Cloudflare already fronts `www.scott-taylor11.com`; no DNS change is expected. Do not change Cloudflare or DNS settings without explicit approval.
 
 ## One-time setup
 
-### 1. Check cost and quota usage first
+### 1. Complete WIF access
 
-Firebase Hosting's published no-cost allowance is currently up to 10 GB of Hosting storage and 360 MB/day of data transfer per Firebase project. These limits are shared across Hosting sites and preview channels in the same project, so the existing personal site may already consume part of the allowance. Check current usage and pricing before enabling deployment.
+Complete the separate IAM/WIF access setup for `staylor11x/photography-site`:
 
-- Review current Hosting usage in the Firebase console.
-- Keep images compressed and responsive, and avoid loading images below the fold before they are needed.
-- Check whether the project is on the Spark or Blaze plan. On Spark, exceeding a Hosting quota can disable Hosting until the quota resets; on Blaze, additional usage is billed.
-- Set Google Cloud budget alerts if billing is enabled.
-- Recheck current limits and pricing before deployment, since quotas and terms can change:
-  - https://firebase.google.com/docs/hosting/usage-quotas-pricing
-  - https://firebase.google.com/docs/projects/billing/firebase-pricing-plans
+- The WIF provider condition must allow the photography repository alongside `staylor11x/personal-site`.
+- The existing service account must have `roles/iam.workloadIdentityUser` for the photography repository principalSet.
+- Reuse the existing service account; do not create a service account key.
 
-### 2. Select the Firebase project and Hosting site
+### 2. Add GitHub Actions variables
 
-A Firebase project is backed by a Google Cloud project. Reuse an existing Firebase/GCP project where quota, permissions, and separation are acceptable, or create a dedicated project for the photography site.
+In GitHub, go to **Settings > Secrets and variables > Actions > Variables** and add:
 
-Enable Hosting in the Firebase console for the chosen project.
+- `GCP_PROJECT_ID` — `personal-site-497615`.
+- `GCP_WORKLOAD_IDENTITY_PROVIDER` — `projects/78372225567/locations/global/workloadIdentityPools/github-actions-pool/providers/github-provider`.
+- `GCP_SERVICE_ACCOUNT` — `github-actions-deploy@personal-site-497615.iam.gserviceaccount.com`.
+- `GCS_BUCKET` — `www.scott-taylor11.com`.
+- `GCS_DEPLOY_ENABLED` — leave unset or `false` until WIF access has been verified and the dry run has been reviewed; set to `true` to enable live deploys on `main` pushes and manual dispatches.
 
-Do not enable deployment until you have confirmed which Hosting site will receive the files:
+No repository secret is required. Do not store service account JSON keys in GitHub secrets or the repository.
 
-- The current workflow deploys to the default Hosting site for `FIREBASE_PROJECT_ID`.
-- If the project already has a default Hosting site, such as the personal site, do not deploy this repository to that site. Use a separate Firebase project for photography, or create a dedicated secondary Hosting site for photography and configure a Hosting deploy target in `firebase.json`, `.firebaserc`, and the workflow before enabling deployment.
-- Firebase projects support multiple Hosting sites with separate content and domains. Deploy targets distinguish them in configuration and CLI commands. See https://firebase.google.com/docs/hosting/multisites.
+### 3. Dry-run before the first live deploy
 
-The `.firebaserc` placeholder can be replaced locally for Firebase CLI commands, but keep environment-specific project and site identifiers out of commits when using the placeholder-only convention. Manual CLI commands can instead pass `--project <firebase-project-id>`.
+After WIF access and variables are configured, run the workflow manually from `main` with `dry_run` enabled. It authenticates and runs `gcloud storage rsync ... --dry-run` without uploading or deleting objects. Review the output to confirm changes are only under `gs://www.scott-taylor11.com/photography/`.
 
-### 3. Create deployment credentials
-
-The workflow uses the official `FirebaseExtended/action-hosting-deploy` action with a service account JSON secret.
-
-1. In the Google Cloud console, select the same project as the Firebase project.
-2. Go to **IAM & Admin > Service Accounts** and create a service account for GitHub Actions, for example `github-photography-hosting`.
-3. Grant only the roles needed for Hosting deployment:
-   - **Firebase Hosting Admin** (`roles/firebasehosting.admin`)
-   - **API Keys Viewer** (`roles/serviceusage.apiKeysViewer`)
-   - **Service Usage Consumer** (`roles/serviceusage.serviceUsageConsumer`)
-   - Add **Firebase Authentication Admin** only if preview URL authentication-domain updates are needed.
-   - Cloud Run or Cloud Functions roles are not needed for this static site.
-4. Create and download a JSON key for the service account.
-5. Add the full JSON key as the GitHub Actions secret `FIREBASE_SERVICE_ACCOUNT`. Do not commit the key, paste it into workflow files, or store it in the repository.
-
-Workload Identity Federation is a keyless alternative supported by the Firebase action. It would replace the `firebaseServiceAccount` input with an authentication step and additional workflow permissions; it is not enabled in the current workflow. See https://github.com/FirebaseExtended/action-hosting-deploy#authenticate-with-workload-identity-federation-recommended if you want to use it.
-
-### 4. Add GitHub secrets and variables
-
-In the repository, go to **Settings > Secrets and variables > Actions**.
-
-Required secret:
-
-- `FIREBASE_SERVICE_ACCOUNT` — the service account JSON key.
-
-Required variables:
-
-- `FIREBASE_PROJECT_ID` — the Firebase project ID used for builds and deployments.
-
-Opt-in gates:
-
-- `FIREBASE_DEPLOY_ENABLED` — set to `true` only when you are ready for pushes to `main` and manual dispatches from `main` to deploy to the live channel. Leave unset or `false` until the target Hosting site and credentials are verified.
-- `FIREBASE_PREVIEW_ENABLED` — set to `true` to deploy preview channels for same-repository pull requests and comment the preview URL. Leave unset or `false` to skip preview deployments. Pull requests from forks still run the build job but do not receive previews because repository secrets are not available to them.
-
-Do not put project IDs, service account JSON, tokens, or domain credentials in `firebase.json`, `.firebaserc`, or workflow files.
-
-### 5. Trigger and verify deployments
-
-- **Build validation**: open a pull request or push to `main`. The build job runs `npm ci` and `npm run build`.
-- **Preview**: set `FIREBASE_PREVIEW_ENABLED` to `true`, then open or update a same-repository pull request. The action creates or updates a preview channel and comments its URL. Preview channels expire after 7 days by default.
-- **Production**: set `FIREBASE_DEPLOY_ENABLED` to `true`, then merge to `main` or run the workflow manually from `main`. The deploy job publishes to the live channel.
-
-Manual alternatives for an owner with the Firebase CLI installed and authenticated:
+Equivalent local dry run for an authenticated owner:
 
 ```bash
 npm ci
 npm run build
-firebase deploy --only hosting --project <firebase-project-id>
+gcloud storage rsync dist gs://www.scott-taylor11.com/photography/ \
+  --recursive --delete-unmatched-destination-objects --dry-run
 ```
 
-Manual preview channel:
+Use an account with permission to write to the bucket and set the project if gcloud prompts. Do not run a deploy against `gs://www.scott-taylor11.com/` without the `photography/` prefix.
+
+### 4. Trigger and verify deployment
+
+- **Build validation**: every pull request and push to `main` runs `npm ci` and `npm run build`.
+- **Dry run**: run **Actions > Build and deploy to Google Cloud Storage > Run workflow** from `main`, set `dry_run` to `true`, and review the planned prefix changes.
+- **Production**: after WIF and dry-run review, set `GCS_DEPLOY_ENABLED` to `true` (and `dry_run` false), then merge to `main` or run the workflow manually from `main`. The workflow syncs `dist/` to `gs://www.scott-taylor11.com/photography/`.
+
+Manual live sync alternative for an authenticated owner (after approval):
 
 ```bash
+npm ci
 npm run build
-firebase hosting:channel:deploy preview-check --expires 7d --project <firebase-project-id>
+gcloud storage rsync dist gs://www.scott-taylor11.com/photography/ \
+  --recursive --delete-unmatched-destination-objects
 ```
 
-If you configure a secondary Hosting site with a deploy target, include the target in local commands, for example `--only hosting:<target>` for a live deploy and `--only <target>` for a preview-channel deploy. Do not run deploy commands against a project/site until you have verified the target.
+Then apply the cache metadata described above if deploying manually; the GitHub Actions workflow does this automatically.
 
-### 6. Custom domain
+## Cloudflare, DNS, and headers
 
-The preferred eventual URL is `scott-taylor11.com/photography`; the alternative is `photography.scott-taylor11.com`.
+- The existing Cloudflare-fronted `www.scott-taylor11.com` site and GCS static website hosting serve `/photography/` from the `photography/` prefix; no DNS record change is expected.
+- GCS static website hosting serves `photography/index.html` for `/photography/` and returns the bucket's configured 404 page for missing paths unless Cloudflare routing is added later.
+- GCS object metadata sets `Cache-Control`. GCS static website hosting does not set the security headers that the legacy `firebase.json` configured (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`). If those headers are needed, add them with Cloudflare Response Header Transform Rules after explicit approval; do not change Cloudflare in this issue.
+- After a deployment, purge Cloudflare cache if stale assets are observed and approved; image filenames are not fingerprinted, so `/photography/images/**` uses a one-day cache.
 
-- A dedicated subdomain such as `photography.scott-taylor11.com` is the simpler option for an independently deployed Firebase Hosting site. Add the custom domain to the photography Hosting site in Firebase and follow the DNS and SSL instructions.
-- Serving the site under `/photography` requires the main site or a proxy/router in front of both sites to map that path to this Hosting site. Firebase Hosting custom domains do not natively mount a separate site under a path prefix of another site, so this path option needs additional routing design and coordination with the personal site.
-- Do not change DNS or domain settings until the target Hosting site and deployment workflow have been verified.
+## Rollback and troubleshooting
+
+- **Root site must stay untouched**: the workflow always appends `/photography/` to the bucket; never change `GCS_BUCKET` to include a path or run a sync against the bucket root.
+- **Deploy job skipped**: confirm the event is `push` to `main` or `workflow_dispatch` from `main`, `vars.GCS_DEPLOY_ENABLED` is exactly `true` for live deploy (or `dry_run` is true for a dry run), and the branch is not a pull request.
+- **Authentication failure**: complete the separate WIF access setup, confirm `GCP_WORKLOAD_IDENTITY_PROVIDER` and `GCP_SERVICE_ACCOUNT` variables match the project/provider, and confirm the photography repository principal is bound to the service account.
+- **Missing variable error**: confirm all four values (`GCP_PROJECT_ID`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_SERVICE_ACCOUNT`, `GCS_BUCKET`) are repository variables and `GCS_BUCKET` contains no slash.
+- **Wrong prefix or stale files**: inspect the workflow log and `gcloud storage ls gs://www.scott-taylor11.com/photography/`; the dry run should show only paths beneath `photography/`. Do not manually delete bucket root objects.
+- **Stale images after deployment**: current image filenames are not fingerprinted; wait for the one-day cache to expire or purge Cloudflare with approval, or introduce versioned filenames before lengthening image cache lifetimes.
+- **Rollback**: rebuild the previous commit and sync its `dist/` to the same `photography/` prefix after approval; the personal site at the bucket root is unaffected. Bucket versioning is not configured.
 
 ## Local checks
 
@@ -130,18 +108,11 @@ npm run build
 npm run preview
 ```
 
-The build fails on invalid YAML, missing required fields, duplicate slugs, invalid theme values, missing image manifests, or missing referenced image variants.
-
-## Troubleshooting
-
-- **Deploy or preview job skipped**: confirm the variable is exactly `true`, the event is correct, and the branch is `main` for production deploys. Preview jobs require a same-repository pull request.
-- **Authentication failure**: confirm `FIREBASE_SERVICE_ACCOUNT` contains the full service account JSON, `FIREBASE_PROJECT_ID` matches the project, and the service account has the required roles and Hosting API access.
-- **Wrong site receives files**: verify whether the project has multiple Hosting sites and whether a secondary site/target is required. Do not enable deployment to a project default site that belongs to another site.
-- **Preview comments missing**: confirm the preview job has `checks: write` and `pull-requests: write` permissions and that the pull request is from this repository, not a fork.
-- **Stale images after deployment**: current image filenames are not fingerprinted. Wait for the one-day image cache to expire or add a cache-busting/versioning scheme before using longer cache lifetimes.
+Open `http://localhost:4321/photography/` for local preview. The build fails on invalid YAML, missing required fields, duplicate slugs, invalid theme values, missing manifests, or missing referenced image variants.
 
 ## Current limitations
 
-- No Firebase project, credentials, or domain are configured in the repository; the first connection and deployment are manual owner tasks.
-- No Firebase Storage bucket or upload workflow is included.
-- The workflow targets the default Hosting site unless a secondary-site target is configured before enabling deployment.
+- The workflow is configured but live deployment requires the separate WIF access setup and explicit approval; no live deploy is performed by this issue.
+- Pull-request preview deployments are intentionally omitted because the site uses a fixed `/photography` base path.
+- Images remain static assets under the site prefix; Firebase Storage is not configured and is evaluated separately.
+- GCS does not apply the legacy Firebase security headers; Cloudflare header rules are a possible follow-up.

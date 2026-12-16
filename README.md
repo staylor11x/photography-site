@@ -4,7 +4,7 @@ Personal photography website for curated collections.
 
 ## Status
 
-Phase 2 technical foundation is complete. The Astro site, homepage collection index, collection pages, content validation, responsive sample images, Firebase Hosting configuration, and GitHub Actions deployment workflow are implemented. Phase 3 is adding the first real collection through the local publishing workflow; see `docs/curating-a-collection.md`. Actual Firebase connection and first deployment require the manual setup steps in `docs/deployment.md`.
+Phase 2 technical foundation is complete. The Astro site, homepage collection index, collection pages, content validation, responsive sample images, and GCS deployment workflow are implemented. The site builds for the `/photography/` path on the existing personal-site domain. Phase 3 is adding the first real collection through the local publishing workflow; see `docs/curating-a-collection.md`. The first live deployment and its separate WIF access setup are documented in `docs/deployment.md`.
 
 ## Development
 
@@ -27,8 +27,7 @@ The site is served under the `/photography/` base path in development, preview, 
 - `scripts/process_images.py` — local image derivative, manifest, and starter collection YAML generator.
 - `publishing/` — local, Git-ignored source exports used as image-processing input.
 - `public/images/` — website-ready image assets and collection manifests.
-- `firebase.json` — Firebase Hosting configuration for the `dist/` output.
-- `.firebaserc` — safe placeholder for local Firebase project selection.
+- `firebase.json` and `.firebaserc` — legacy Firebase Hosting placeholders retained for a future Firebase Storage evaluation; not used by the active GCS deployment.
 - `docs/` — design specifications, deployment setup, and repository templates.
 - `.github/` — agent definitions, instructions, and CI workflows.
 
@@ -114,11 +113,11 @@ For the complete process from selecting photographs through local preview and Gi
 
 ## Deployment
 
-The site builds to `dist/` and deploys to Firebase Hosting through GitHub Actions. The workflow validates content and builds on pull requests and `main` pushes, deploys `main` to the live channel when `FIREBASE_DEPLOY_ENABLED` is `true`, and deploys PR preview channels when `FIREBASE_PREVIEW_ENABLED` is `true`.
+The site builds to `dist/` for the `/photography/` path and deploys to the `photography/` prefix of the existing GCS bucket `www.scott-taylor11.com` through GitHub Actions. The workflow validates and builds on pull requests and `main` pushes. Production sync is opt-in via `GCS_DEPLOY_ENABLED`, uses keyless Workload Identity Federation, syncs only to `gs://www.scott-taylor11.com/photography/`, and supports a dry-run workflow dispatch before the first live deploy.
 
-Required GitHub Actions secret: `FIREBASE_SERVICE_ACCOUNT`. Required variable: `FIREBASE_PROJECT_ID`. See `docs/deployment.md` for one-time Firebase setup, service account roles, preview channels, custom-domain notes, cost/quota checks, and manual deploy commands.
+See `docs/deployment.md` for WIF expectations, repository variables, prefix-only dry-run and production commands, cache headers, Cloudflare/DNS assumptions, rollback, and troubleshooting.
 
-Images are deployed as static Firebase Hosting assets in this version. No Firebase Storage bucket or upload workflow is configured.
+Images remain static assets under `/photography/images/` for the initial version. Firebase Storage is a separate future evaluation; the legacy Firebase Hosting files are not used by the active workflow.
 
 ## Notes
 
