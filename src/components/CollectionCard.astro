@@ -1,0 +1,30 @@
+---
+import type { CollectionSummary } from '../lib/collections';
+
+interface Props {
+  collection: CollectionSummary;
+  priority?: boolean;
+}
+
+const { collection, priority = false } = Astro.props;
+const isLandscape = collection.orientation === 'landscape';
+const width = isLandscape ? 1200 : 800;
+const height = isLandscape ? 800 : 1200;
+---
+
+<article class="collection-card" data-orientation={collection.orientation}>
+  <div class="collection-cover">
+    <img
+      src={collection.coverUrl}
+      alt=""
+      width={width}
+      height={height}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  </div>
+  <div class="collection-meta">
+    <h2 class="collection-title">{collection.title}</h2>
+    <span class="collection-year">{collection.year}</span>
+  </div>
+</article>

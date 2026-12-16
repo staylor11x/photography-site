@@ -1,0 +1,16 @@
+schemaVersion: 1
+title: City Fragments
+slug: city-fragments
+year: 2025
+orientation: portrait
+description: >
+  Small interruptions in the built environment: surfaces, shadows
+  and repeated forms found while walking through the city.
+cover: 01.svg
+theme:
+  background: "#F3F1EB"
+  foreground: "#292929"
+layout: standard
+images:
+  - file: 01.svg
+  - file: 02.svg

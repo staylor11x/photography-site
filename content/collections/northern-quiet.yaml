@@ -1,0 +1,16 @@
+schemaVersion: 1
+title: Northern Quiet
+slug: northern-quiet
+year: 2024
+orientation: landscape
+description: >
+  Wide, still landscapes made in the north, with an emphasis on
+  distance, weather and the space between things.
+cover: 01.svg
+theme:
+  background: "#F3F1EB"
+  foreground: "#292929"
+layout: standard
+images:
+  - file: 01.svg
+  - file: 02.svg

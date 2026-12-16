@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200">
+  <rect width="800" height="1200" fill="#CBC9C3"/>
+  <path d="M120 120H680V1080H120Z" fill="#8B8E8C"/>
+  <path d="M200 200H600V1000H200Z" fill="#E0DDD5"/>
+  <path d="M250 260H550L500 440H300Z" fill="#4A4F50"/>
+  <path d="M300 500H500L460 640H340Z" fill="#747A7B"/>
+  <path d="M340 700H460L430 820H370Z" fill="#2F3435"/>
+</svg>

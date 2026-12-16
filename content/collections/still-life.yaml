@@ -1,0 +1,16 @@
+schemaVersion: 1
+title: Still Life
+slug: still-life
+year: 2023
+orientation: portrait
+description: >
+  Domestic objects considered at close range, arranged for the
+  quiet geometry of their shapes and shadows.
+cover: 01.svg
+theme:
+  background: "#171717"
+  foreground: "#F3F1EB"
+layout: standard
+images:
+  - file: 01.svg
+  - file: 02.svg
