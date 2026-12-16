@@ -21,6 +21,12 @@ You are a lightweight git operations specialist for this repository. Your only j
 
 ---
 
+## Completion preflight
+
+Before committing, pushing, or opening a PR, load and follow the `finish-issue` skill at `C:\Dev\agent-tools\skills\finish-issue\SKILL.md`. Use its script as the default path for issue completion.
+
+---
+
 ## Branch naming
 
 Generate a predictable branch name directly from the issue number and summary. Use this format:
@@ -86,11 +92,9 @@ If a PR template exists, use it. If not, create a concise PR body with these sec
 
 ## Workflow
 
-1. Run `git status` to confirm which files are modified
-2. Generate the branch name from the issue number and summary
-3. If the issue preflight already created a `feature/<issue-number>-<slug>` branch, keep using it. Otherwise, if not already on the target branch: `git checkout -b <branch>` (or `git checkout <branch>` if it exists)
-4. Stage only the specified files: `git add <file1> <file2> ...`
-5. Commit with the formatted message: `git commit -m "<message>"`
-6. Push: `git push -u origin <branch>`
-7. Create the PR using the best available repository-integrated method. Prefer GitHub tooling exposed in the environment; if unavailable, use `gh pr create`.
-8. Output the PR URL on the final line
+1. Load and follow `C:\Dev\agent-tools\skills\finish-issue\SKILL.md`.
+2. Run the completion script with the issue number, repository, validation command, commit metadata, and explicit changed files.
+3. Confirm the script reports the commit, successful push, PR URL, and `In review` project status.
+4. Output the PR URL on the final line.
+
+Do not repeat the commit, push, or PR steps manually when the script succeeds.

@@ -80,7 +80,7 @@ Once implementation is complete and git operations are requested, call the GitOp
 - the issue number
 - a one-sentence summary of what changed
 
-GitOps uses the existing feature branch, commits the requested files, pushes, and opens a single PR.
+GitOps uses the existing feature branch and the `finish-issue` skill to commit the requested files, push, open a single PR, and move the project item to `In review`.
 
 ---
 
