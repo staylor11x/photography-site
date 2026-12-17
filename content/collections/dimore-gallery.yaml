@@ -1,0 +1,37 @@
+schemaVersion: 1
+title: "Dimore Gallery"
+slug: dimore-gallery
+year: 2026
+theme: abstract
+orientation: landscape
+cover: "DSC03990.jpg"
+layout: grid
+columns: 2
+colors:
+  background: "#171717"
+  foreground: "#F3F1EB"
+images:
+  - file: "DSC03954.jpg"
+  - file: "DSC03955.jpg"
+  - file: "DSC03956.jpg"
+  - file: "DSC03958.jpg"
+  - file: "DSC03959.jpg"
+  - file: "DSC03961.jpg"
+  - file: "DSC03964.jpg"
+  - file: "DSC03967.jpg"
+  - file: "DSC03970.jpg"
+  - file: "DSC03972.jpg"
+  - file: "DSC03979.jpg"
+  - file: "DSC03983.jpg"
+  - file: "DSC03985.jpg"
+  - file: "DSC03986.jpg"
+  - file: "DSC03988.jpg"
+  - file: "DSC03990.jpg"
+  - file: "DSC03992.jpg"
+  - file: "DSC03993.jpg"
+  - file: "DSC03994.jpg"
+  - file: "DSC03999.jpg"
+  - file: "DSC04001.jpg"
+  - file: "DSC04003.jpg"
+  - file: "DSC04009.jpg"
+  - file: "DSC04011.jpg"

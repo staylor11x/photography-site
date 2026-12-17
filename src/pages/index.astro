@@ -1,28 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
-import CollectionCard from '../components/CollectionCard.astro';
-import { getCollectionSummaries } from '../lib/collections';
+import ThemeCard from '../components/ThemeCard.astro';
+import { getThemeSummaries } from '../lib/collections';
 
-const collections = getCollectionSummaries();
+const themes = getThemeSummaries();
 ---
 
 <BaseLayout title="Photography">
   <Header />
   <main class="site-main">
-    <h1 class="visually-hidden">Photography collections</h1>
-    <section class="archive" aria-label="Collection index">
-      {
-        collections.length > 0 ? (
-          <div class="collection-grid">
-            {collections.map((collection, index) => (
-              <CollectionCard collection={collection} priority={index < 2} />
-            ))}
-          </div>
-        ) : (
-          <p class="empty-state">No collections yet.</p>
-        )
-      }
+    <h1 class="visually-hidden">Photography themes</h1>
+    <section class="theme-grid" aria-label="Photography themes">
+      {themes.map((theme, index) => <ThemeCard theme={theme} priority={index < 2} />)}
     </section>
   </main>
 </BaseLayout>

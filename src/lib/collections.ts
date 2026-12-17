@@ -6,8 +6,9 @@ import { withBase } from './url';
 
 export type CollectionLayout = 'standard' | 'wide' | 'portrait' | 'dark' | 'grid';
 export type CollectionOrientation = 'landscape' | 'portrait';
+export type ThemeSlug = 'abstract' | 'travel';
 
-export interface CollectionTheme {
+export interface CollectionColors {
   background: string;
   foreground: string;
 }
@@ -40,7 +41,10 @@ export interface Collection {
   orientation: CollectionOrientation;
   cover: string;
   coverImage: ResponsiveImage;
-  theme: CollectionTheme;
+  theme: ThemeSlug;
+  colors: CollectionColors;
+  featured: boolean;
+  order?: number;
   layout: CollectionLayout;
   columns: number;
   images: CollectionImage[];
@@ -51,6 +55,13 @@ export interface CollectionSummary {
   slug: string;
   year: number;
   orientation: CollectionOrientation;
+  theme: ThemeSlug;
+  coverImage: ResponsiveImage;
+}
+
+export interface ThemeSummary {
+  slug: ThemeSlug;
+  title: string;
   coverImage: ResponsiveImage;
 }
 
@@ -70,12 +81,15 @@ const collectionSchema = z.object({
   description: z.string().trim().optional(),
   orientation: z.enum(['landscape', 'portrait']).optional(),
   cover: z.string().trim().min(1),
-  theme: z
+  theme: z.enum(['abstract', 'travel']),
+  colors: z
     .object({
       background: hexColour.optional(),
       foreground: hexColour.optional(),
     })
     .optional(),
+  featured: z.boolean().optional(),
+  order: z.number().int().optional(),
   layout: z.enum(['standard', 'wide', 'portrait', 'dark', 'grid']),
   columns: z.number().int().min(1).max(4).optional(),
   images: z
@@ -109,7 +123,7 @@ const manifestSchema = z.object({
 
 type ImageManifest = z.infer<typeof manifestSchema>;
 
-const defaultThemes: Record<CollectionLayout, CollectionTheme> = {
+const defaultColors: Record<CollectionLayout, CollectionColors> = {
   standard: { background: '#F3F1EB', foreground: '#292929' },
   wide: { background: '#F3F1EB', foreground: '#292929' },
   portrait: { background: '#F3F1EB', foreground: '#292929' },
@@ -159,7 +173,16 @@ function formatSchemaError(file: string, error: z.ZodError): string[] {
 }
 
 function sortCollections(collections: Collection[]): Collection[] {
-  return collections.sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
+  return collections.sort((a, b) => {
+    const aOrder = a.order ?? Number.MAX_SAFE_INTEGER;
+    const bOrder = b.order ?? Number.MAX_SAFE_INTEGER;
+
+    if (aOrder !== bOrder) {
+      return aOrder - bOrder;
+    }
+
+    return b.year - a.year || a.title.localeCompare(b.title);
+  });
 }
 
 function readManifest(slug: string, collectionFile: string, errors: string[]): ImageManifest | undefined {
@@ -295,15 +318,16 @@ export function getCollections(): Collection[] {
       return resolved ? { ...image, ...resolved } : { ...image, src: '', width: 0, height: 0, variants: [] };
     });
 
-    const defaults = defaultThemes[input.layout];
+    const defaults = defaultColors[input.layout];
     collections.push({
       ...input,
       orientation: input.orientation ?? 'landscape',
       columns: input.columns ?? 3,
       coverImage,
-      theme: {
-        background: input.theme?.background ?? defaults.background,
-        foreground: input.theme?.foreground ?? defaults.foreground,
+      featured: input.featured ?? false,
+      colors: {
+        background: input.colors?.background ?? defaults.background,
+        foreground: input.colors?.foreground ?? defaults.foreground,
       },
       images,
     });
@@ -316,12 +340,37 @@ export function getCollections(): Collection[] {
   return sortCollections(collections);
 }
 
-export function getCollectionSummaries(): CollectionSummary[] {
-  return getCollections().map((collection) => ({
-    title: collection.title,
-    slug: collection.slug,
-    year: collection.year,
-    orientation: collection.orientation,
-    coverImage: collection.coverImage,
-  }));
+export function getCollectionSummaries(theme?: ThemeSlug): CollectionSummary[] {
+  return getCollections()
+    .filter((collection) => !theme || collection.theme === theme)
+    .map((collection) => ({
+      title: collection.title,
+      slug: collection.slug,
+      year: collection.year,
+      orientation: collection.orientation,
+      theme: collection.theme,
+      coverImage: collection.coverImage,
+    }));
+}
+
+const themeOrder: ThemeSlug[] = ['abstract', 'travel'];
+
+export function getThemeSummaries(): ThemeSummary[] {
+  const collections = getCollections();
+
+  return themeOrder.flatMap((slug) => {
+    const themeCollections = collections.filter((collection) => collection.theme === slug);
+    if (themeCollections.length === 0) {
+      return [];
+    }
+
+    const featured = themeCollections.find((collection) => collection.featured) ?? themeCollections[0];
+    return [
+      {
+        slug,
+        title: slug,
+        coverImage: featured.coverImage,
+      },
+    ];
+  });
 }

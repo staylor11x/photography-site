@@ -234,6 +234,7 @@ schemaVersion: 1
 title: Indonesia
 slug: indonesia
 year: 2026
+theme: travel
 
 description: >
   A collection of photographs from travelling
@@ -241,7 +242,7 @@ description: >
 
 cover: 001.webp
 
-theme:
+colors:
   background: "#F3F1EB"
   foreground: "#292929"
 

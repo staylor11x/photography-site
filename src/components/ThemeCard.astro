@@ -1,0 +1,38 @@
+---
+import type { ThemeSummary } from '../lib/collections';
+import { withBase } from '../lib/url';
+
+interface Props {
+  theme: ThemeSummary;
+  priority?: boolean;
+}
+
+const { theme, priority = false } = Astro.props;
+const sizes = '(min-width: 37.5rem) 50vw, 100vw';
+const webpSrcset = theme.coverImage.variants
+  .map((variant) => `${variant.webpUrl} ${variant.width}w`)
+  .join(', ');
+const jpgSrcset = theme.coverImage.variants
+  .map((variant) => `${variant.jpgUrl} ${variant.width}w`)
+  .join(', ');
+---
+
+<a class="theme-card" href={withBase(`/${theme.slug}/`)}>
+  <h2 class="theme-card-title">{theme.title}</h2>
+  <div class="theme-card-cover">
+    <picture>
+      <source type="image/webp" srcset={webpSrcset} sizes={sizes} />
+      <img
+        src={theme.coverImage.src}
+        srcset={jpgSrcset}
+        sizes={sizes}
+        width={theme.coverImage.width}
+        height={theme.coverImage.height}
+        alt=""
+        loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchpriority={priority ? 'high' : undefined}
+      />
+    </picture>
+  </div>
+</a>

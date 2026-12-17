@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import CollectionCard from '../components/CollectionCard.astro';
+import { getCollectionSummaries, getThemeSummaries } from '../lib/collections';
+import { withBase } from '../lib/url';
+
+export function getStaticPaths() {
+  return getThemeSummaries().map((theme) => ({
+    params: { theme: theme.slug },
+    props: { theme },
+  }));
+}
+
+const { theme } = Astro.props;
+const collections = getCollectionSummaries(theme.slug);
+---
+
+<BaseLayout title={`${theme.title} — Photography`}>
+  <Header />
+  <main class="site-main">
+    <header class="theme-page-header">
+      <a class="collection-back" href={withBase('/')}>Back to themes</a>
+      <h1 class="collection-page-title">{theme.title}</h1>
+    </header>
+    <div class="collection-grid">
+      {collections.map((collection, index) => (
+        <CollectionCard collection={collection} priority={index < 2} />
+      ))}
+    </div>
+  </main>
+</BaseLayout>

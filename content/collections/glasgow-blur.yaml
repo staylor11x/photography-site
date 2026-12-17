@@ -2,11 +2,13 @@ schemaVersion: 1
 title: "Glasgow Blur"
 slug: glasgow-blur
 year: 2026
+theme: abstract
+featured: true
 orientation: landscape
 cover: "DSC04242.jpg"
 layout: grid
 columns: 2
-theme:
+colors:
   background: "#171717"
   foreground: "#F3F1EB"
 images:

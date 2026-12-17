@@ -87,6 +87,57 @@ a {
   padding-bottom: clamp(4rem, 10vw, 9rem);
 }
 
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  row-gap: clamp(2.5rem, 6vw, 4rem);
+}
+
+.theme-card {
+  display: block;
+  min-width: 0;
+}
+
+.theme-card-title {
+  margin: 0 0 clamp(0.75rem, 1.5vw, 1rem);
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3.5vw, 3.25rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.theme-card-cover {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--color-divider);
+  transition: opacity 160ms ease;
+}
+
+.theme-card-cover picture {
+  display: block;
+}
+
+.theme-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.theme-card:hover .theme-card-cover {
+  opacity: 0.92;
+}
+
+.theme-card:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 0.35rem;
+}
+
+.theme-page-header {
+  margin-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+
 .collection-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -337,6 +388,15 @@ a {
 }
 
 @media (max-width: 37.5rem) {
+  .theme-grid {
+    grid-template-columns: 1fr;
+    row-gap: clamp(2.5rem, 10vw, 3.5rem);
+  }
+
+  .theme-card-cover {
+    aspect-ratio: 4 / 3;
+  }
+
   .collection-grid {
     grid-template-columns: 1fr;
     row-gap: clamp(2.5rem, 10vw, 3.5rem);
@@ -370,6 +430,7 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   .collection-card .collection-cover,
+  .theme-card-cover,
   .collection-back {
     transition: none;
   }

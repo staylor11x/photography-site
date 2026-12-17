@@ -13,12 +13,12 @@ const pageTitle = `${collection.title} — Photography`;
 const pageDescription = collection.description ?? `Photographs from ${collection.title}.`;
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription} themeColor={collection.theme.background}>
+<BaseLayout title={pageTitle} description={pageDescription} themeColor={collection.colors.background}>
   <div
     class="collection-page"
     data-layout={collection.layout}
     data-columns={collection.columns}
-    style={`--collection-background: ${collection.theme.background}; --collection-foreground: ${collection.theme.foreground}; --collection-columns: ${collection.columns};`}
+    style={`--collection-background: ${collection.colors.background}; --collection-foreground: ${collection.colors.foreground}; --collection-columns: ${collection.columns};`}
   >
     <Header />
     <main class="collection-main">

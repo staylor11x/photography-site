@@ -32,7 +32,7 @@ The site is served under the `/photography/` base path in development, preview, 
 
 ## Collections
 
-Each collection is defined by one YAML file in `content/collections/`. Collection pages are generated at `/photography/collections/<slug>/`.
+Each collection is defined by one YAML file in `content/collections/`. Collection pages are generated at `/photography/collections/<slug>/`. The homepage presents the `abstract` and `travel` themes; theme pages list the collections assigned to that theme at `/photography/<theme>/`.
 
 Required fields:
 
@@ -40,6 +40,7 @@ Required fields:
 - `title`
 - `slug` — lowercase letters, numbers, and hyphens.
 - `year`
+- `theme` — `abstract` or `travel`.
 - `cover`
 - `layout` — `standard`, `wide`, `portrait`, `dark`, or `grid`.
 - `images` — one or more entries with a `file` and optional `caption`.
@@ -49,9 +50,11 @@ Optional fields:
 - `description`
 - `orientation` — `landscape` or `portrait`; defaults to `landscape`.
 - `columns` — desktop column count for the `grid` layout: `1`, `2`, `3`, or `4`; defaults to `3`.
-- `theme.background` and `theme.foreground` — 3-, 6-, or 8-digit hex colours.
+- `featured` — marks the collection whose cover represents its theme on the homepage; use one per theme.
+- `order` — controls list position within its theme; lower numbers appear first. Collections without an `order` follow numbered collections, then fall back to newest year and title.
+- `colors.background` and `colors.foreground` — 3-, 6-, or 8-digit hex colours.
 
-Cover and image `file` values reference keys in the collection's image manifest, such as `01.jpg`.
+Cover and image `file` values reference keys in the collection's image manifest, such as `01.jpg`. See `content/collection.example.yaml` for an annotated example with every available option.
 
 Layout presets control the collection page: `standard` uses the default single column, `wide` allows a wider single column, `portrait` uses a narrower single column, `grid` uses the configured desktop column count (`columns`, 1–4) in a flowing masonry layout, collapsing to at most two columns on tablets and one on mobile, and `dark` keeps the standard width with a dark theme. Portrait images in one- or two-column grids are capped in height so more of the frame fits on screen.
 
@@ -72,7 +75,7 @@ python -m pip install -r scripts/requirements.txt
 Run the processor with an input folder and collection slug:
 
 ```bash
-python scripts/process_images.py publishing/coastal-morning coastal-morning
+python scripts/process_images.py publishing/coastal-morning coastal-morning --theme travel
 ```
 
 Input images are read from the given folder:
@@ -85,7 +88,7 @@ publishing/coastal-morning/
 
 The script also generates a starter `content/collections/<slug>.yaml` with all source images in filename order, the first image as cover, and the current year. Edit the generated title, year, layout, description, and captions as needed. Existing YAML is left unchanged unless `--overwrite-yaml` is passed.
 
-Useful options include `--title`, `--year`, `--layout`, `--columns`, `--orientation`, `--description`, `--cover`, and `--no-yaml`.
+Useful options include `--title`, `--year`, `--theme`, `--layout`, `--columns`, `--orientation`, `--description`, `--cover`, and `--no-yaml`.
 
 The script writes WebP and JPEG derivatives with long edges of 600, 1600, and 2400 pixels, preserving aspect ratio without cropping. It strips EXIF/GPS and other source metadata, and writes a manifest consumed by the site:
 

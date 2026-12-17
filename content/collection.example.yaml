@@ -1,0 +1,51 @@
+# Example collection configuration showing all available options.
+# Copy this file to content/collections/<slug>.yaml and update the values.
+# This file is not loaded by the site because it sits outside content/collections/.
+
+# Required: schema version (currently only 1 is supported).
+schemaVersion: 1
+
+# Required: display title.
+title: "Example Collection"
+
+# Required: lowercase letters, numbers, and hyphens; must match the YAML filename and image folder.
+slug: example-collection
+
+# Required: collection year.
+year: 2026
+
+# Required: abstract or travel.
+theme: travel
+
+# Optional: true on one collection per theme to use its cover on the homepage.
+featured: true
+
+# Optional: list position within its theme; lower numbers appear first.
+# Collections without an order appear after numbered collections.
+order: 1
+
+# Optional: landscape or portrait (defaults to landscape).
+orientation: landscape
+
+# Optional: short collection introduction.
+description: "A short editorial description of the collection."
+
+# Required: manifest key for the cover image.
+cover: "DSC0001.jpg"
+
+# Required: standard, wide, portrait, dark, or grid.
+layout: grid
+
+# Optional: desktop column count for the grid layout only (1, 2, 3, or 4; defaults to 3).
+columns: 2
+
+# Optional: override the layout preset's colours using 3-, 6-, or 8-digit hex values.
+colors:
+  background: "#171717"
+  foreground: "#F3F1EB"
+
+# Required: one or more images using manifest keys, with optional captions.
+images:
+  - file: "DSC0001.jpg"
+    caption: "Optional caption for the first image."
+  - file: "DSC0002.jpg"

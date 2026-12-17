@@ -1,0 +1,32 @@
+schemaVersion: 1
+title: "Milano"
+slug: milano
+year: 2026
+theme: travel
+orientation: landscape
+cover: "DSC03675.jpg"
+layout: grid
+columns: 2
+images:
+  - file: "DSC03675.jpg"
+  - file: "DSC03902.jpg"
+  - file: "DSC03914.jpg"
+  - file: "DSC03917.jpg"
+  - file: "DSC03924.jpg"
+  - file: "DSC03925.jpg"
+  - file: "DSC03928.jpg"
+  - file: "DSC03935.jpg"
+  - file: "DSC03937.jpg"
+  - file: "DSC03940.jpg"
+  - file: "DSC03942.jpg"
+  - file: "DSC03943.jpg"
+  - file: "DSC04018.jpg"
+  - file: "DSC04021.jpg"
+  - file: "DSC04022.jpg"
+  - file: "DSC04032.jpg"
+  - file: "DSC04033.jpg"
+  - file: "DSC04043.jpg"
+  - file: "DSC04048.jpg"
+  - file: "DSC04052.jpg"
+  - file: "DSC04091.jpg"
+  - file: "DSC04094.jpg"

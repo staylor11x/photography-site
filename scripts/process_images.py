@@ -14,6 +14,7 @@ COLLECTION_NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 COLLECTION_LAYOUTS = ("standard", "wide", "portrait", "dark", "grid")
 COLLECTION_ORIENTATIONS = ("landscape", "portrait")
 COLLECTION_COLUMN_COUNTS = (1, 2, 3, 4)
+COLLECTION_THEMES = ("abstract", "travel")
 
 
 def parse_args() -> argparse.Namespace:
@@ -36,6 +37,11 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--title", help="Collection title (default: derived from the collection slug).")
     parser.add_argument("--year", type=int, help="Collection year (default: current year).")
+    parser.add_argument(
+        "--theme",
+        choices=COLLECTION_THEMES,
+        help="Theme for the generated collection YAML (required unless --no-yaml).",
+    )
     parser.add_argument(
         "--layout",
         choices=COLLECTION_LAYOUTS,
@@ -131,6 +137,7 @@ def build_collection_yaml(
     collection: str,
     title: str,
     year: int,
+    theme: str,
     orientation: str,
     cover: str,
     layout: str,
@@ -143,6 +150,7 @@ def build_collection_yaml(
         f"title: {yaml_quote(title)}",
         f"slug: {collection}",
         f"year: {year}",
+        f"theme: {theme}",
         f"orientation: {orientation}",
     ]
     if description:
@@ -167,6 +175,13 @@ def main() -> int:
 
     if args.columns is not None and args.layout != "grid":
         print("--columns can only be used with --layout grid.", file=sys.stderr)
+        return 1
+
+    if not args.no_yaml and args.theme is None:
+        print(
+            "--theme is required when generating collection YAML (use --no-yaml to skip YAML).",
+            file=sys.stderr,
+        )
         return 1
 
     if not COLLECTION_NAME_PATTERN.fullmatch(collection):
@@ -239,6 +254,7 @@ def main() -> int:
         collection=collection,
         title=args.title or default_title(collection),
         year=args.year if args.year is not None else date.today().year,
+        theme=args.theme,
         orientation=orientation,
         cover=cover,
         layout=args.layout,

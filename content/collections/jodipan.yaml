@@ -2,6 +2,8 @@ schemaVersion: 1
 title: "Jodipan"
 slug: jodipan
 year: 2026
+theme: travel
+order: 2
 orientation: portrait
 cover: "DSC02178.jpg"
 layout: grid

@@ -105,14 +105,16 @@ The `publishing/` folder is ignored by Git. Do not stage or commit its contents.
 Run the processor from the repository root:
 
 ```bash
-python scripts/process_images.py publishing/<slug> <slug>
+python scripts/process_images.py publishing/<slug> <slug> --theme travel
 ```
 
 Example:
 
 ```bash
-python scripts/process_images.py publishing/coastal-morning coastal-morning
+python scripts/process_images.py publishing/coastal-morning coastal-morning --theme travel
 ```
+
+Use `--theme abstract` or `--theme travel` to assign the collection to its homepage theme. `--theme` is required when generating YAML; pass `--no-yaml` if you only want to process images.
 
 The processor creates responsive derivatives and a manifest:
 
@@ -136,7 +138,7 @@ It also creates a starter collection YAML file:
 content/collections/<slug>.yaml
 ```
 
-The generated YAML includes every source image in filename order, uses the first image as the cover, derives the title from the slug, uses the current year, and sets the default layout to `standard`.
+The generated YAML includes every source image in filename order, uses the first image as the cover, derives the title from the slug, uses the current year, sets the selected `theme`, and sets the default layout to `standard`.
 
 The processor:
 
@@ -155,6 +157,7 @@ Optional YAML generation flags:
 ```text
 --title "Coastal Morning"      Collection title; defaults to the slug in title case
 --year 2026                    Collection year; defaults to the current year
+--theme travel                 abstract or travel; required when generating YAML
 --layout wide                  standard, wide, portrait, dark, or grid; defaults to standard
 --columns 2                    Desktop column count for grid: 1, 2, 3, or 4; defaults to 3
 --orientation portrait         landscape or portrait; defaults to the cover image orientation
@@ -167,7 +170,7 @@ Optional YAML generation flags:
 Example with metadata options:
 
 ```bash
-python scripts/process_images.py publishing/coastal-morning coastal-morning --title "Coastal Morning" --year 2026 --layout wide --description "A study of early light along the coast."
+python scripts/process_images.py publishing/coastal-morning coastal-morning --title "Coastal Morning" --year 2026 --theme travel --layout wide --description "A study of early light along the coast."
 ```
 
 If `content/collections/<slug>.yaml` already exists, the processor leaves it unchanged so manual captions and metadata are not lost. To regenerate it from scratch, pass `--overwrite-yaml`.
@@ -199,6 +202,7 @@ schemaVersion: 1
 title: "Coastal Morning"
 slug: coastal-morning
 year: 2026
+theme: travel
 orientation: landscape
 description: "A short editorial description of the collection."
 cover: "01.jpg"
@@ -212,10 +216,11 @@ images:
 
 Edit the generated values as needed:
 
-- Set the final `title`, `year`, `layout`, and optional `description`.
+- Set the final `title`, `year`, `theme`, `layout`, and optional `description`.
+- To choose which collection cover represents a theme on the homepage, add `featured: true` to one collection per theme.
 - For `grid`, set `columns` to `1`, `2`, `3`, or `4` for the desktop column count (defaults to `3`). Tablet screens drop to at most two columns and mobile screens drop to one. The grid flows images into the shortest column and caps portrait height when one or two columns are shown.
 - Add captions to individual images under `images`.
-- Add an optional `theme.background` and `theme.foreground` override.
+- Add optional `colors.background` and `colors.foreground` overrides.
 - Reorder entries under `images` to change display order.
 - Change `cover` if a different image should represent the collection on the homepage.
 
@@ -227,16 +232,21 @@ Required fields:
 - `title` — display title.
 - `slug` — must match the YAML filename, output folder, and collection URL.
 - `year` — collection year.
-- `cover` — manifest key for the homepage cover image.
+- `theme` — `abstract` or `travel`; assigns the collection to its homepage theme.
+- `cover` — manifest key for the collection cover image.
 - `layout` — `standard`, `wide`, `portrait`, `dark`, or `grid`.
 - `images` — one or more entries with a `file` and optional `caption`.
+
+See `content/collection.example.yaml` for an annotated example showing every available field.
 
 Optional fields:
 
 - `description` — short collection introduction.
 - `orientation` — `landscape` or `portrait`; defaults to `landscape`.
 - `columns` — desktop column count for `grid`: `1`, `2`, `3`, or `4`; defaults to `3`.
-- `theme.background` and `theme.foreground` — 3-, 6-, or 8-digit hex colours.
+- `featured` — set to `true` on one collection per theme to use its cover on the homepage.
+- `order` — controls list position within its theme; lower numbers appear first. Collections without an `order` follow numbered collections, then fall back to newest year and title.
+- `colors.background` and `colors.foreground` — 3-, 6-, or 8-digit hex colours.
 
 Layout presets:
 
@@ -258,10 +268,10 @@ Do not use derivative filenames such as `01-2400.webp` in the YAML.
 
 The order of entries under `images` is the display order. The cover must reference an image that exists in the manifest. It does not have to be the first image, but it usually should be the intended homepage image.
 
-Optional theme override:
+Optional colour override:
 
 ```yaml
-theme:
+colors:
   background: "#F3F1EB"
   foreground: "#292929"
 ```
@@ -387,6 +397,7 @@ Old generated files remain when sources are removed or renamed. Remove only the 
 ## Collection checklist
 
 - [ ] Slug is lowercase and unique.
+- [ ] Collection `theme` is set to `abstract` or `travel`.
 - [ ] Selected exports are in `publishing/<slug>/`.
 - [ ] Source filenames are sequential and lowercase.
 - [ ] Processor completed and generated `public/images/<slug>/manifest.json`.

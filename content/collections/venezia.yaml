@@ -1,0 +1,43 @@
+schemaVersion: 1
+title: "Venezia"
+slug: venezia
+year: 2026
+theme: travel
+featured: true
+order: 1
+orientation: landscape
+cover: "DSC03691.jpg"
+layout: grid
+columns: 2
+images:
+  - file: "DSC03691.jpg"
+  - file: "DSC03694.jpg"
+  - file: "DSC03696.jpg"
+  - file: "DSC03699.jpg"
+  - file: "DSC03702.jpg"
+  - file: "DSC03704.jpg"
+  - file: "DSC03707.jpg"
+  - file: "DSC03714.jpg"
+  - file: "DSC03719.jpg"
+  - file: "DSC03742.jpg"
+  - file: "DSC03743.jpg"
+  - file: "DSC03744.jpg"
+  - file: "DSC03763.jpg"
+  - file: "DSC03775.jpg"
+  - file: "DSC03776.jpg"
+  - file: "DSC03786.jpg"
+  - file: "DSC03792.jpg"
+  - file: "DSC03802.jpg"
+  - file: "DSC03803.jpg"
+  - file: "DSC03817.jpg"
+  - file: "DSC03818.jpg"
+  - file: "DSC03823.jpg"
+  - file: "DSC03827.jpg"
+  - file: "DSC03839.jpg"
+  - file: "DSC03845.jpg"
+  - file: "DSC03856.jpg"
+  - file: "DSC03858.jpg"
+  - file: "DSC03879.jpg"
+  - file: "DSC03888.jpg"
+  - file: "DSC03890.jpg"
+  - file: "DSC03902.jpg"

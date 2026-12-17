@@ -1,0 +1,750 @@
+{
+  "schemaVersion": 1,
+  "collection": "venezia",
+  "images": {
+    "DSC03691.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "DSC03691-600.webp",
+          "jpg": "DSC03691-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "DSC03691-1600.webp",
+          "jpg": "DSC03691-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "DSC03691-2400.webp",
+          "jpg": "DSC03691-2400.jpg"
+        }
+      ]
+    },
+    "DSC03694.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03694-600.webp",
+          "jpg": "DSC03694-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03694-1600.webp",
+          "jpg": "DSC03694-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03694-2400.webp",
+          "jpg": "DSC03694-2400.jpg"
+        }
+      ]
+    },
+    "DSC03696.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03696-600.webp",
+          "jpg": "DSC03696-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03696-1600.webp",
+          "jpg": "DSC03696-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03696-2400.webp",
+          "jpg": "DSC03696-2400.jpg"
+        }
+      ]
+    },
+    "DSC03699.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03699-600.webp",
+          "jpg": "DSC03699-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03699-1600.webp",
+          "jpg": "DSC03699-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03699-2400.webp",
+          "jpg": "DSC03699-2400.jpg"
+        }
+      ]
+    },
+    "DSC03702.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03702-600.webp",
+          "jpg": "DSC03702-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03702-1600.webp",
+          "jpg": "DSC03702-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03702-2400.webp",
+          "jpg": "DSC03702-2400.jpg"
+        }
+      ]
+    },
+    "DSC03704.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03704-600.webp",
+          "jpg": "DSC03704-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03704-1600.webp",
+          "jpg": "DSC03704-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03704-2400.webp",
+          "jpg": "DSC03704-2400.jpg"
+        }
+      ]
+    },
+    "DSC03707.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03707-600.webp",
+          "jpg": "DSC03707-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03707-1600.webp",
+          "jpg": "DSC03707-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03707-2400.webp",
+          "jpg": "DSC03707-2400.jpg"
+        }
+      ]
+    },
+    "DSC03714.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03714-600.webp",
+          "jpg": "DSC03714-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03714-1600.webp",
+          "jpg": "DSC03714-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03714-2400.webp",
+          "jpg": "DSC03714-2400.jpg"
+        }
+      ]
+    },
+    "DSC03719.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03719-600.webp",
+          "jpg": "DSC03719-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03719-1600.webp",
+          "jpg": "DSC03719-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03719-2400.webp",
+          "jpg": "DSC03719-2400.jpg"
+        }
+      ]
+    },
+    "DSC03742.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "DSC03742-600.webp",
+          "jpg": "DSC03742-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "DSC03742-1600.webp",
+          "jpg": "DSC03742-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "DSC03742-2400.webp",
+          "jpg": "DSC03742-2400.jpg"
+        }
+      ]
+    },
+    "DSC03743.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03743-600.webp",
+          "jpg": "DSC03743-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03743-1600.webp",
+          "jpg": "DSC03743-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03743-2400.webp",
+          "jpg": "DSC03743-2400.jpg"
+        }
+      ]
+    },
+    "DSC03744.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "DSC03744-600.webp",
+          "jpg": "DSC03744-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "DSC03744-1600.webp",
+          "jpg": "DSC03744-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "DSC03744-2400.webp",
+          "jpg": "DSC03744-2400.jpg"
+        }
+      ]
+    },
+    "DSC03763.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03763-600.webp",
+          "jpg": "DSC03763-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03763-1600.webp",
+          "jpg": "DSC03763-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03763-2400.webp",
+          "jpg": "DSC03763-2400.jpg"
+        }
+      ]
+    },
+    "DSC03775.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03775-600.webp",
+          "jpg": "DSC03775-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03775-1600.webp",
+          "jpg": "DSC03775-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03775-2400.webp",
+          "jpg": "DSC03775-2400.jpg"
+        }
+      ]
+    },
+    "DSC03776.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "DSC03776-600.webp",
+          "jpg": "DSC03776-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "DSC03776-1600.webp",
+          "jpg": "DSC03776-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "DSC03776-2400.webp",
+          "jpg": "DSC03776-2400.jpg"
+        }
+      ]
+    },
+    "DSC03786.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03786-600.webp",
+          "jpg": "DSC03786-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03786-1600.webp",
+          "jpg": "DSC03786-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03786-2400.webp",
+          "jpg": "DSC03786-2400.jpg"
+        }
+      ]
+    },
+    "DSC03792.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03792-600.webp",
+          "jpg": "DSC03792-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03792-1600.webp",
+          "jpg": "DSC03792-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03792-2400.webp",
+          "jpg": "DSC03792-2400.jpg"
+        }
+      ]
+    },
+    "DSC03802.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "DSC03802-600.webp",
+          "jpg": "DSC03802-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "DSC03802-1600.webp",
+          "jpg": "DSC03802-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "DSC03802-2400.webp",
+          "jpg": "DSC03802-2400.jpg"
+        }
+      ]
+    },
+    "DSC03803.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03803-600.webp",
+          "jpg": "DSC03803-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03803-1600.webp",
+          "jpg": "DSC03803-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03803-2400.webp",
+          "jpg": "DSC03803-2400.jpg"
+        }
+      ]
+    },
+    "DSC03817.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03817-600.webp",
+          "jpg": "DSC03817-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03817-1600.webp",
+          "jpg": "DSC03817-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03817-2400.webp",
+          "jpg": "DSC03817-2400.jpg"
+        }
+      ]
+    },
+    "DSC03818.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "DSC03818-600.webp",
+          "jpg": "DSC03818-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "DSC03818-1600.webp",
+          "jpg": "DSC03818-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "DSC03818-2400.webp",
+          "jpg": "DSC03818-2400.jpg"
+        }
+      ]
+    },
+    "DSC03823.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03823-600.webp",
+          "jpg": "DSC03823-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03823-1600.webp",
+          "jpg": "DSC03823-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03823-2400.webp",
+          "jpg": "DSC03823-2400.jpg"
+        }
+      ]
+    },
+    "DSC03827.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03827-600.webp",
+          "jpg": "DSC03827-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03827-1600.webp",
+          "jpg": "DSC03827-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03827-2400.webp",
+          "jpg": "DSC03827-2400.jpg"
+        }
+      ]
+    },
+    "DSC03839.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "DSC03839-600.webp",
+          "jpg": "DSC03839-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "DSC03839-1600.webp",
+          "jpg": "DSC03839-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "DSC03839-2400.webp",
+          "jpg": "DSC03839-2400.jpg"
+        }
+      ]
+    },
+    "DSC03845.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03845-600.webp",
+          "jpg": "DSC03845-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03845-1600.webp",
+          "jpg": "DSC03845-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03845-2400.webp",
+          "jpg": "DSC03845-2400.jpg"
+        }
+      ]
+    },
+    "DSC03856.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03856-600.webp",
+          "jpg": "DSC03856-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03856-1600.webp",
+          "jpg": "DSC03856-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03856-2400.webp",
+          "jpg": "DSC03856-2400.jpg"
+        }
+      ]
+    },
+    "DSC03858.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03858-600.webp",
+          "jpg": "DSC03858-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03858-1600.webp",
+          "jpg": "DSC03858-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03858-2400.webp",
+          "jpg": "DSC03858-2400.jpg"
+        }
+      ]
+    },
+    "DSC03879.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "DSC03879-600.webp",
+          "jpg": "DSC03879-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "DSC03879-1600.webp",
+          "jpg": "DSC03879-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "DSC03879-2400.webp",
+          "jpg": "DSC03879-2400.jpg"
+        }
+      ]
+    },
+    "DSC03888.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "DSC03888-600.webp",
+          "jpg": "DSC03888-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "DSC03888-1600.webp",
+          "jpg": "DSC03888-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "DSC03888-2400.webp",
+          "jpg": "DSC03888-2400.jpg"
+        }
+      ]
+    },
+    "DSC03890.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "DSC03890-600.webp",
+          "jpg": "DSC03890-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "DSC03890-1600.webp",
+          "jpg": "DSC03890-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "DSC03890-2400.webp",
+          "jpg": "DSC03890-2400.jpg"
+        }
+      ]
+    },
+    "DSC03902.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "DSC03902-600.webp",
+          "jpg": "DSC03902-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "DSC03902-1600.webp",
+          "jpg": "DSC03902-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "DSC03902-2400.webp",
+          "jpg": "DSC03902-2400.jpg"
+        }
+      ]
+    }
+  }
+}
