@@ -25,7 +25,7 @@ const collections = getCollectionSummaries(theme.slug);
     </header>
     <div class="collection-grid">
       {collections.map((collection, index) => (
-        <CollectionCard collection={collection} priority={index < 2} />
+        <CollectionCard collection={collection} number={index + 1} priority={index < 2} />
       ))}
     </div>
   </main>

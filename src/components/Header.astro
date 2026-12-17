@@ -1,7 +1,14 @@
 ---
 import { withBase } from '../lib/url';
+
+interface Props {
+  meta?: string;
+}
+
+const { meta } = Astro.props;
 ---
 
 <header class="site-header">
   <a class="monogram" href={withBase('/')} aria-label="Photography archive home">ST</a>
+  {meta && <p class="site-header-meta">{meta}</p>}
 </header>

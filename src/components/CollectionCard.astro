@@ -4,10 +4,12 @@ import { withBase } from '../lib/url';
 
 interface Props {
   collection: CollectionSummary;
+  number: number;
   priority?: boolean;
 }
 
-const { collection, priority = false } = Astro.props;
+const { collection, number, priority = false } = Astro.props;
+const numberLabel = String(number).padStart(2, '0');
 const isLandscape = collection.orientation === 'landscape';
 const sizes = isLandscape
   ? '(min-width: 37.5rem) 50vw, 100vw'
@@ -21,6 +23,10 @@ const jpgSrcset = collection.coverImage.variants
 ---
 
 <a class="collection-card" href={withBase(`/collections/${collection.slug}/`)} data-orientation={collection.orientation}>
+  <div class="collection-meta">
+    <h2 class="collection-title"><span class="archive-number">{numberLabel}</span> / {collection.title}</h2>
+    <span class="collection-year">{collection.year}</span>
+  </div>
   <div class="collection-cover">
     <picture>
       <source type="image/webp" srcset={webpSrcset} sizes={sizes} />
@@ -36,9 +42,5 @@ const jpgSrcset = collection.coverImage.variants
         fetchpriority={priority ? 'high' : undefined}
       />
     </picture>
-  </div>
-  <div class="collection-meta">
-    <h2 class="collection-title">{collection.title}</h2>
-    <span class="collection-year">{collection.year}</span>
   </div>
 </a>

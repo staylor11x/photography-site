@@ -5,14 +5,23 @@ import ThemeCard from '../components/ThemeCard.astro';
 import { getThemeSummaries } from '../lib/collections';
 
 const themes = getThemeSummaries();
+const archiveYear = new Date().getFullYear();
+const biography = 'One day I will add a bio';
 ---
 
 <BaseLayout title="Photography">
-  <Header />
+  <Header meta={`Photographic Archive · ${archiveYear}`} />
   <main class="site-main">
-    <h1 class="visually-hidden">Photography themes</h1>
-    <section class="theme-grid" aria-label="Photography themes">
-      {themes.map((theme, index) => <ThemeCard theme={theme} priority={index < 2} />)}
+    <section class="home-intro" aria-labelledby="home-title">
+      <h1 class="home-title" id="home-title">Welcome</h1>
+      <p class="home-biography">{biography}</p>
+    </section>
+    <section class="archive" aria-label="Photography themes">
+      <div class="theme-grid">
+        {themes.map((theme, index) => (
+          <ThemeCard theme={theme} number={index + 1} priority={index < 2} />
+        ))}
+      </div>
     </section>
   </main>
 </BaseLayout>

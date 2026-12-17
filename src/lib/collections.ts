@@ -354,6 +354,10 @@ export function getCollectionSummaries(theme?: ThemeSlug): CollectionSummary[] {
 }
 
 const themeOrder: ThemeSlug[] = ['abstract', 'travel'];
+const themeTitles: Record<ThemeSlug, string> = {
+  abstract: 'Abstract',
+  travel: 'Travel',
+};
 
 export function getThemeSummaries(): ThemeSummary[] {
   const collections = getCollections();
@@ -368,7 +372,7 @@ export function getThemeSummaries(): ThemeSummary[] {
     return [
       {
         slug,
-        title: slug,
+        title: themeTitles[slug],
         coverImage: featured.coverImage,
       },
     ];
