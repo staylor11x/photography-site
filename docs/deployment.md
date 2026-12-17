@@ -89,6 +89,8 @@ Then apply the cache metadata described above if deploying manually; the GitHub 
 - GCS static website hosting serves `photography/index.html` for `/photography/` and returns the bucket's configured 404 page for missing paths unless Cloudflare routing is added later.
 - GCS object metadata sets `Cache-Control`. GCS static website hosting does not set the security headers that the legacy `firebase.json` configured (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`). If those headers are needed, add them with Cloudflare Response Header Transform Rules after explicit approval; do not change Cloudflare in this issue.
 - After a deployment, purge Cloudflare cache if stale assets are observed and approved; image filenames are not fingerprinted, so `/photography/images/**` uses a one-day cache.
+- Verified on the first deployment: Cloudflare served `/photography/favicon.svg` with `Cache-Control: public, max-age=14400, must-revalidate` even though the GCS object metadata is `public, max-age=0, must-revalidate`. HTML pages, `_astro` assets, and images matched the intended origin cache headers. If an exact favicon TTL matters, use an approved Cloudflare rule rather than changing the workflow metadata.
+- `/photography` without a trailing slash returns a GCS 301 to `http://www.scott-taylor11.com/photography/index.html`, which resolves over HTTPS with 200. Missing paths under `/photography/` return a 404 HTML page via Cloudflare.
 
 ## Rollback and troubleshooting
 
