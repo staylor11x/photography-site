@@ -2,7 +2,7 @@
 
 This guide covers the complete local workflow for adding a real photography collection, from selected exports to a validated local preview and Git pull request.
 
-Firebase deployment is a separate step. See [Deployment](deployment.md) when the hosting setup is ready.
+Deployment is a separate step. See [Deployment](deployment.md) for the GCS prefix deployment setup.
 
 ## Overview
 
@@ -328,7 +328,7 @@ publishing/<slug>/
 
 Create a feature branch, commit the collection, push it, and open a pull request. The CI build job runs `npm run build` and validates the collection and image references.
 
-Merge after the build check passes. Deployment is separate; see [Deployment](deployment.md) when Firebase Hosting is configured.
+Merge after the build check passes. Deployment is separate; see [Deployment](deployment.md).
 
 ## Rerunning the processor
 
