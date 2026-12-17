@@ -44,7 +44,7 @@ winter-fields
 studio-tests
 ```
 
-Do not reuse an existing sample slug such as `coastal-light`, `city-fragments`, `northern-quiet`, or `still-life` unless you intentionally want to replace that collection.
+Slugs must be unique across `content/collections/`. Do not reuse an existing collection slug unless you intentionally want to replace that collection.
 
 The slug controls the output folder and the collection URL:
 

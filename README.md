@@ -4,7 +4,7 @@ Personal photography website for curated collections.
 
 ## Status
 
-Phase 2 technical foundation is complete. The Astro site, homepage collection index, collection pages, content validation, responsive sample images, and GCS deployment workflow are implemented. The site builds for the `/photography/` path on the existing personal-site domain. Phase 3 is adding the first real collection through the local publishing workflow; see `docs/curating-a-collection.md`. The first live deployment and its separate WIF access setup are documented in `docs/deployment.md`.
+Phase 2 technical foundation is complete. The Astro site, homepage collection index, collection pages, content validation, responsive image pipeline, and GCS deployment workflow are implemented. The site builds for the `/photography/` path on the existing personal-site domain. Phase 3 is adding the first real collection through the local publishing workflow; see `docs/curating-a-collection.md`. The first live deployment and its separate WIF access setup are documented in `docs/deployment.md`.
 
 ## Development
 
@@ -23,7 +23,6 @@ The site is served under the `/photography/` base path in development, preview, 
 
 - `src/` — Astro layouts, components, pages, and styles.
 - `content/collections/` — collection metadata in YAML.
-- `sample-images/` — small placeholder source images used for the demo.
 - `scripts/process_images.py` — local image derivative, manifest, and starter collection YAML generator.
 - `publishing/` — local, Git-ignored source exports used as image-processing input.
 - `public/images/` — website-ready image assets and collection manifests.
@@ -60,7 +59,7 @@ Theme colours default to the Phase 1 off-white palette. The `dark` layout defaul
 
 Build-time validation checks the YAML schema, required fields, duplicate slugs, layout values, colour values, image manifests, and cover/image variant references.
 
-Sample collections use placeholder images processed into responsive derivatives.
+Collections use processed responsive derivatives stored under `public/images/<slug>/`.
 
 ## Image processing
 
@@ -73,13 +72,13 @@ python -m pip install -r scripts/requirements.txt
 Run the processor with an input folder and collection slug:
 
 ```bash
-python scripts/process_images.py sample-images/coastal-light coastal-light
+python scripts/process_images.py publishing/coastal-morning coastal-morning
 ```
 
 Input images are read from the given folder:
 
 ```text
-sample-images/coastal-light/
+publishing/coastal-morning/
   01.jpg
   02.jpg
 ```
@@ -91,7 +90,7 @@ Useful options include `--title`, `--year`, `--layout`, `--columns`, `--orientat
 The script writes WebP and JPEG derivatives with long edges of 600, 1600, and 2400 pixels, preserving aspect ratio without cropping. It strips EXIF/GPS and other source metadata, and writes a manifest consumed by the site:
 
 ```text
-public/images/coastal-light/
+public/images/coastal-morning/
   01-600.webp
   01-600.jpg
   01-1600.webp
