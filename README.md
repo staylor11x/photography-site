@@ -119,7 +119,7 @@ The site builds to `dist/` for the `/photography/` path and deploys to the `phot
 
 See `docs/deployment.md` for WIF expectations, repository variables, prefix-only dry-run and production commands, cache headers, Cloudflare/DNS assumptions, rollback, and troubleshooting.
 
-Images remain static assets under `/photography/images/` for the initial version. Firebase Storage is a separate future evaluation; the legacy Firebase Hosting files are not used by the active workflow.
+Images remain static assets under `/photography/images/` for the initial version. See [Image storage evaluation](docs/image-storage-evaluation.md) for the evaluation of Cloudflare R2 as the preferred future image host (compared with Firebase Storage and a dedicated GCS bucket); the legacy Firebase Hosting files are not used by the active workflow.
 
 ## Notes
 

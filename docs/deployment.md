@@ -18,7 +18,7 @@ Deployment remains independent from the personal-site repository: this repositor
 - `firebase.json` and `.firebaserc` are retained only as legacy placeholders for a possible future Firebase Storage evaluation and are not used by the active workflow. Firebase Hosting deployment is retired.
 - No GCP keys or tokens are stored in the repository. Repository variables supply environment-specific values.
 
-Images remain static assets under `/photography/images/` for the initial version. Moving images to Firebase Storage or a dedicated bucket is a separate future evaluation; Firebase Storage is not configured here.
+Images remain static assets under `/photography/images/` for the initial version. Moving images to Cloudflare R2, the preferred option evaluated alongside Firebase Storage and a dedicated GCS bucket, is a separate future evaluation documented in [Image storage evaluation](image-storage-evaluation.md); no image hosting is configured here.
 
 ## Prerequisites
 
