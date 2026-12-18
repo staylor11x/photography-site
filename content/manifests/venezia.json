@@ -1,0 +1,750 @@
+{
+  "schemaVersion": 1,
+  "collection": "venezia",
+  "images": {
+    "DSC03691.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "venezia/DSC03691-556cade28273-600.webp",
+          "jpg": "venezia/DSC03691-556cade28273-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "venezia/DSC03691-478038a0b504-1600.webp",
+          "jpg": "venezia/DSC03691-478038a0b504-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "venezia/DSC03691-096cd4228bcd-2400.webp",
+          "jpg": "venezia/DSC03691-096cd4228bcd-2400.jpg"
+        }
+      ]
+    },
+    "DSC03694.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03694-8d1b8bca3f70-600.webp",
+          "jpg": "venezia/DSC03694-8d1b8bca3f70-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03694-606fe840c521-1600.webp",
+          "jpg": "venezia/DSC03694-606fe840c521-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03694-d8d77e3818ca-2400.webp",
+          "jpg": "venezia/DSC03694-d8d77e3818ca-2400.jpg"
+        }
+      ]
+    },
+    "DSC03696.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03696-dad7f400faaf-600.webp",
+          "jpg": "venezia/DSC03696-dad7f400faaf-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03696-866df010a8e9-1600.webp",
+          "jpg": "venezia/DSC03696-866df010a8e9-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03696-888d0f18058f-2400.webp",
+          "jpg": "venezia/DSC03696-888d0f18058f-2400.jpg"
+        }
+      ]
+    },
+    "DSC03699.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03699-a47e93b7c474-600.webp",
+          "jpg": "venezia/DSC03699-a47e93b7c474-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03699-08e12ab9e54e-1600.webp",
+          "jpg": "venezia/DSC03699-08e12ab9e54e-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03699-2136769609ee-2400.webp",
+          "jpg": "venezia/DSC03699-2136769609ee-2400.jpg"
+        }
+      ]
+    },
+    "DSC03702.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03702-c60c4cb33a9e-600.webp",
+          "jpg": "venezia/DSC03702-c60c4cb33a9e-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03702-736d4212ddff-1600.webp",
+          "jpg": "venezia/DSC03702-736d4212ddff-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03702-685bff1f34ad-2400.webp",
+          "jpg": "venezia/DSC03702-685bff1f34ad-2400.jpg"
+        }
+      ]
+    },
+    "DSC03704.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03704-c79324a68d34-600.webp",
+          "jpg": "venezia/DSC03704-c79324a68d34-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03704-ce0e51c8ffe9-1600.webp",
+          "jpg": "venezia/DSC03704-ce0e51c8ffe9-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03704-9437f43487a1-2400.webp",
+          "jpg": "venezia/DSC03704-9437f43487a1-2400.jpg"
+        }
+      ]
+    },
+    "DSC03707.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03707-519f2fb3ca8c-600.webp",
+          "jpg": "venezia/DSC03707-519f2fb3ca8c-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03707-3a9dbf608e0a-1600.webp",
+          "jpg": "venezia/DSC03707-3a9dbf608e0a-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03707-477523b86475-2400.webp",
+          "jpg": "venezia/DSC03707-477523b86475-2400.jpg"
+        }
+      ]
+    },
+    "DSC03714.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03714-c00c5bb22292-600.webp",
+          "jpg": "venezia/DSC03714-c00c5bb22292-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03714-51e40ae3ec35-1600.webp",
+          "jpg": "venezia/DSC03714-51e40ae3ec35-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03714-9d020063c188-2400.webp",
+          "jpg": "venezia/DSC03714-9d020063c188-2400.jpg"
+        }
+      ]
+    },
+    "DSC03719.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03719-06eb1ba7097f-600.webp",
+          "jpg": "venezia/DSC03719-06eb1ba7097f-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03719-0825d40f85c9-1600.webp",
+          "jpg": "venezia/DSC03719-0825d40f85c9-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03719-aa5ac494a94d-2400.webp",
+          "jpg": "venezia/DSC03719-aa5ac494a94d-2400.jpg"
+        }
+      ]
+    },
+    "DSC03742.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "venezia/DSC03742-544f0056c009-600.webp",
+          "jpg": "venezia/DSC03742-544f0056c009-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "venezia/DSC03742-76be1c42f377-1600.webp",
+          "jpg": "venezia/DSC03742-76be1c42f377-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "venezia/DSC03742-8dfd8938b908-2400.webp",
+          "jpg": "venezia/DSC03742-8dfd8938b908-2400.jpg"
+        }
+      ]
+    },
+    "DSC03743.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03743-1c393fbf3530-600.webp",
+          "jpg": "venezia/DSC03743-1c393fbf3530-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03743-8107f7eb6995-1600.webp",
+          "jpg": "venezia/DSC03743-8107f7eb6995-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03743-3f4e7b661c2c-2400.webp",
+          "jpg": "venezia/DSC03743-3f4e7b661c2c-2400.jpg"
+        }
+      ]
+    },
+    "DSC03744.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "venezia/DSC03744-fdc875817a0d-600.webp",
+          "jpg": "venezia/DSC03744-fdc875817a0d-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "venezia/DSC03744-e7789ac4b586-1600.webp",
+          "jpg": "venezia/DSC03744-e7789ac4b586-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "venezia/DSC03744-5e17f3a75bec-2400.webp",
+          "jpg": "venezia/DSC03744-5e17f3a75bec-2400.jpg"
+        }
+      ]
+    },
+    "DSC03763.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03763-e3a6a7854725-600.webp",
+          "jpg": "venezia/DSC03763-e3a6a7854725-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03763-a9904d09cfeb-1600.webp",
+          "jpg": "venezia/DSC03763-a9904d09cfeb-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03763-4b4876a2c8bc-2400.webp",
+          "jpg": "venezia/DSC03763-4b4876a2c8bc-2400.jpg"
+        }
+      ]
+    },
+    "DSC03775.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03775-8b2251ae8770-600.webp",
+          "jpg": "venezia/DSC03775-8b2251ae8770-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03775-e617fbb5b4a3-1600.webp",
+          "jpg": "venezia/DSC03775-e617fbb5b4a3-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03775-9c2f0c9f894c-2400.webp",
+          "jpg": "venezia/DSC03775-9c2f0c9f894c-2400.jpg"
+        }
+      ]
+    },
+    "DSC03776.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "venezia/DSC03776-00e2efb67c16-600.webp",
+          "jpg": "venezia/DSC03776-00e2efb67c16-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "venezia/DSC03776-7271fc599a7f-1600.webp",
+          "jpg": "venezia/DSC03776-7271fc599a7f-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "venezia/DSC03776-1229a2e1871e-2400.webp",
+          "jpg": "venezia/DSC03776-1229a2e1871e-2400.jpg"
+        }
+      ]
+    },
+    "DSC03786.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03786-427472647cb4-600.webp",
+          "jpg": "venezia/DSC03786-427472647cb4-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03786-6a155b57d2b2-1600.webp",
+          "jpg": "venezia/DSC03786-6a155b57d2b2-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03786-68aec16c5230-2400.webp",
+          "jpg": "venezia/DSC03786-68aec16c5230-2400.jpg"
+        }
+      ]
+    },
+    "DSC03792.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03792-69f9ed5359df-600.webp",
+          "jpg": "venezia/DSC03792-69f9ed5359df-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03792-701f667fd07b-1600.webp",
+          "jpg": "venezia/DSC03792-701f667fd07b-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03792-733b790ab506-2400.webp",
+          "jpg": "venezia/DSC03792-733b790ab506-2400.jpg"
+        }
+      ]
+    },
+    "DSC03802.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "venezia/DSC03802-8dc761664ece-600.webp",
+          "jpg": "venezia/DSC03802-8dc761664ece-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "venezia/DSC03802-bc5410a18e64-1600.webp",
+          "jpg": "venezia/DSC03802-bc5410a18e64-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "venezia/DSC03802-d3e66caf271e-2400.webp",
+          "jpg": "venezia/DSC03802-d3e66caf271e-2400.jpg"
+        }
+      ]
+    },
+    "DSC03803.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03803-5a82d6f50887-600.webp",
+          "jpg": "venezia/DSC03803-5a82d6f50887-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03803-ac5264f53184-1600.webp",
+          "jpg": "venezia/DSC03803-ac5264f53184-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03803-dd4ef4357f2f-2400.webp",
+          "jpg": "venezia/DSC03803-dd4ef4357f2f-2400.jpg"
+        }
+      ]
+    },
+    "DSC03817.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03817-40ee40030c6e-600.webp",
+          "jpg": "venezia/DSC03817-40ee40030c6e-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03817-5fb69a8416ae-1600.webp",
+          "jpg": "venezia/DSC03817-5fb69a8416ae-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03817-ba6739429d27-2400.webp",
+          "jpg": "venezia/DSC03817-ba6739429d27-2400.jpg"
+        }
+      ]
+    },
+    "DSC03818.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "venezia/DSC03818-d7730a0ab2ab-600.webp",
+          "jpg": "venezia/DSC03818-d7730a0ab2ab-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "venezia/DSC03818-c974d1ca34de-1600.webp",
+          "jpg": "venezia/DSC03818-c974d1ca34de-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "venezia/DSC03818-fcdcb772730c-2400.webp",
+          "jpg": "venezia/DSC03818-fcdcb772730c-2400.jpg"
+        }
+      ]
+    },
+    "DSC03823.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03823-6056ac8281ad-600.webp",
+          "jpg": "venezia/DSC03823-6056ac8281ad-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03823-7cca85d8f52d-1600.webp",
+          "jpg": "venezia/DSC03823-7cca85d8f52d-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03823-90098690df98-2400.webp",
+          "jpg": "venezia/DSC03823-90098690df98-2400.jpg"
+        }
+      ]
+    },
+    "DSC03827.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03827-d642e47d66d4-600.webp",
+          "jpg": "venezia/DSC03827-d642e47d66d4-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03827-753d2a34b594-1600.webp",
+          "jpg": "venezia/DSC03827-753d2a34b594-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03827-cc017fb526f0-2400.webp",
+          "jpg": "venezia/DSC03827-cc017fb526f0-2400.jpg"
+        }
+      ]
+    },
+    "DSC03839.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "venezia/DSC03839-9f126b0a358b-600.webp",
+          "jpg": "venezia/DSC03839-9f126b0a358b-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "venezia/DSC03839-145bae919146-1600.webp",
+          "jpg": "venezia/DSC03839-145bae919146-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "venezia/DSC03839-d54c9df04e03-2400.webp",
+          "jpg": "venezia/DSC03839-d54c9df04e03-2400.jpg"
+        }
+      ]
+    },
+    "DSC03845.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03845-c34817a257d5-600.webp",
+          "jpg": "venezia/DSC03845-c34817a257d5-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03845-7ad1b01ef680-1600.webp",
+          "jpg": "venezia/DSC03845-7ad1b01ef680-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03845-9849b0983166-2400.webp",
+          "jpg": "venezia/DSC03845-9849b0983166-2400.jpg"
+        }
+      ]
+    },
+    "DSC03856.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03856-ec0ba2c37413-600.webp",
+          "jpg": "venezia/DSC03856-ec0ba2c37413-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03856-aeda6ac6a8fb-1600.webp",
+          "jpg": "venezia/DSC03856-aeda6ac6a8fb-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03856-23ab62a53e71-2400.webp",
+          "jpg": "venezia/DSC03856-23ab62a53e71-2400.jpg"
+        }
+      ]
+    },
+    "DSC03858.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03858-e16b51c11273-600.webp",
+          "jpg": "venezia/DSC03858-e16b51c11273-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03858-8e71c5ef375f-1600.webp",
+          "jpg": "venezia/DSC03858-8e71c5ef375f-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03858-7f131e2031e4-2400.webp",
+          "jpg": "venezia/DSC03858-7f131e2031e4-2400.jpg"
+        }
+      ]
+    },
+    "DSC03879.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "venezia/DSC03879-41d570ae4287-600.webp",
+          "jpg": "venezia/DSC03879-41d570ae4287-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "venezia/DSC03879-6c9c1b1d4a90-1600.webp",
+          "jpg": "venezia/DSC03879-6c9c1b1d4a90-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "venezia/DSC03879-c3428f21e79a-2400.webp",
+          "jpg": "venezia/DSC03879-c3428f21e79a-2400.jpg"
+        }
+      ]
+    },
+    "DSC03888.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "venezia/DSC03888-166fa4ccdaaa-600.webp",
+          "jpg": "venezia/DSC03888-166fa4ccdaaa-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "venezia/DSC03888-1017e3b365e7-1600.webp",
+          "jpg": "venezia/DSC03888-1017e3b365e7-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "venezia/DSC03888-c87654cf4f2a-2400.webp",
+          "jpg": "venezia/DSC03888-c87654cf4f2a-2400.jpg"
+        }
+      ]
+    },
+    "DSC03890.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "venezia/DSC03890-592004b4bd30-600.webp",
+          "jpg": "venezia/DSC03890-592004b4bd30-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "venezia/DSC03890-662ac5a676ef-1600.webp",
+          "jpg": "venezia/DSC03890-662ac5a676ef-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "venezia/DSC03890-dd129440f623-2400.webp",
+          "jpg": "venezia/DSC03890-dd129440f623-2400.jpg"
+        }
+      ]
+    },
+    "DSC03902.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "venezia/DSC03902-52bd5ad024a8-600.webp",
+          "jpg": "venezia/DSC03902-52bd5ad024a8-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "venezia/DSC03902-113f848ea215-1600.webp",
+          "jpg": "venezia/DSC03902-113f848ea215-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "venezia/DSC03902-a8299cd45a97-2400.webp",
+          "jpg": "venezia/DSC03902-a8299cd45a97-2400.jpg"
+        }
+      ]
+    }
+  }
+}

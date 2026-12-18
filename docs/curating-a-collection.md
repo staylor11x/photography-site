@@ -1,24 +1,28 @@
 # Curating a collection
 
-This guide covers the complete local workflow for adding a real photography collection, from selected exports to a validated local preview and Git pull request.
+This guide covers the complete local workflow for adding a real photography collection, from selected exports to verified R2 derivatives, a validated local preview, and a Git pull request.
 
-Deployment is a separate step. See [Deployment](deployment.md) for the GCS prefix deployment setup.
+Image hosting is Cloudflare R2; provision it and configure local `rclone` with [Cloudflare R2 setup](r2-setup.md). Static-site deployment is separate; see [Deployment](deployment.md).
 
 ## Overview
 
-The publishing flow has four parts:
+The publishing flow has five parts:
 
 1. Put selected website-ready exports in a local input folder.
-2. Run the image processor to create responsive derivatives, a manifest, and a starter collection YAML file.
-3. Review and edit the generated YAML metadata and captions.
-4. Validate, preview, and commit only the published assets and metadata.
+2. Run the image processor to stage fingerprinted derivatives, build the manifest, and generate a starter collection YAML.
+3. Upload the staged derivatives to R2 and verify them; use `--publish` so the manifest is only finalized after verification.
+4. Review and edit the generated YAML metadata and captions.
+5. Validate, preview, and commit only the manifest, YAML, and website source.
 
-The input exports are not committed. The generated web assets and the YAML file are committed.
+Input exports and generated image binaries are not committed. The manifests, collection YAML, and website source are committed.
 
 ```text
 publishing/<slug>/                  Local input only, ignored by Git
-public/images/<slug>/               Generated web assets, committed
+publishing/processed/<slug>/        Staged fingerprinted derivatives, ignored
+publishing/backup/                  Local backups, ignored
+content/manifests/<slug>.json       Image manifest, committed
 content/collections/<slug>.yaml     Collection metadata, committed
+site.config.yaml                    R2 image base URL, committed
 ```
 
 ## Prerequisites
@@ -27,6 +31,7 @@ content/collections/<slug>.yaml     Collection metadata, committed
 - Python 3.11 or newer.
 - Pillow 10.1.0, installed from the documented requirements file.
 - A small, deliberately selected set of exported photographs.
+- For uploading or auditing: `rclone` configured with the bucket-scoped R2 token as described in [Cloudflare R2 setup](r2-setup.md). Ordinary offline processing does not need `rclone` or credentials.
 
 Install the image-processing dependency from the repository root:
 
@@ -46,10 +51,13 @@ studio-tests
 
 Slugs must be unique across `content/collections/`. Do not reuse an existing collection slug unless you intentionally want to replace that collection.
 
-The slug controls the output folder and the collection URL:
+The slug controls the staging folder, manifest path, R2 object prefix, and collection URL:
 
 ```text
-public/images/<slug>/
+publishing/processed/<slug>/
+content/manifests/<slug>.json
+photography/images/<slug>/... on R2
+https://images.scott-taylor11.com/photography/images/<slug>/<file>
 /photography/collections/<slug>/
 ```
 
@@ -98,11 +106,11 @@ Naming rules:
 - Do not use spaces or duplicate stems. `01.jpg` and `01.png` in the same folder are rejected because both have the stem `01`.
 - The filename becomes the manifest key used by the YAML file, so keep it stable after publishing.
 
-The `publishing/` folder is ignored by Git. Do not stage or commit its contents. Only the processed assets in `public/images/<slug>/` belong in the repository.
+The `publishing/` folder is ignored by Git. Do not stage or commit its contents. Generated derivatives live under `publishing/processed/<slug>/`; only `content/manifests/<slug>.json`, `content/collections/<slug>.yaml`, and website source belong in Git.
 
 ## 4. Process the images and generate the YAML
 
-Run the processor from the repository root:
+Run the processor from the repository root for an offline staging pass:
 
 ```bash
 python scripts/process_images.py publishing/<slug> <slug> --theme travel
@@ -114,23 +122,32 @@ Example:
 python scripts/process_images.py publishing/coastal-morning coastal-morning --theme travel
 ```
 
+This offline pass stages derivatives, writes `content/manifests/<slug>.json` for validation, and generates the starter YAML. It does not upload or verify R2 objects, so image binaries will not load until published and verified, and you should not commit that offline manifest. Once [Cloudflare R2 setup](r2-setup.md) is complete, run with `--publish` (and only with approval to upload) to upload, verify, and then write the manifest:
+
+```bash
+python scripts/process_images.py publishing/coastal-morning coastal-morning --theme travel --publish
+```
+
 Use `--theme abstract` or `--theme travel` to assign the collection to its homepage theme. `--theme` is required when generating YAML; pass `--no-yaml` if you only want to process images.
 
-The processor creates responsive derivatives and a manifest:
+The processor stages responsive derivatives with per-variant 12-hex-character SHA-256 fingerprints and writes a manifest. Each fingerprint covers the variant dimensions plus the WebP and JPEG bytes; every filename uses this pattern (`<12-hex-hash>` is a placeholder; each target gets a different hash):
 
 ```text
-public/images/<slug>/
-  01-600.webp
-  01-600.jpg
-  01-1600.webp
-  01-1600.jpg
-  01-2400.webp
-  01-2400.jpg
-  02-600.webp
-  02-600.jpg
+publishing/processed/<slug>/
+  01-<12-hex-hash>-600.webp
+  01-<12-hex-hash>-600.jpg
+  01-<12-hex-hash>-1600.webp
+  01-<12-hex-hash>-1600.jpg
+  01-<12-hex-hash>-2400.webp
+  01-<12-hex-hash>-2400.jpg
+  02-<12-hex-hash>-600.webp
+  02-<12-hex-hash>-600.jpg
   ...
-  manifest.json
+
+content/manifests/<slug>.json
 ```
+
+Manifest variant paths are relative, such as `<slug>/01-<12-hex-hash>-600.webp`, and resolve against `image_base_url` in `site.config.yaml`: `https://images.scott-taylor11.com/photography/images`. The matching R2 key adds `/photography/images/` in front, for example `photography/images/<slug>/01-<12-hex-hash>-600.webp`.
 
 It also creates a starter collection YAML file:
 
@@ -144,13 +161,14 @@ The processor:
 
 - Applies EXIF orientation before resizing.
 - Preserves aspect ratio without cropping.
-- Generates 600, 1600, and 2400 pixel long-edge variants, or smaller variants when the source is smaller.
+- Generates 600, 1600, and 2400 pixel long-edge variants; a smaller source keeps its native size and is not upscaled.
 - Writes WebP and JPEG versions of each variant.
-- Clears metadata before saving the published derivatives.
-- Writes a manifest that the site uses for responsive image markup and validation.
+- Clears EXIF/GPS and other metadata before saving the derivatives.
+- Fingerprints each WebP/JPEG variant pair and writes a manifest that the site uses for responsive image markup and offline validation.
+- With `--publish`, uploads staged derivatives to `r2:photography-images/photography/images/<slug>/` using `rclone copy` with one-year immutable cache headers, verifies them with `rclone check`, and writes or replaces `content/manifests/<slug>.json` only after verification succeeds.
 - Generates the starter YAML file unless `--no-yaml` is passed.
 
-The processor does not modify the source exports.
+The processor does not modify the source exports. An existing manifest is left unchanged if processing or `--publish` verification fails.
 
 Optional YAML generation flags:
 
@@ -167,6 +185,8 @@ Optional YAML generation flags:
 --no-yaml                      Process images without generating a YAML file
 ```
 
+Other useful flags include `--staging-dir`, `--manifest-dir`, and `--publish`. The `--audit` mode compares every remote object under the shared `/photography/images/` prefix with all committed manifests; run it after publishing and before cleanup.
+
 Example with metadata options:
 
 ```bash
@@ -177,10 +197,10 @@ If `content/collections/<slug>.yaml` already exists, the processor leaves it unc
 
 ### Check metadata stripping
 
-Spot-check the generated derivatives with Pillow:
+Spot-check the staged derivatives with Pillow:
 
 ```bash
-python -c "from pathlib import Path; from PIL import Image; [print(p.name, 'exif=', len(im.getexif()), 'gps=', bool(im.getexif().get_ifd(34853))) for p in sorted(Path('public/images/<slug>').glob('*')) if p.suffix.lower() in {'.jpg', '.jpeg', '.webp'} for im in [Image.open(p)]]"
+python -c "from pathlib import Path; from PIL import Image; [print(p.name, 'exif=', len(im.getexif()), 'gps=', bool(im.getexif().get_ifd(34853))) for p in sorted(Path('publishing/processed/<slug>').glob('*')) if p.suffix.lower() in {'.jpg', '.jpeg', '.webp'} for im in [Image.open(p)]]"
 ```
 
 Replace `<slug>` with the collection slug. Each derivative should report:
@@ -189,7 +209,7 @@ Replace `<slug>` with the collection slug. Each derivative should report:
 exif= 0 gps= False
 ```
 
-Do not publish derivatives that still contain EXIF or GPS metadata.
+Do not upload or publish derivatives that still contain EXIF or GPS metadata.
 
 ## 5. Review and edit the generated YAML
 
@@ -264,7 +284,7 @@ images:
   - file: 01.jpg
 ```
 
-Do not use derivative filenames such as `01-2400.webp` in the YAML.
+Do not use derivative filenames such as `01-a81c93d2f0e4-2400.webp` in the YAML.
 
 The order of entries under `images` is the display order. The cover must reference an image that exists in the manifest. It does not have to be the first image, but it usually should be the intended homepage image.
 
@@ -278,21 +298,20 @@ colors:
 
 ## 6. Validate and preview locally
 
-Build the site to run content and image validation:
+Build the site to run content and offline image-manifest validation:
 
 ```bash
 npm run build
 ```
 
-The build fails when:
+Validation reads `site.config.yaml` and `content/manifests/`; it does not read image binaries or contact R2. The build fails when:
 
-- YAML is invalid.
-- A required field is missing.
-- A slug is duplicated.
-- A layout or colour value is invalid.
-- The manifest is missing.
+- `site.config.yaml` is missing or `image_base_url` is not a valid absolute HTTPS base URL without credentials, query, or fragment.
+- YAML is invalid, a required field is missing, a slug is duplicated, or a layout or colour value is invalid.
+- A manifest is missing, invalid JSON, or does not match its collection slug.
+- A manifest path is unsafe, does not use `<slug>/...` relative to the image base URL, lacks a 12-hex fingerprint, has a mismatched WebP/JPEG fingerprint or width, has duplicate variants, or does not cover exactly the `600`, `1600`, and `2400` targets.
+- The product dimensions do not match the largest variant.
 - The cover or a referenced image is missing from the manifest.
-- A WebP or JPEG derivative referenced by the manifest is missing.
 
 Start the development server:
 
@@ -301,6 +320,8 @@ npm run dev
 ```
 
 Open `http://localhost:4321/photography/` (or the URL printed by Astro if it uses a different port).
+
+Images load from the configured R2 base URL, so complete the R2 setup and publish/verify the derivatives first. The build and page markup can still be checked offline, but image binaries will not load from a local `dist/` or `public/` path.
 
 Check:
 
@@ -326,33 +347,38 @@ Preview also uses the `/photography/` base path; open `http://localhost:4321/pho
 Stage only the intended files:
 
 ```text
+site.config.yaml                    if changed
+content/manifests/<slug>.json       only after upload verification for a new/updated collection
 content/collections/<slug>.yaml
-public/images/<slug>/
 ```
 
 Do not stage:
 
 ```text
 publishing/<slug>/
+publishing/processed/<slug>/
+publishing/backup/
+public/images/
+rclone configuration or credentials
 ```
 
-Create a feature branch, commit the collection, push it, and open a pull request. The CI build job runs `npm run build` and validates the collection and image references.
+The first three are local working data; `public/images/` is legacy tracked content that requires a separately approved cleanup after verified upload. Never stage or paste secrets.
 
-Merge after the build check passes. Deployment is separate; see [Deployment](deployment.md).
+Create a feature branch, commit the collection, push it, and open a pull request. The CI build job runs `npm run build` and validates the collection and manifest references offline. Merge after the build check passes. Deployment is separate; see [Deployment](deployment.md).
 
 ## Rerunning the processor
 
-Rerunning the processor for the same slug overwrites generated derivatives for the current source files, but it does not remove old derivatives for files that were removed or renamed.
+Rerunning the processor for the same source files produces the same fingerprinted derivative filenames. If sources are edited, added, removed, or renamed, new fingerprints and filenames are generated. The processor removes stale managed derivative files from the local staging folder automatically after generation, but old remote R2 objects remain until explicitly cleaned up. `--publish` uploads and verifies staged files but does not delete remote objects.
 
 An existing `content/collections/<slug>.yaml` is left unchanged by default so captions and manual metadata are not lost. If the source selection changed, either add or remove the affected `images` entries manually, or pass `--overwrite-yaml` to regenerate the YAML from the current source files. Regenerating discards captions and other manual edits.
 
 If you change the source selection:
 
-1. Confirm which generated files are stale.
-2. Remove only the stale generated files from `public/images/<slug>/`.
-3. Rerun the processor.
-4. Update the YAML manually, or rerun with `--overwrite-yaml` and reapply intended metadata and captions.
-5. Run `npm run build` again.
+1. Confirm which remote derivatives are no longer referenced by the updated manifest.
+2. Rerun the processor, using `--publish` when ready to upload and verify; it cleans stale managed files from the local staging folder.
+3. Update the YAML manually, or rerun with `--overwrite-yaml` and reapply intended metadata and captions.
+4. Run `npm run build` again.
+5. After verification and explicit approval to delete, remove only unreferenced stale derivatives, then run `--audit` and confirm it reports no missing or extra objects.
 
 Never delete or overwrite source photographs. If you are unsure, use a new slug instead.
 
@@ -372,11 +398,15 @@ Use a slug such as `coastal-morning`, not `Coastal Morning`, `coastal_morning`, 
 
 ### Image not found in manifest
 
-The `cover` or `images[].file` value does not exactly match a source filename key in `manifest.json`. Check spelling, extension, and case.
+The `cover` or `images[].file` value does not exactly match a source filename key in `content/manifests/<slug>.json`. Check spelling, extension, and case, and confirm the manifest was written after successful processing.
 
-### Missing WebP or JPEG variant
+### Missing or invalid manifest
 
-The manifest references a derivative that is not present in `public/images/<slug>/`. Rerun the processor or restore the missing generated file.
+Run the processor and publish/verify it. The build fails if the manifest is missing, malformed, has unsafe or non-fingerprinted paths, has mismatched WebP/JPEG fingerprints or target widths, or does not cover the 600, 1600, and 2400 targets.
+
+### Publish verification failed
+
+Check the `rclone` remote name (`r2`), bucket (`photography-images`), scoped token, and network access. The manifest is not written or replaced until `rclone copy` and `rclone check` both succeed; fix the issue and rerun `--publish`.
 
 ### Collection YAML already exists
 
@@ -392,7 +422,7 @@ Do not publish them. Rerun the processor from the selected source exports, then 
 
 ### Stale images after rerunning
 
-Old generated files remain when sources are removed or renamed. Remove only the stale generated derivatives and rebuild.
+Old remote files remain when sources are removed or renamed; local staging files are cleaned automatically by the processor for the current selection. Update the manifest/YAML, and only remove unreferenced remote derivatives after verification and explicit approval. Run `--audit` before and after cleanup.
 
 ## Collection checklist
 
@@ -400,13 +430,16 @@ Old generated files remain when sources are removed or renamed. Remove only the 
 - [ ] Collection `theme` is set to `abstract` or `travel`.
 - [ ] Selected exports are in `publishing/<slug>/`.
 - [ ] Source filenames are sequential and lowercase.
-- [ ] Processor completed and generated `public/images/<slug>/manifest.json`.
+- [ ] R2 setup and local `rclone` are configured; upload approval was obtained.
+- [ ] Processor completed and staged fingerprinted derivatives under `publishing/processed/<slug>/`.
 - [ ] Metadata check reports no EXIF or GPS.
+- [ ] `--publish` succeeded, or the uploaded derivatives were otherwise verified before committing the manifest.
+- [ ] `content/manifests/<slug>.json` was written after verification.
 - [ ] Generated YAML was reviewed and edited as needed.
 - [ ] YAML uses manifest keys for cover and images.
 - [ ] Image order and captions are intentional.
 - [ ] Layout and optional theme are deliberate.
 - [ ] `npm run build` passes.
 - [ ] Homepage and collection page were checked at desktop, tablet, and mobile widths.
-- [ ] Only the YAML and `public/images/<slug>/` are staged.
+- [ ] Only `site.config.yaml` (if changed), the verified manifest, and the YAML are staged.
 - [ ] CI build validation passes on the pull request.

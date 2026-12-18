@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 import argparse
+import hashlib
+import io
 import json
 import re
+import shutil
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
@@ -15,19 +19,37 @@ COLLECTION_LAYOUTS = ("standard", "wide", "portrait", "dark", "grid")
 COLLECTION_ORIENTATIONS = ("landscape", "portrait")
 COLLECTION_COLUMN_COUNTS = (1, 2, 3, 4)
 COLLECTION_THEMES = ("abstract", "travel")
+DEFAULT_STAGING_DIR = Path("publishing/processed")
+DEFAULT_MANIFEST_DIR = Path("content/manifests")
+DEFAULT_RCLONE_REMOTE = "r2"
+DEFAULT_R2_BUCKET = "photography-images"
+DEFAULT_R2_KEY_PREFIX = "photography/images"
+CACHE_CONTROL = "public, max-age=31536000, immutable"
+FINGERPRINT_LENGTH = 12
+MANAGED_DERIVATIVE_PATTERN = re.compile(
+    rf"^.+-[0-9a-f]{{{FINGERPRINT_LENGTH}}}-(?:600|1600|2400)\.(?:webp|jpg)$"
+)
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Generate metadata-free WebP and JPEG derivatives and a collection YAML file."
+        description="Generate metadata-free WebP and JPEG derivatives, manifests, and optional R2 uploads."
     )
-    parser.add_argument("input_folder", type=Path, help="Folder containing source images.")
-    parser.add_argument("collection", help="Collection slug used for the output folder.")
+    parser.add_argument("input_folder", nargs="?", type=Path, help="Folder containing source images.")
+    parser.add_argument("collection", nargs="?", help="Collection slug used for the staging folder and manifest.")
     parser.add_argument(
+        "--staging-dir",
         "--output-dir",
+        dest="staging_dir",
         type=Path,
-        default=Path("public/images"),
-        help="Root output directory (default: public/images).",
+        default=DEFAULT_STAGING_DIR,
+        help="Root staging directory for derivatives (default: publishing/processed).",
+    )
+    parser.add_argument(
+        "--manifest-dir",
+        type=Path,
+        default=DEFAULT_MANIFEST_DIR,
+        help="Directory for committed manifests (default: content/manifests).",
     )
     parser.add_argument(
         "--yaml-dir",
@@ -67,6 +89,42 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Overwrite an existing collection YAML file (discards manual edits).",
     )
+    parser.add_argument(
+        "--publish",
+        action="store_true",
+        help="Upload staged derivatives with rclone, verify them, and only then write the manifest.",
+    )
+    parser.add_argument(
+        "--publish-staged",
+        nargs="?",
+        const="*",
+        metavar="SLUG",
+        help=(
+            "Upload and verify already-staged derivatives for SLUG, or all staged "
+            "collections if omitted, using existing manifests. Uses default rclone, "
+            "bucket, key-prefix, and immutable cache settings."
+        ),
+    )
+    parser.add_argument(
+        "--audit",
+        action="store_true",
+        help="Compare remote R2 objects under --r2-key-prefix with all manifests; no files are modified.",
+    )
+    parser.add_argument(
+        "--rclone-remote",
+        default=DEFAULT_RCLONE_REMOTE,
+        help="Local rclone remote configured for the R2 bucket (default: r2).",
+    )
+    parser.add_argument(
+        "--r2-bucket",
+        default=DEFAULT_R2_BUCKET,
+        help="R2 bucket name (default: photography-images).",
+    )
+    parser.add_argument(
+        "--r2-key-prefix",
+        default=DEFAULT_R2_KEY_PREFIX,
+        help="Shared R2 object key prefix (default: photography/images).",
+    )
     return parser.parse_args()
 
 
@@ -84,36 +142,59 @@ def variant_size(width: int, height: int, long_edge: int) -> tuple[int, int]:
     return max(1, round(width * scale)), max(1, round(height * scale))
 
 
-def process_source(source: Path, output_folder: Path) -> dict:
+def variant_fingerprint(width: int, height: int, webp_bytes: bytes, jpg_bytes: bytes) -> str:
+    digest = hashlib.sha256()
+    digest.update(f"{width}x{height}\n".encode("ascii"))
+    digest.update(len(webp_bytes).to_bytes(8, "big"))
+    digest.update(webp_bytes)
+    digest.update(len(jpg_bytes).to_bytes(8, "big"))
+    digest.update(jpg_bytes)
+    return digest.hexdigest()[:FINGERPRINT_LENGTH]
+
+
+def variant_filenames(source_stem: str, fingerprint: str, target: int) -> tuple[str, str]:
+    base = f"{source_stem}-{fingerprint}-{target}"
+    return f"{base}.webp", f"{base}.jpg"
+
+
+def encode_derivatives(image: Image.Image) -> tuple[bytes, bytes]:
+    webp_buffer = io.BytesIO()
+    image.save(webp_buffer, format="WEBP", quality=82, method=6)
+
+    jpg_buffer = io.BytesIO()
+    image.save(jpg_buffer, format="JPEG", quality=82, optimize=True, progressive=True)
+
+    return webp_buffer.getvalue(), jpg_buffer.getvalue()
+
+
+def process_source(source: Path, staging_folder: Path, collection: str) -> tuple[dict, set[str]]:
     with Image.open(source) as opened:
         oriented = ImageOps.exif_transpose(opened)
         rgb = to_rgb(oriented)
         rgb.info.clear()
 
     variants = []
+    generated_names: set[str] = set()
+
     for target in TARGET_LONG_EDGES:
         width, height = variant_size(rgb.width, rgb.height, target)
         resized = rgb if (width, height) == rgb.size else rgb.resize((width, height), Image.Resampling.LANCZOS)
         resized.info.clear()
 
-        webp_name = f"{source.stem}-{target}.webp"
-        jpg_name = f"{source.stem}-{target}.jpg"
+        webp_bytes, jpg_bytes = encode_derivatives(resized)
+        fingerprint = variant_fingerprint(width, height, webp_bytes, jpg_bytes)
+        webp_name, jpg_name = variant_filenames(source.stem, fingerprint, target)
 
-        resized.save(output_folder / webp_name, format="WEBP", quality=82, method=6)
-        resized.save(
-            output_folder / jpg_name,
-            format="JPEG",
-            quality=82,
-            optimize=True,
-            progressive=True,
-        )
+        (staging_folder / webp_name).write_bytes(webp_bytes)
+        (staging_folder / jpg_name).write_bytes(jpg_bytes)
+        generated_names.update((webp_name, jpg_name))
 
         variants.append(
             {
                 "width": width,
                 "height": height,
-                "webp": webp_name,
-                "jpg": jpg_name,
+                "webp": f"{collection}/{webp_name}",
+                "jpg": f"{collection}/{jpg_name}",
             }
         )
 
@@ -122,7 +203,255 @@ def process_source(source: Path, output_folder: Path) -> dict:
         "width": largest["width"],
         "height": largest["height"],
         "variants": variants,
+    }, generated_names
+
+
+def remove_stale_staged_files(staging_folder: Path, current_names: set[str]) -> None:
+    for path in staging_folder.iterdir():
+        if (
+            path.is_file()
+            and MANAGED_DERIVATIVE_PATTERN.fullmatch(path.name)
+            and path.name not in current_names
+        ):
+            path.unlink()
+
+
+def write_manifest(manifest_dir: Path, collection: str, manifest: dict) -> Path:
+    manifest_dir.mkdir(parents=True, exist_ok=True)
+    destination = manifest_dir / f"{collection}.json"
+    temporary = manifest_dir / f".{collection}.json.tmp"
+    temporary.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
+    temporary.replace(destination)
+    return destination
+
+
+def rclone_target(remote: str, bucket: str, key_prefix: str, collection: str | None = None) -> str:
+    parts = [bucket]
+    clean_prefix = key_prefix.strip("/")
+    if clean_prefix:
+        parts.append(clean_prefix)
+    if collection:
+        parts.append(collection)
+    return f"{remote}:" + "/".join(parts)
+
+
+def run_rclone(arguments: list[str], *, capture_stdout: bool = False) -> subprocess.CompletedProcess[str] | int:
+    try:
+        result = subprocess.run(arguments, text=True, capture_output=True, check=False)
+    except FileNotFoundError:
+        print("rclone was not found on PATH; install and configure it before publishing or auditing.", file=sys.stderr)
+        return 1
+
+    if capture_stdout:
+        if result.returncode != 0 and result.stderr.strip():
+            print(result.stderr.strip(), file=sys.stderr)
+        return result
+
+    if result.stdout.strip():
+        print(result.stdout.strip())
+    if result.stderr.strip():
+        print(result.stderr.strip(), file=sys.stderr)
+    if result.returncode != 0:
+        print(f"rclone command failed with exit code {result.returncode}.", file=sys.stderr)
+    return result.returncode
+
+
+def publish_derivatives(args: argparse.Namespace, collection: str, staging_folder: Path) -> int:
+    remote_target = rclone_target(args.rclone_remote, args.r2_bucket, args.r2_key_prefix, collection)
+    source = f"{staging_folder}/"
+    destination = f"{remote_target}/"
+
+    copy_command = [
+        "rclone",
+        "copy",
+        source,
+        destination,
+        "--checksum",
+        "--header-upload",
+        f"Cache-Control: {CACHE_CONTROL}",
+    ]
+    print(f"Uploading staged derivatives to {destination}")
+    copy_result = run_rclone(copy_command)
+    if copy_result != 0:
+        return int(copy_result)
+
+    check_command = ["rclone", "check", source, destination, "--checksum"]
+    print(f"Verifying remote derivatives at {destination}")
+    return int(run_rclone(check_command))
+
+
+def load_expected_variant_paths(manifest_dir: Path) -> tuple[set[str], list[str]]:
+    expected: set[str] = set()
+    errors: list[str] = []
+
+    if not manifest_dir.is_dir():
+        return expected, [f"Manifest directory not found: {manifest_dir}"]
+
+    manifest_paths = sorted(manifest_dir.glob("*.json"))
+    if not manifest_paths:
+        return expected, [f"No manifests found in {manifest_dir}"]
+
+    for manifest_path in manifest_paths:
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            errors.append(f"{manifest_path}: invalid manifest: {error}")
+            continue
+
+        images = manifest.get("images") if isinstance(manifest, dict) else None
+        if not isinstance(images, dict):
+            errors.append(f"{manifest_path}: manifest images must be an object")
+            continue
+
+        for source_key, entry in images.items():
+            variants = entry.get("variants") if isinstance(entry, dict) else None
+            if not isinstance(variants, list):
+                errors.append(f"{manifest_path}: images[{source_key!r}].variants must be an array")
+                continue
+            for variant in variants:
+                if not isinstance(variant, dict):
+                    errors.append(f"{manifest_path}: images[{source_key!r}] has an invalid variant")
+                    continue
+                for field in ("webp", "jpg"):
+                    value = variant.get(field)
+                    if not _is_safe_relative_path(value):
+                        errors.append(f"{manifest_path}: images[{source_key!r}].{field} has an unsafe path")
+                        continue
+                    expected.add(value)
+
+    return expected, errors
+
+
+def _is_safe_relative_path(value: object) -> bool:
+    if not isinstance(value, str) or not value:
+        return False
+    if value.startswith("/") or "\\" in value or "://" in value or "?" in value or "#" in value:
+        return False
+    if re.match(r"^[A-Za-z]:", value):
+        return False
+    segments = value.split("/")
+    return all(segment not in ("", ".", "..") for segment in segments)
+
+
+def publish_staged(args: argparse.Namespace) -> int:
+    if shutil.which("rclone") is None:
+        print(
+            "rclone is required for --publish-staged but was not found on PATH; install and configure it first.",
+            file=sys.stderr,
+        )
+        return 1
+
+    expected, errors = load_expected_variant_paths(args.manifest_dir)
+    if errors:
+        for error in errors:
+            print(error, file=sys.stderr)
+        return 1
+
+    staging_root = args.staging_dir
+    if not staging_root.is_dir():
+        print(f"Staging directory not found: {staging_root}", file=sys.stderr)
+        return 1
+
+    if args.publish_staged == "*":
+        slugs = sorted(path.name for path in staging_root.iterdir() if path.is_dir())
+        if not slugs:
+            print(f"No staged collection folders found in {staging_root}", file=sys.stderr)
+            return 1
+    else:
+        slugs = [args.publish_staged]
+
+    plans: list[tuple[str, Path]] = []
+    for slug in slugs:
+        if not COLLECTION_NAME_PATTERN.fullmatch(slug):
+            errors.append(f"Invalid collection slug for --publish-staged: {slug}")
+            continue
+
+        folder = staging_root / slug
+        if not folder.is_dir():
+            errors.append(f"Staged collection folder not found: {folder}")
+            continue
+
+        expected_files = {
+            path.split("/", 1)[1] for path in expected if path.startswith(f"{slug}/")
+        }
+        if not expected_files:
+            errors.append(f"No manifest variants found for staged collection: {slug}")
+            continue
+
+        actual_files = {path.name for path in folder.iterdir() if path.is_file()}
+        missing = sorted(expected_files - actual_files)
+        extra = sorted(actual_files - expected_files)
+        if missing or extra:
+            errors.append(
+                f"Staged files for {slug} do not match its manifest "
+                f"({len(missing)} missing, {len(extra)} extra)."
+            )
+            for name in missing:
+                errors.append(f"  MISSING: {slug}/{name}")
+            for name in extra:
+                errors.append(f"  EXTRA: {slug}/{name}")
+            continue
+
+        plans.append((slug, folder))
+
+    if errors:
+        for error in errors:
+            print(error, file=sys.stderr)
+        return 1
+
+    for slug, folder in plans:
+        print(f"Publishing staged derivatives for {slug}...")
+        result = publish_derivatives(args, slug, folder)
+        if result != 0:
+            print(
+                f"Upload or verification failed for {slug}. Existing manifests are unchanged.",
+                file=sys.stderr,
+            )
+            return 1
+
+    print(f"Uploaded and verified {len(plans)} staged collection(s); manifests already existed.")
+    return 0
+
+
+def audit_remote(args: argparse.Namespace, manifest_dir: Path) -> int:
+    expected, errors = load_expected_variant_paths(manifest_dir)
+    if errors:
+        for error in errors:
+            print(error, file=sys.stderr)
+        return 1
+
+    remote_target = rclone_target(args.rclone_remote, args.r2_bucket, args.r2_key_prefix)
+    result = run_rclone(
+        ["rclone", "lsf", "--recursive", "--files-only", f"{remote_target}/"],
+        capture_stdout=True,
+    )
+    if isinstance(result, int):
+        return result
+    if result.returncode != 0:
+        print(f"Could not list remote images under {remote_target}/.", file=sys.stderr)
+        return 1
+
+    remote = {
+        line.strip().replace("\\", "/")
+        for line in result.stdout.splitlines()
+        if line.strip()
     }
+    missing = sorted(expected - remote)
+    orphaned = sorted(remote - expected)
+
+    print(
+        f"Audit {remote_target}/: {len(expected)} manifest object(s), "
+        f"{len(remote)} remote object(s), {len(missing)} missing, {len(orphaned)} orphaned."
+    )
+    for path in missing:
+        print(f"MISSING: {path}")
+    for path in orphaned:
+        print(f"ORPHANED: {path}")
+
+    if missing or orphaned:
+        return 1
+    print("Audit passed: remote objects match manifests.")
+    return 0
 
 
 def yaml_quote(value: str) -> str:
@@ -170,6 +499,29 @@ def build_collection_yaml(
 
 def main() -> int:
     args = parse_args()
+
+    if args.publish_staged is not None:
+        if args.publish or args.audit:
+            print("--publish-staged cannot be combined with --publish or --audit.", file=sys.stderr)
+            return 1
+        if args.input_folder is not None or args.collection is not None:
+            print(
+                "--publish-staged does not take input_folder or collection positional arguments.",
+                file=sys.stderr,
+            )
+            return 1
+        return publish_staged(args)
+
+    if args.audit:
+        if args.publish:
+            print("--audit cannot be combined with --publish.", file=sys.stderr)
+            return 1
+        return audit_remote(args, args.manifest_dir)
+
+    if args.input_folder is None or args.collection is None:
+        print("input_folder and collection are required unless --audit is used.", file=sys.stderr)
+        return 1
+
     input_folder = args.input_folder
     collection = args.collection
 
@@ -187,6 +539,13 @@ def main() -> int:
     if not COLLECTION_NAME_PATTERN.fullmatch(collection):
         print(
             "Collection name must use lowercase letters, numbers, and hyphens.",
+            file=sys.stderr,
+        )
+        return 1
+
+    if args.publish and shutil.which("rclone") is None:
+        print(
+            "rclone is required for --publish but was not found on PATH; install and configure it first.",
             file=sys.stderr,
         )
         return 1
@@ -217,26 +576,39 @@ def main() -> int:
         print(f"Cover image not found in input folder: {cover}", file=sys.stderr)
         return 1
 
-    output_folder = args.output_dir / collection
-    output_folder.mkdir(parents=True, exist_ok=True)
+    staging_folder = args.staging_dir / collection
+    staging_folder.mkdir(parents=True, exist_ok=True)
 
     manifest_images = {}
+    generated_names: set[str] = set()
     for source in sources:
-        manifest_images[source.name] = process_source(source, output_folder)
+        entry, names = process_source(source, staging_folder, collection)
+        manifest_images[source.name] = entry
+        generated_names.update(names)
+
+    remove_stale_staged_files(staging_folder, generated_names)
 
     manifest = {
         "schemaVersion": 1,
         "collection": collection,
         "images": manifest_images,
     }
-    (output_folder / "manifest.json").write_text(
-        json.dumps(manifest, indent=2) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
 
-    print(f"Processed {len(sources)} image(s) into {output_folder}")
-    print(f"Manifest: {output_folder / 'manifest.json'}")
+    if args.publish:
+        publish_result = publish_derivatives(args, collection, staging_folder)
+        if publish_result != 0:
+            print(
+                "Upload or verification failed; manifest was not written and any existing manifest is unchanged.",
+                file=sys.stderr,
+            )
+            return 1
+        print("Remote verification passed; finalizing manifest.")
+    else:
+        print("Offline mode: manifest will be written without R2 upload verification.")
+
+    manifest_path = write_manifest(args.manifest_dir, collection, manifest)
+    print(f"Staged {len(sources)} image(s) in {staging_folder}")
+    print(f"Manifest: {manifest_path}")
 
     if args.no_yaml:
         return 0

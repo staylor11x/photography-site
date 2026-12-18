@@ -11,6 +11,9 @@ node_modules/
 # Local publishing inputs
 publishing/
 
+# Legacy image binaries are ignored after migration to R2
+/public/images/
+
 # Build / framework output
 dist/
 build/

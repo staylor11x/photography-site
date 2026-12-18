@@ -1,13 +1,19 @@
 # Image storage evaluation
 
 This document evaluates moving published image derivatives out of Git and
-records **Cloudflare R2 as the preferred image host**. It covers the current
-static approach, the proposed R2 architecture, the publishing workflow, manifest
-and URL resolution, fingerprinted caching, security and cost controls, and a
-future migration outline.
+records **Cloudflare R2 as the adopted image host**. It covers the previous
+static approach, the R2 architecture, the implemented publishing workflow,
+manifest and URL resolution, fingerprinted caching, security and cost controls,
+and rollout status.
 
-This is research and design only. No bucket, API token, DNS record, cache/WAF
-rule, IAM change, workflow change, or image migration was created or applied.
+The offline implementation is in progress on the issue #21 feature branch:
+`site.config.yaml`, offline manifest validation in `src/lib/collections.ts`,
+staged fingerprinted derivatives, `content/manifests/<slug>.json`,
+`scripts/process_images.py` with `--publish`/`--audit`, migration tooling, and
+the workflow cache-header change are in the worktree. R2 provisioning, uploads,
+removal of legacy `public/images/**`, and live deployment remain pending owner
+setup and explicit approval; see [Cloudflare R2 setup](r2-setup.md), issue #20,
+and issue #21.
 
 Pricing, quotas, plan features, and regional availability are time-sensitive.
 Figures below were checked on **18 December 2026** against the linked
@@ -15,10 +21,18 @@ Cloudflare documentation.
 
 ## Recommendation summary
 
-- Move published image derivatives to a **dedicated Cloudflare R2 bucket** served
-  publicly through the custom domain **`images.scott-taylor11.com`**.
-- Keep the existing local processing workflow, collection YAML structure, Astro
-  components, and GCS-hosted static site deployment.
+- Move published image derivatives to the dedicated Cloudflare R2 bucket
+  `photography-images`, served publicly through the custom domain
+  `images.scott-taylor11.com` under the shared path prefix
+  `/photography/images/`.
+- Store all collection objects under the shared R2 key prefix
+  `photography/images/<slug>/...`, giving public URLs of the form
+  `https://images.scott-taylor11.com/photography/images/<slug>/<file>`. One
+  Free-plan path-prefix rate-limit rule then covers all current and future
+  collections without matching `www.scott-taylor11.com` pages.
+- Preserve the existing collection YAML structure, Astro components, and
+  GCS-hosted static site deployment; replace filesystem image checks with
+  offline manifest validation and resolve image URLs from `site.config.yaml`.
 - Upload derivatives directly from the owner's machine with a bucket-scoped R2
   token and a CLI uploader (`rclone` recommended); remove image binaries from
   Git going forward.
@@ -32,67 +46,77 @@ Cloudflare documentation.
   backend API, add signed URLs, or add user accounts. None of those is needed
   for public static photography assets.
 
-## Current approach: static images in Git and the existing bucket
+## Previous approach: static images in Git and the existing bucket
 
-Images are generated locally, committed to Git, built into the static site, and
-synced to the existing GCS bucket alongside HTML, CSS, and JavaScript.
+Before the R2 migration, images were generated locally, committed to Git, built
+into the static site, and synced to the existing GCS bucket alongside HTML, CSS,
+and JavaScript. This is the pre-migration baseline retained for evaluation
+context; the legacy files remain tracked only until upload verification and
+explicit approval to remove them.
 
-### Generation and storage
+### Generation and storage (pre-migration)
 
-- `scripts/process_images.py` reads source exports from `publishing/<slug>/`
-  (Git-ignored) and writes derivatives and a manifest to `public/images/<slug>/`:
+- The original `scripts/process_images.py` read source exports from
+  `publishing/<slug>/` (Git-ignored) and wrote derivatives and a manifest to
+  `public/images/<slug>/`:
   - WebP and JPEG at long edges of 600, 1600, and 2400 pixels, preserving aspect
     ratio without cropping (quality 82).
-  - EXIF, GPS, and other source metadata are stripped before saving.
-  - `manifest.json` maps each source filename to its width, height, and variant
-    filenames.
-- The derivatives and `manifest.json` are committed to Git under
+  - EXIF, GPS, and other source metadata were stripped before saving.
+  - `manifest.json` mapped each source filename to its width, height, and
+    variant filenames.
+- Those derivatives and `manifest.json` were committed to Git under
   `public/images/`. At the time of this evaluation the directory was about
   120 MB across five collections. The planned image library is approximately
   1–2 GB, which is not sustainable as committed Git assets.
 
-### Rendering and URL resolution
+### Rendering and URL resolution (pre-migration)
 
-- `src/lib/collections.ts` loads each collection manifest, resolves `file`
-  values to `/images/<slug>/<file>`, and validates at build time that every
-  referenced cover and variant exists under `public/`.
-- `src/lib/url.ts` applies the Astro `base` (`/photography`), so the public URL
-  is `/photography/images/<slug>/<file>`.
+- `src/lib/collections.ts` loaded each collection manifest, resolved `file`
+  values to `/images/<slug>/<file>`, and validated at build time that every
+  referenced cover and variant existed under `public/`.
+- `src/lib/url.ts` applied the Astro `base` (`/photography`), so the public URL
+  was `/photography/images/<slug>/<file>`.
 - `src/components/CollectionImage.astro` renders a `<picture>` element with a
   WebP `<source>` srcset and a JPEG `<img>` srcset, using manifest dimensions to
-  prevent layout shift.
+  prevent layout shift; this component is unchanged by the migration.
 - Astro builds statically; `public/` is copied into `dist/` and collection pages
   are generated under `dist/collections/<slug>/`.
 
-### Serving, caching, and deployment
+### Serving, caching, and deployment (pre-migration)
 
 - `.github/workflows/deploy.yml` builds `dist/` and runs
   `gcloud storage rsync dist gs://<bucket>/photography/ --recursive
   --delete-unmatched-destination-objects`, then applies object cache metadata:
   - HTML, JSON, and other files: `public, max-age=0, must-revalidate`.
   - `photography/_astro/**`: `public, max-age=31536000, immutable`.
-  - `photography/images/**`: `public, max-age=86400` (one day).
-- The destination is the `photography/` prefix of the existing bucket
-  `www.scott-taylor11.com` in `europe-west2` (London), served by GCS static
-  website hosting behind Cloudflare. The bucket root serves the personal site.
-- Image filenames are not fingerprinted, so image caching is limited to one day.
-- Git history is the current backup of published images; bucket versioning is
+  - The workflow no longer applies cache metadata to `photography/images/**`;
+    R2 images use immutable caching through the custom domain.
+- The destination for static HTML/CSS/JS remains the `photography/` prefix of
+  the existing bucket `www.scott-taylor11.com` in `europe-west2` (London),
+  served by GCS static website hosting behind Cloudflare. The bucket root serves
+  the personal site.
+- Before the migration, image filenames were not fingerprinted, so image caching
+  was limited to one day.
+- Git history contains the previously committed images; bucket versioning is
   not configured (see [Deployment](deployment.md)).
 - `firebase.json` and `.firebaserc` are legacy placeholders only and are not used
   by the active workflow.
 
-## Preferred architecture: Cloudflare R2
+## Chosen architecture: Cloudflare R2
 
-### Proposed arrangement
+### Implemented arrangement
 
-- One R2 bucket dedicated to published photography derivatives (for example
-  `photography-images`; final name chosen at implementation time).
-- One custom domain, provisionally `images.scott-taylor11.com`, connected to the
-  bucket. The domain is a new hostname in the existing Cloudflare zone/account
-  that already fronts `www.scott-taylor11.com`; no new Cloudflare account or
-  DNS provider is needed.
-- Public read access only through the custom domain. R2 buckets are private by
-  default; connecting a custom domain exposes the bucket read-only
+- One R2 bucket dedicated to published photography derivatives:
+  `photography-images` (Standard storage, Automatic location).
+- All collection objects live under the shared key prefix
+  `photography/images/<slug>/...`, so the custom domain exposes them at
+  `https://images.scott-taylor11.com/photography/images/<slug>/...`.
+- The custom domain `images.scott-taylor11.com` connects to the bucket. The
+  domain is a new hostname in the existing Cloudflare zone/account that already
+  fronts `www.scott-taylor11.com`; no new Cloudflare account or DNS provider is
+  needed.
+- Public read access is only through the custom domain. R2 buckets are private
+  by default; connecting a custom domain exposes the bucket read-only
   (`GET`/`HEAD` only) through Cloudflare. Object keys are not listable at the
   bucket root.
 - The `r2.dev` public development URL is disabled. It is rate-limited, not
@@ -102,6 +126,10 @@ synced to the existing GCS bucket alongside HTML, CSS, and JavaScript.
   token from the owner's machine only. The custom domain refuses writes.
 - No Firebase Storage, no new GCP bucket, no IAM/WIF changes, and no change to
   how the static HTML/CSS/JS is built or deployed.
+
+R2 has not been provisioned by an agent. Manual provisioning, local `rclone`
+configuration, and verification steps are documented in
+[Cloudflare R2 setup](r2-setup.md) and tracked in issue #20.
 
 ### Integration with the existing Cloudflare setup
 
@@ -172,48 +200,54 @@ Notes:
 - Cloudflare's CDN caches images at edge locations globally, as it already does
   for the existing site. If data residency must extend to edge caches, that is a
   separate Cloudflare configuration question and is not changed here.
-- No bucket or location was created in this evaluation.
+- No bucket or location was created by this document; provisioning is tracked
+  in issue #20. The implementation uses the **Automatic** location hint.
 
 ## Publishing workflow
 
-### Preserved local experience
+### Local experience
 
 1. Export selected photographs locally into `publishing/<slug>/`.
-2. Run the image processor; it produces optimised, fingerprinted derivatives, a
-   `manifest.json`, and a starter collection YAML.
-3. Upload the derivatives directly to R2 and verify the upload.
-4. Commit only the collection YAML, manifest, and website source (no image
-   binaries) to Git.
+2. Run `scripts/process_images.py`; it stages fingerprinted WebP/JPEG
+   derivatives under `publishing/processed/<slug>/`, writes
+   `content/manifests/<slug>.json`, and generates a starter collection YAML.
+3. For a verified upload, run the processor with `--publish` (after setup and
+   approval): it uploads with `rclone copy`, verifies with `rclone check`, and
+   writes or replaces the manifest only after verification succeeds.
+4. Commit the collection YAML, verified manifest, and any `site.config.yaml`
+   change (no image binaries) to Git.
 5. GitHub Actions builds and deploys the static website to the existing GCS
    prefix as before.
 
-The YAML workflow, local preview, and Git-based content review stay the same.
+YAML authoring, metadata review, and Git-based content review stay the same.
+Local preview reads images from R2, so upload and verification are needed for
+images to load; offline processing and builds do not require `rclone`.
 
-### Script change
+### Processor implementation
 
-The cleanest change is to keep `scripts/process_images.py` as the single entry
-point and add an **optional** publish step (for example `--publish`), with the
-upload/verification logic isolated in a small helper so processing still works
-offline without an uploader installed. A small separate
-`scripts/publish_images.py` is an acceptable alternative if simpler to review.
+The implemented processor keeps `scripts/process_images.py` as the single entry
+point and adds an optional `--publish` step, so offline processing still works
+without an uploader or credentials. A separate migration helper,
+`scripts/migrate_images.py`, converted existing collections' manifests and
+staged derivatives.
 
-Recommended behaviour:
+Implemented behavior:
 
-- Stage generated derivatives in a Git-ignored local directory (for example
-  under `publishing/<slug>/processed/`) rather than `public/images/`.
-- Write the committed manifest metadata (see below) only after derivatives are
-  generated; when publishing, upload and verify before finalising/committing the
-  manifest so Git never points at unuploaded objects.
-- Make re-runs idempotent: fingerprinted filenames mean re-uploading unchanged
-  images is a no-op at the URL level.
-- Keep existing flags (`--theme`, `--layout`, `--no-yaml`, `--overwrite-yaml`,
-  etc.) working.
+- Staged derivatives live in the Git-ignored `publishing/processed/<slug>/`
+  directory rather than `public/images/`.
+- Manifests live in `content/manifests/<slug>.json`. Offline runs write a local
+  manifest for validation; `--publish` uploads and verifies before writing or
+  replacing it, so committed metadata never points at unuploaded objects.
+- Fingerprinted filenames make re-runs idempotent at the URL level.
+- Existing flags (`--theme`, `--layout`, `--no-yaml`, `--overwrite-yaml`, etc.)
+  continue to work, and `--audit` compares the remote prefix with all manifests.
 
 ### Upload mechanism: rclone vs AWS CLI
 
-Both are simple S3-compatible CLI tools and require an R2 API token. Neither is
-installed or added by this evaluation; installing a tool requires owner
-approval.
+Both are simple S3-compatible CLI tools and require an R2 API token. `rclone`
+is the documented implementation choice and must be installed locally by the
+owner with approval; neither tool is vendored into the repository or needed in
+CI.
 
 - **`rclone` (recommended):** has a native Cloudflare R2 provider, is built for
   directory copy/sync, stores its config outside the repository, and supports
@@ -221,7 +255,7 @@ approval.
   - remote `r2:` configured with provider `Cloudflare`, region `auto`,
     endpoint `https://<account_id>.r2.cloudflarestorage.com`,
     `no_check_bucket = true` for a bucket-scoped token;
-  - `rclone copy <staging>/ r2:<bucket>/<slug>/ --checksum --header-upload "Cache-Control: public, max-age=31536000, immutable"`.
+  - `rclone copy <staging>/ r2:<bucket>/photography/images/<slug>/ --checksum --header-upload "Cache-Control: public, max-age=31536000, immutable"`.
   - Use `copy` (not destructive `sync`) for routine publishing; use an explicit
     audit/cleanup step for orphaned old derivatives.
 - **AWS CLI (viable alternative):** S3-compatible with
@@ -262,23 +296,23 @@ images:
   - file: "01.jpg"
 ```
 
-Introduce a single site-level configuration value (for example in a committed
-`site.config.yaml` read by `src/lib/collections.ts`):
+A single site-level configuration value is committed in `site.config.yaml` and
+read by `src/lib/collections.ts`:
 
 ```yaml
-image_base_url: "https://images.scott-taylor11.com"
+image_base_url: "https://images.scott-taylor11.com/photography/images"
 ```
 
-Prefer a site-level setting over repeating it in every collection YAML; keep an
-optional per-collection override only if it is ever needed. Switching to GCS or
-another host later should require changing configuration and upload target, not
-rewriting collection data or components. The same config could hold a relative
-path for the current GCS fallback (`/photography/images`).
+The site-level setting avoids repeating the base URL in every collection YAML.
+Switching to GCS or another host later requires changing configuration and the
+upload target, not rewriting collection data or components. Manifest paths
+remain relative to this base (`<slug>/<filename>`), while R2 object keys include
+the shared `photography/images/` prefix.
 
 ### Manifest shape
 
 The manifest continues to map logical source filenames to dimensions and
-relative variant paths, now including the fingerprinted names:
+relative variant paths, now including the per-variant fingerprinted names:
 
 ```json
 {
@@ -292,8 +326,20 @@ relative variant paths, now including the fingerprinted names:
         {
           "width": 600,
           "height": 400,
-          "webp": "indonesia/01-a81c93-600.webp",
-          "jpg": "indonesia/01-a81c93-600.jpg"
+          "webp": "indonesia/01-a81c93d2f0e4-600.webp",
+          "jpg": "indonesia/01-a81c93d2f0e4-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "indonesia/01-6ea01d358e83-1600.webp",
+          "jpg": "indonesia/01-6ea01d358e83-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "indonesia/01-7a1b5ec54839-2400.webp",
+          "jpg": "indonesia/01-7a1b5ec54839-2400.jpg"
         }
       ]
     }
@@ -302,30 +348,35 @@ relative variant paths, now including the fingerprinted names:
 ```
 
 - Manifest variant paths are **relative** to `image_base_url` (for example
-  `indonesia/01-a81c93-600.webp`).
+  `indonesia/01-a81c93d2f0e4-600.webp`). The resolved public URL is
+  `https://images.scott-taylor11.com/photography/images/indonesia/01-a81c93d2f0e4-600.webp`,
+  and the R2 key is `photography/images/indonesia/01-a81c93d2f0e4-600.webp`.
 - Collection YAML still references `01.jpg` (the stable manifest key). Changing
   an image changes the fingerprint/filenames in the manifest, not the YAML key.
 - `src/lib/collections.ts` resolves `image_base_url + "/" + relativePath` for
-  each variant and continues returning `webpUrl`/`jpgUrl`/`src` so
-  `CollectionImage.astro` needs little or no change.
-- Store manifests in Git as metadata. Moving `manifest.json` out of
-  `public/images/` to a metadata directory (for example
-  `content/manifests/<slug>.json`) keeps `public/` free of image assets and
-  avoids publishing build metadata; keeping the existing path is a lower-churn
-  alternative if preferred.
+  each variant without duplicating the `/photography/images` prefix, and
+  continues returning `webpUrl`/`jpgUrl`/`src` so `CollectionImage.astro` needs
+  no change.
+- Manifests are committed under `content/manifests/<slug>.json`, keeping
+  `public/` free of image assets and avoiding publishing build metadata.
 
 ### Build-time validation without image binaries
 
-Because image files no longer exist under `public/`, replace filesystem checks
-with **offline manifest validation** on every build:
+Image files are no longer read from `public/`; the build uses **offline manifest
+validation**:
 
-1. Parse each committed manifest and validate:
-   - `schemaVersion` supported and `collection` matches the slug.
+1. Parse `site.config.yaml` and each committed manifest, validating:
+   - `image_base_url` is an absolute HTTPS base URL without credentials, query,
+     or fragment.
+   - `schemaVersion` is supported and `collection` matches the slug.
    - At least one image; each has positive integer width/height.
-   - Variants cover the expected 600/1600/2400 long-edge widths and include
-     both WebP and JPEG filenames.
-   - Paths are relative, safe (no leading slash, `..`, or URL scheme), unique,
-     and use the expected fingerprinted filename pattern.
+   - Each image has WebP/JPEG variants covering the `600`, `1600`, and `2400`
+     target labels (smaller sources retain native dimensions without upscaling),
+     with matching WebP/JPEG fingerprints and target widths, and dimensions
+     consistent with the largest variant.
+   - Paths are relative (`<slug>/...`), safe (no leading slash, `..`, or URL
+     scheme), unique, and use the expected 12-hex fingerprinted filename
+     pattern.
 2. Cross-check collection YAML:
    - `cover` and every `images[].file` exist as manifest keys.
    - Every referenced image resolves to complete variant metadata and URLs.
@@ -334,37 +385,45 @@ with **offline manifest validation** on every build:
 
 ### Publish-time verification
 
-- The publish step uploads all derivative files and fails if any upload fails.
-  Do not finalise/commit the manifest until the upload succeeds.
-- Verify the remote state after upload: `rclone check` against the staged
-  directory, or a small audit listing objects under `<slug>/` and comparing them
-  to the manifest.
-- Provide an optional manual audit (for example `--audit`) that lists the bucket
-  prefix and reports missing or orphaned objects, useful after migration and
-  periodically.
-- This keeps ordinary website builds offline and fast while preventing silent
-  deployment of broken references.
+- The implemented `--publish` step uploads all staged derivative files with
+  `rclone copy --checksum --header-upload "Cache-Control: public, max-age=31536000, immutable"`
+  and fails if any upload fails. The manifest is written or replaced only after
+  upload and verification succeed, so committed metadata does not point at
+  unuploaded objects. Offline mode prints a warning and does not upload.
+- Verification runs `rclone check --checksum` against the staged directory and
+  `r2:photography-images/photography/images/<slug>/`.
+- `--audit` lists objects under `photography/images/`, compares them with all
+  manifests, reports missing or orphaned objects, and does not modify or delete
+  anything.
+- Ordinary website builds stay offline and fast while validation prevents
+  broken manifest references.
 
 ## Fingerprinted filenames and caching
 
 ### Fingerprints
 
-Use content-hashed filenames, for example:
+Fingerprinted filenames are implemented for every derivative. Example
+manifest-relative paths (R2 keys add the `photography/images/` prefix, and
+public URLs add the full base URL); each target has its own fingerprint:
 
 ```text
-indonesia/01-a81c93-600.webp
-indonesia/01-a81c93-600.jpg
-indonesia/01-a81c93-1600.webp
-...
+indonesia/01-a81c93d2f0e4-600.webp
+indonesia/01-a81c93d2f0e4-600.jpg
+indonesia/01-6ea01d358e83-1600.webp
+indonesia/01-6ea01d358e83-1600.jpg
+indonesia/01-7a1b5ec54839-2400.webp
+indonesia/01-7a1b5ec54839-2400.jpg
 ```
 
-- Derive a short hash (6–8 hex characters of a SHA-256 digest is ample) from the
-  source image content and/or generated derivative bytes (include processing
-  settings if hashing the source, so changed output always changes the name).
+- The implemented processor derives a 12-hex-character SHA-256 prefix from each
+  variant's dimensions plus its WebP and JPEG bytes, including processing
+  output so changed settings or pixels change the name. WebP and JPEG in the
+  same variant pair share a fingerprint; the 600/1600/2400 variants differ.
 - When an image or its derivative changes, the filename changes; unchanged
   images keep the same filenames and can be reused without re-upload.
-- `manifest.json` maps the stable YAML key (`01.jpg`) to the fingerprinted
-  variant paths, so collection YAML never contains storage-specific hashes.
+- `content/manifests/<slug>.json` maps the stable YAML key (`01.jpg`) to the
+  fingerprinted variant paths, so collection YAML never contains
+  storage-specific hashes.
 
 ### Cache policy
 
@@ -436,7 +495,7 @@ the goal is to prevent abusive traffic from creating significant cost.
 | Cache Rules | Yes (10 rules) | Cache all image types, set one-year edge/browser TTL, ignore query string in cache key. Most bot traffic then never reaches R2. |
 | Hotlink Protection (Scrape Shield) | Yes | Blocks image requests with foreign `Referer` for gif/ico/jpg/jpeg/png. Deterrent against casual hotlinking; does **not** cover WebP, allows blank referers/direct downloads, and can be spoofed. |
 | WAF custom rules | Yes (5 rules) | Block/challenge suspicious methods or hosts/paths; useful for static-host tightening. Regex is Pro+. |
-| Rate limiting rules | Yes (1 rule, IP-based, limited fields, 10-second window/mitigation) | Basic cap on per-IP request bursts to the image host; more rules/fields require Pro+. |
+| Rate limiting rules | Yes (1 rule, IP-based, limited fields, 10-second window/mitigation) | Basic cap on per-IP request bursts; on Free plan scope the rule to the shared `/photography/images/` path prefix (path field only; hostname filtering requires Pro+). |
 | Bot Fight Mode | Yes (simple toggle) | Challenges known bot patterns across the zone; cannot be customized/skipped on Free. "Block AI Bots" is an optional toggle. |
 | WAF Managed Rules | Free Managed Ruleset only | General protection; full managed rulesets and attack score require Pro/Business. |
 | Super Bot Fight Mode | No (Pro/Business+) | Granular bot categories/actions if Free bot controls prove insufficient. |
@@ -455,8 +514,13 @@ for public images). Do not add them.
    ignore query string. Ensure WebP and JPEG are cached.
 3. Turn on **Bot Fight Mode** and consider **Hotlink Protection** (understanding
    its WebP limitation).
-4. Add one Free-plan **rate limiting rule** scoped to the image hostname for
-   abusive per-IP request volumes; add a **WAF custom rule** to block non-read
+4. Add one Free-plan **rate limiting rule** scoped by the shared path prefix
+   `/photography/images/` (for example
+   `starts_with(http.request.uri.path, "/photography/images/")`), because the
+   Free plan cannot filter by hostname. This covers every current and future
+   collection without matching `www.scott-taylor11.com/photography/` pages.
+   Start with 120 requests per 10 seconds per IP and a 10-second block, then
+   adjust from observed traffic. Add a **WAF custom rule** to block non-read
    methods (`POST`/`PUT` are refused by the custom domain anyway) or obviously
    abusive paths if observed.
 5. Monitor R2 usage/operations in the Cloudflare dashboard and configure billing
@@ -483,7 +547,7 @@ for public images). Do not add them.
 | Option | Assessment |
 | --- | --- |
 | Keep images in Git + existing GCS bucket (status quo) | Simplest today, but repository growth (~120 MB now, 1–2 GB target) is the problem being solved; no longer preferred for image binaries. Continue using GCS for the static site itself. |
-| **Cloudflare R2 + custom domain (preferred)** | Zero egress, free tier covers 1–2 GB storage, S3-compatible local upload, existing Cloudflare account/zone provides custom domain, cache, WAF/bot/rate-limit controls, and simple scoped credentials. Minimal new infrastructure; no GCP/Firebase changes; no Workers/backend. |
+| **Cloudflare R2 + custom domain (chosen)** | Zero egress, free tier covers 1–2 GB storage, S3-compatible local upload, existing Cloudflare account/zone provides custom domain, cache, WAF/bot/rate-limit controls, and simple scoped credentials. Minimal new infrastructure; no GCP/Firebase changes; no Workers/backend. |
 | Firebase Storage | Requires Blaze billing; new buckets get no-cost allowance only in US regions (London has none); adds Firebase project/rules/tokenized-URL complexity; unnecessary without auth or client uploads. Not preferred. |
 | Dedicated GCS bucket (e.g. `europe-west2`) | Viable fallback if London-specific data residency is mandatory. Adds a bucket, IAM/WIF binding, and deploy/upload setup, and internet egress is billed (Cloudflare may absorb most traffic, but R2's zero egress is simpler/cost-predictable). Not preferred unless data-residency requirements demand it. |
 
@@ -501,33 +565,36 @@ Keep the existing personal site infrastructure unchanged:
   are.
 - The photography repository `staylor11x/photography-site` remains separate and
   keeps deploying its static build to the `photography/` prefix.
-- R2 is added alongside for images only; Cloudflare zone/DNS gets the
-  `images.scott-taylor11.com` record when implementation is approved. Do not
-  change the personal website's hosting or deployment.
+- R2 is alongside for images only; Cloudflare zone/DNS needs the
+  `images.scott-taylor11.com` custom-domain connection during owner setup
+  (tracked in #20). Do not change the personal website's hosting or deployment.
 
-### Migration outline (future, approved issue only)
+### Rollout status (issues #20 and #21)
 
-1. Approve bucket name, custom domain, location hint/jurisdiction, and tool
-   choice (rclone).
-2. Create the private R2 bucket; connect `images.scott-taylor11.com`; disable the
-   `r2.dev` URL; add the image-host Cache Rule (one-year TTL, ignore query
-   string) and initial WAF/rate-limit/bot settings.
-3. Create the bucket-scoped Object Read & Write R2 API token; configure rclone
-   locally outside the repository.
-4. Update `scripts/process_images.py` to fingerprint derivatives, stage them
-   locally, write manifest relative paths, and optionally upload/verify; add
-   `image_base_url` config and offline manifest validation/URL resolution in
-   `src/lib/collections.ts`.
-5. Re-process existing collections; upload new fingerprinted derivatives; verify
-   remote objects; commit updated manifests/YAML and remove `public/images/**`
-   binaries from Git going forward. (Git history still contains previously
-   committed images unless history is rewritten; a history rewrite is a separate
-   decision requiring explicit approval.)
-6. Update docs/workflow notes; build and preview locally; deploy the static site.
-   The existing GCS rsync with `--delete-unmatched-destination-objects` removes
-   old images from the `photography/` prefix once they leave `dist/`; confirm
-   the bucket root/personal site is untouched. Purge old image URLs if needed.
-7. Audit the bucket against manifests and monitor R2 usage.
+1. Bucket `photography-images`, custom domain `images.scott-taylor11.com`,
+   Standard storage, Automatic location, and rclone are chosen and documented
+   in [Cloudflare R2 setup](r2-setup.md).
+2. Owner provisioning in Cloudflare (bucket, custom domain, `r2.dev` disabled,
+   Cache Rule, path-prefix rate-limit rule, bot/WAF review, billing alerts) is
+   tracked in #20 and has not been confirmed complete.
+3. The bucket-scoped Object Read & Write token and local rclone config are owned
+   by the owner outside the repository; agents must not handle them.
+4. The offline implementation in #21 is present on the feature branch:
+   `scripts/process_images.py` fingerprints/stages derivatives, writes
+   manifest-relative paths, supports `--publish` and `--audit`, and
+   `site.config.yaml` plus `src/lib/collections.ts` provide URL resolution and
+   offline validation. `scripts/migrate_images.py` generated five manifests and
+   594 staged derivatives from the existing collections.
+5. Uploads beneath `photography/images/<slug>/`, remote verification, and
+   removal of legacy `public/images/**` binaries remain pending owner setup and
+   explicit approval. Git history still contains previously committed images
+   unless a history rewrite is separately approved.
+6. Docs and the workflow cache-header change are updated in #21; live deployment
+   and cutover are still separate, approved steps. GCS rsync with
+   `--delete-unmatched-destination-objects` removes old static image files from
+   the `photography/` prefix once they leave `dist/`; confirm the bucket
+   root/personal site is untouched.
+7. Run `--audit` after upload/migration and periodically, and monitor R2 usage.
 
 ### Risks and mitigations
 
@@ -540,22 +607,24 @@ Keep the existing personal site infrastructure unchanged:
   rules for retention; R2 object versioning is not assumed, so plan backup
   explicitly.
 - **Cost from cache-miss/bot traffic:** ignore-query cache key, cache rules, Bot
-  Fight Mode, rate limiting, WAF, DDoS protection, usage monitoring and billing
-  alerts; residual Class B exposure remains bounded but nonzero.
+  Fight Mode, path-prefix rate limiting, WAF, DDoS protection, usage monitoring
+  and billing alerts; residual Class B exposure remains bounded but nonzero.
 - **Data residency:** R2 has no London region; use `weur` hint or `eu`
   jurisdiction if EU residency is required; Cloudflare edge caches are global.
-- **Tooling dependency:** `rclone` (or AWS CLI) must be installed with owner
-  approval; the image processor still works offline without it.
+- **Tooling dependency:** `rclone` is the chosen uploader and must be installed
+  with owner approval; the image processor still works offline without it.
 - **Cache/cutover issues:** fingerprinted URLs avoid purges; upload-before-link
   ordering; verify old GCS image URLs are no longer referenced before removal.
 
 ## Decision
 
-Adopt **Cloudflare R2 with a custom `images.scott-taylor11.com` domain** as the
-preferred future image-hosting architecture, retaining the existing local image
-processing, collection YAML, Astro rendering, and GCS static-site deployment.
-No action, provisioning, IAM change, workflow change, or migration is performed
-by this document; implementation requires a separate approved issue.
+Adopt **Cloudflare R2 with the custom `images.scott-taylor11.com` domain and
+shared `/photography/images/` URL/key prefix** as the image-hosting
+architecture, retaining collection YAML, Astro rendering, and GCS static-site
+deployment while moving image browsing/resolution to offline manifests. The
+offline/tooling work is implemented in #21; provisioning, uploads, cleanup of
+legacy `public/images/**`, and live deployment remain gated on owner setup and
+explicit approval. This document itself authorizes no production change.
 
 ## Sources checked (18 December 2026)
 

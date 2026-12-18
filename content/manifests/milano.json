@@ -1,0 +1,534 @@
+{
+  "schemaVersion": 1,
+  "collection": "milano",
+  "images": {
+    "DSC03675.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "milano/DSC03675-7134e73e75ff-600.webp",
+          "jpg": "milano/DSC03675-7134e73e75ff-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "milano/DSC03675-6a3c4258d6d3-1600.webp",
+          "jpg": "milano/DSC03675-6a3c4258d6d3-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "milano/DSC03675-31bb289208f7-2400.webp",
+          "jpg": "milano/DSC03675-31bb289208f7-2400.jpg"
+        }
+      ]
+    },
+    "DSC03902.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "milano/DSC03902-52bd5ad024a8-600.webp",
+          "jpg": "milano/DSC03902-52bd5ad024a8-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "milano/DSC03902-113f848ea215-1600.webp",
+          "jpg": "milano/DSC03902-113f848ea215-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "milano/DSC03902-a8299cd45a97-2400.webp",
+          "jpg": "milano/DSC03902-a8299cd45a97-2400.jpg"
+        }
+      ]
+    },
+    "DSC03914.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "milano/DSC03914-7bd77e717a34-600.webp",
+          "jpg": "milano/DSC03914-7bd77e717a34-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "milano/DSC03914-1b691ff1b191-1600.webp",
+          "jpg": "milano/DSC03914-1b691ff1b191-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "milano/DSC03914-4c0a78f48965-2400.webp",
+          "jpg": "milano/DSC03914-4c0a78f48965-2400.jpg"
+        }
+      ]
+    },
+    "DSC03917.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "milano/DSC03917-fe8200194a62-600.webp",
+          "jpg": "milano/DSC03917-fe8200194a62-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "milano/DSC03917-a92442ab0c79-1600.webp",
+          "jpg": "milano/DSC03917-a92442ab0c79-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "milano/DSC03917-668faf0ca814-2400.webp",
+          "jpg": "milano/DSC03917-668faf0ca814-2400.jpg"
+        }
+      ]
+    },
+    "DSC03924.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "milano/DSC03924-d5bc79d7ada2-600.webp",
+          "jpg": "milano/DSC03924-d5bc79d7ada2-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "milano/DSC03924-63ddbe207dcf-1600.webp",
+          "jpg": "milano/DSC03924-63ddbe207dcf-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "milano/DSC03924-79fd8616efdc-2400.webp",
+          "jpg": "milano/DSC03924-79fd8616efdc-2400.jpg"
+        }
+      ]
+    },
+    "DSC03925.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "milano/DSC03925-110b7f18ba53-600.webp",
+          "jpg": "milano/DSC03925-110b7f18ba53-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "milano/DSC03925-d6b45455f2f9-1600.webp",
+          "jpg": "milano/DSC03925-d6b45455f2f9-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "milano/DSC03925-eaea00c80991-2400.webp",
+          "jpg": "milano/DSC03925-eaea00c80991-2400.jpg"
+        }
+      ]
+    },
+    "DSC03928.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "milano/DSC03928-24a53bd8aa07-600.webp",
+          "jpg": "milano/DSC03928-24a53bd8aa07-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "milano/DSC03928-e07a681386e7-1600.webp",
+          "jpg": "milano/DSC03928-e07a681386e7-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "milano/DSC03928-93a71d2f52dd-2400.webp",
+          "jpg": "milano/DSC03928-93a71d2f52dd-2400.jpg"
+        }
+      ]
+    },
+    "DSC03935.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "milano/DSC03935-bd2e647d8c99-600.webp",
+          "jpg": "milano/DSC03935-bd2e647d8c99-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "milano/DSC03935-3d08f3d4aa53-1600.webp",
+          "jpg": "milano/DSC03935-3d08f3d4aa53-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "milano/DSC03935-bd16cd725f9f-2400.webp",
+          "jpg": "milano/DSC03935-bd16cd725f9f-2400.jpg"
+        }
+      ]
+    },
+    "DSC03937.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "milano/DSC03937-3cd75a1b98f0-600.webp",
+          "jpg": "milano/DSC03937-3cd75a1b98f0-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "milano/DSC03937-5c3179475e7f-1600.webp",
+          "jpg": "milano/DSC03937-5c3179475e7f-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "milano/DSC03937-1c128d0415a3-2400.webp",
+          "jpg": "milano/DSC03937-1c128d0415a3-2400.jpg"
+        }
+      ]
+    },
+    "DSC03940.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "milano/DSC03940-f1ed5c51b707-600.webp",
+          "jpg": "milano/DSC03940-f1ed5c51b707-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "milano/DSC03940-ff0b7e27f3e2-1600.webp",
+          "jpg": "milano/DSC03940-ff0b7e27f3e2-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "milano/DSC03940-d244f8736d3a-2400.webp",
+          "jpg": "milano/DSC03940-d244f8736d3a-2400.jpg"
+        }
+      ]
+    },
+    "DSC03942.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "milano/DSC03942-99e424abb198-600.webp",
+          "jpg": "milano/DSC03942-99e424abb198-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "milano/DSC03942-3debc1ae2816-1600.webp",
+          "jpg": "milano/DSC03942-3debc1ae2816-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "milano/DSC03942-f367b9b479ba-2400.webp",
+          "jpg": "milano/DSC03942-f367b9b479ba-2400.jpg"
+        }
+      ]
+    },
+    "DSC03943.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "milano/DSC03943-edf4465647b5-600.webp",
+          "jpg": "milano/DSC03943-edf4465647b5-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "milano/DSC03943-1d4327ed4968-1600.webp",
+          "jpg": "milano/DSC03943-1d4327ed4968-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "milano/DSC03943-7c6ee9bef0b8-2400.webp",
+          "jpg": "milano/DSC03943-7c6ee9bef0b8-2400.jpg"
+        }
+      ]
+    },
+    "DSC04018.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "milano/DSC04018-20ba0546b623-600.webp",
+          "jpg": "milano/DSC04018-20ba0546b623-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "milano/DSC04018-f0eac217b6a4-1600.webp",
+          "jpg": "milano/DSC04018-f0eac217b6a4-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "milano/DSC04018-e7d1707da54d-2400.webp",
+          "jpg": "milano/DSC04018-e7d1707da54d-2400.jpg"
+        }
+      ]
+    },
+    "DSC04021.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "milano/DSC04021-1184c8f6fa26-600.webp",
+          "jpg": "milano/DSC04021-1184c8f6fa26-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "milano/DSC04021-191b8738fa85-1600.webp",
+          "jpg": "milano/DSC04021-191b8738fa85-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "milano/DSC04021-d68ba1009a38-2400.webp",
+          "jpg": "milano/DSC04021-d68ba1009a38-2400.jpg"
+        }
+      ]
+    },
+    "DSC04022.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "milano/DSC04022-15db9b2bb506-600.webp",
+          "jpg": "milano/DSC04022-15db9b2bb506-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "milano/DSC04022-87341d232046-1600.webp",
+          "jpg": "milano/DSC04022-87341d232046-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "milano/DSC04022-ac5288eb4670-2400.webp",
+          "jpg": "milano/DSC04022-ac5288eb4670-2400.jpg"
+        }
+      ]
+    },
+    "DSC04032.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "milano/DSC04032-0209a0da14f1-600.webp",
+          "jpg": "milano/DSC04032-0209a0da14f1-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "milano/DSC04032-081b8fa81681-1600.webp",
+          "jpg": "milano/DSC04032-081b8fa81681-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "milano/DSC04032-7538aa0983a5-2400.webp",
+          "jpg": "milano/DSC04032-7538aa0983a5-2400.jpg"
+        }
+      ]
+    },
+    "DSC04033.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "milano/DSC04033-e91e8db90b5b-600.webp",
+          "jpg": "milano/DSC04033-e91e8db90b5b-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "milano/DSC04033-75c967610211-1600.webp",
+          "jpg": "milano/DSC04033-75c967610211-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "milano/DSC04033-f9721ef97a20-2400.webp",
+          "jpg": "milano/DSC04033-f9721ef97a20-2400.jpg"
+        }
+      ]
+    },
+    "DSC04043.jpg": {
+      "width": 1819,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 455,
+          "height": 600,
+          "webp": "milano/DSC04043-ac0c3d6d0f0d-600.webp",
+          "jpg": "milano/DSC04043-ac0c3d6d0f0d-600.jpg"
+        },
+        {
+          "width": 1212,
+          "height": 1600,
+          "webp": "milano/DSC04043-bb34cbb73ea1-1600.webp",
+          "jpg": "milano/DSC04043-bb34cbb73ea1-1600.jpg"
+        },
+        {
+          "width": 1819,
+          "height": 2400,
+          "webp": "milano/DSC04043-855aebbb4385-2400.webp",
+          "jpg": "milano/DSC04043-855aebbb4385-2400.jpg"
+        }
+      ]
+    },
+    "DSC04048.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "milano/DSC04048-fd6886c0ab12-600.webp",
+          "jpg": "milano/DSC04048-fd6886c0ab12-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "milano/DSC04048-4abe69c8ca80-1600.webp",
+          "jpg": "milano/DSC04048-4abe69c8ca80-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "milano/DSC04048-c55bb11b04a8-2400.webp",
+          "jpg": "milano/DSC04048-c55bb11b04a8-2400.jpg"
+        }
+      ]
+    },
+    "DSC04052.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "milano/DSC04052-19c3858be9f4-600.webp",
+          "jpg": "milano/DSC04052-19c3858be9f4-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "milano/DSC04052-1054d87c0b49-1600.webp",
+          "jpg": "milano/DSC04052-1054d87c0b49-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "milano/DSC04052-c6591f451be7-2400.webp",
+          "jpg": "milano/DSC04052-c6591f451be7-2400.jpg"
+        }
+      ]
+    },
+    "DSC04091.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "milano/DSC04091-b40696031980-600.webp",
+          "jpg": "milano/DSC04091-b40696031980-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "milano/DSC04091-9c701f1afddc-1600.webp",
+          "jpg": "milano/DSC04091-9c701f1afddc-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "milano/DSC04091-2f7c8ef1e769-2400.webp",
+          "jpg": "milano/DSC04091-2f7c8ef1e769-2400.jpg"
+        }
+      ]
+    },
+    "DSC04094.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "milano/DSC04094-ec18f6a1d7eb-600.webp",
+          "jpg": "milano/DSC04094-ec18f6a1d7eb-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "milano/DSC04094-ed3467d142c6-1600.webp",
+          "jpg": "milano/DSC04094-ed3467d142c6-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "milano/DSC04094-825e3f82fbcf-2400.webp",
+          "jpg": "milano/DSC04094-825e3f82fbcf-2400.jpg"
+        }
+      ]
+    }
+  }
+}
