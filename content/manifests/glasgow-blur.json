@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "collection": "glasgow-blur",
+  "images": {
+    "DSC04146.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "glasgow-blur/DSC04146-65a6e3b2a5fc-600.webp",
+          "jpg": "glasgow-blur/DSC04146-65a6e3b2a5fc-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "glasgow-blur/DSC04146-5cc4f51b9305-1600.webp",
+          "jpg": "glasgow-blur/DSC04146-5cc4f51b9305-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "glasgow-blur/DSC04146-4c3efd87b91f-2400.webp",
+          "jpg": "glasgow-blur/DSC04146-4c3efd87b91f-2400.jpg"
+        }
+      ]
+    },
+    "DSC04166.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "glasgow-blur/DSC04166-9a4c1e23f778-600.webp",
+          "jpg": "glasgow-blur/DSC04166-9a4c1e23f778-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "glasgow-blur/DSC04166-bcb5b749a1e1-1600.webp",
+          "jpg": "glasgow-blur/DSC04166-bcb5b749a1e1-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "glasgow-blur/DSC04166-a821a9c7df6b-2400.webp",
+          "jpg": "glasgow-blur/DSC04166-a821a9c7df6b-2400.jpg"
+        }
+      ]
+    },
+    "DSC04174.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "glasgow-blur/DSC04174-e578aca98b1d-600.webp",
+          "jpg": "glasgow-blur/DSC04174-e578aca98b1d-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "glasgow-blur/DSC04174-4ff7cf94a300-1600.webp",
+          "jpg": "glasgow-blur/DSC04174-4ff7cf94a300-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "glasgow-blur/DSC04174-41646e2a530c-2400.webp",
+          "jpg": "glasgow-blur/DSC04174-41646e2a530c-2400.jpg"
+        }
+      ]
+    },
+    "DSC04199.jpg": {
+      "width": 2285,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 571,
+          "height": 600,
+          "webp": "glasgow-blur/DSC04199-4380984ab3b2-600.webp",
+          "jpg": "glasgow-blur/DSC04199-4380984ab3b2-600.jpg"
+        },
+        {
+          "width": 1523,
+          "height": 1600,
+          "webp": "glasgow-blur/DSC04199-17bb814254f3-1600.webp",
+          "jpg": "glasgow-blur/DSC04199-17bb814254f3-1600.jpg"
+        },
+        {
+          "width": 2285,
+          "height": 2400,
+          "webp": "glasgow-blur/DSC04199-f1a147f1f1fd-2400.webp",
+          "jpg": "glasgow-blur/DSC04199-f1a147f1f1fd-2400.jpg"
+        }
+      ]
+    },
+    "DSC04203.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "glasgow-blur/DSC04203-49d664a9d94f-600.webp",
+          "jpg": "glasgow-blur/DSC04203-49d664a9d94f-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "glasgow-blur/DSC04203-d8f8aea8195a-1600.webp",
+          "jpg": "glasgow-blur/DSC04203-d8f8aea8195a-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "glasgow-blur/DSC04203-b62c8fc0ae40-2400.webp",
+          "jpg": "glasgow-blur/DSC04203-b62c8fc0ae40-2400.jpg"
+        }
+      ]
+    },
+    "DSC04242.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "glasgow-blur/DSC04242-c886a25e5ecb-600.webp",
+          "jpg": "glasgow-blur/DSC04242-c886a25e5ecb-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "glasgow-blur/DSC04242-6fa4fe425a68-1600.webp",
+          "jpg": "glasgow-blur/DSC04242-6fa4fe425a68-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "glasgow-blur/DSC04242-20b77b00c3b6-2400.webp",
+          "jpg": "glasgow-blur/DSC04242-20b77b00c3b6-2400.jpg"
+        }
+      ]
+    }
+  }
+}

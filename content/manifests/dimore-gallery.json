@@ -1,0 +1,582 @@
+{
+  "schemaVersion": 1,
+  "collection": "dimore-gallery",
+  "images": {
+    "DSC03954.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "dimore-gallery/DSC03954-53dfd85e7df7-600.webp",
+          "jpg": "dimore-gallery/DSC03954-53dfd85e7df7-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "dimore-gallery/DSC03954-6dc0c4a734d9-1600.webp",
+          "jpg": "dimore-gallery/DSC03954-6dc0c4a734d9-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC03954-740afc7e27ff-2400.webp",
+          "jpg": "dimore-gallery/DSC03954-740afc7e27ff-2400.jpg"
+        }
+      ]
+    },
+    "DSC03955.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "dimore-gallery/DSC03955-2881188d8906-600.webp",
+          "jpg": "dimore-gallery/DSC03955-2881188d8906-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "dimore-gallery/DSC03955-815b8b026d1c-1600.webp",
+          "jpg": "dimore-gallery/DSC03955-815b8b026d1c-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC03955-78cc6dd0db26-2400.webp",
+          "jpg": "dimore-gallery/DSC03955-78cc6dd0db26-2400.jpg"
+        }
+      ]
+    },
+    "DSC03956.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "dimore-gallery/DSC03956-1479421049cc-600.webp",
+          "jpg": "dimore-gallery/DSC03956-1479421049cc-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC03956-ca00f6b830e7-1600.webp",
+          "jpg": "dimore-gallery/DSC03956-ca00f6b830e7-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "dimore-gallery/DSC03956-ce6617074f8d-2400.webp",
+          "jpg": "dimore-gallery/DSC03956-ce6617074f8d-2400.jpg"
+        }
+      ]
+    },
+    "DSC03958.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "dimore-gallery/DSC03958-e211a3d680ff-600.webp",
+          "jpg": "dimore-gallery/DSC03958-e211a3d680ff-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC03958-9ab5d48ce69f-1600.webp",
+          "jpg": "dimore-gallery/DSC03958-9ab5d48ce69f-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "dimore-gallery/DSC03958-09a44b8f06c0-2400.webp",
+          "jpg": "dimore-gallery/DSC03958-09a44b8f06c0-2400.jpg"
+        }
+      ]
+    },
+    "DSC03959.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "dimore-gallery/DSC03959-c48f45afe07e-600.webp",
+          "jpg": "dimore-gallery/DSC03959-c48f45afe07e-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "dimore-gallery/DSC03959-8fbbbf0bdbb4-1600.webp",
+          "jpg": "dimore-gallery/DSC03959-8fbbbf0bdbb4-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC03959-578595913e44-2400.webp",
+          "jpg": "dimore-gallery/DSC03959-578595913e44-2400.jpg"
+        }
+      ]
+    },
+    "DSC03961.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "dimore-gallery/DSC03961-ca3749fb9f17-600.webp",
+          "jpg": "dimore-gallery/DSC03961-ca3749fb9f17-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC03961-b5c12f9dcab5-1600.webp",
+          "jpg": "dimore-gallery/DSC03961-b5c12f9dcab5-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "dimore-gallery/DSC03961-7bf0d1760939-2400.webp",
+          "jpg": "dimore-gallery/DSC03961-7bf0d1760939-2400.jpg"
+        }
+      ]
+    },
+    "DSC03964.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "dimore-gallery/DSC03964-095a84bd4fe2-600.webp",
+          "jpg": "dimore-gallery/DSC03964-095a84bd4fe2-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "dimore-gallery/DSC03964-8969f45f9f0b-1600.webp",
+          "jpg": "dimore-gallery/DSC03964-8969f45f9f0b-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC03964-bfec801d617d-2400.webp",
+          "jpg": "dimore-gallery/DSC03964-bfec801d617d-2400.jpg"
+        }
+      ]
+    },
+    "DSC03967.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "dimore-gallery/DSC03967-0f7c186da639-600.webp",
+          "jpg": "dimore-gallery/DSC03967-0f7c186da639-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC03967-4b66c4a3ce7f-1600.webp",
+          "jpg": "dimore-gallery/DSC03967-4b66c4a3ce7f-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "dimore-gallery/DSC03967-6fc02597fa13-2400.webp",
+          "jpg": "dimore-gallery/DSC03967-6fc02597fa13-2400.jpg"
+        }
+      ]
+    },
+    "DSC03970.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "dimore-gallery/DSC03970-cafe2eafce9b-600.webp",
+          "jpg": "dimore-gallery/DSC03970-cafe2eafce9b-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC03970-7eb1b4343528-1600.webp",
+          "jpg": "dimore-gallery/DSC03970-7eb1b4343528-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "dimore-gallery/DSC03970-0947ebe49cdd-2400.webp",
+          "jpg": "dimore-gallery/DSC03970-0947ebe49cdd-2400.jpg"
+        }
+      ]
+    },
+    "DSC03972.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "dimore-gallery/DSC03972-76ac7fe47a44-600.webp",
+          "jpg": "dimore-gallery/DSC03972-76ac7fe47a44-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC03972-a80b8e5132b5-1600.webp",
+          "jpg": "dimore-gallery/DSC03972-a80b8e5132b5-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "dimore-gallery/DSC03972-9a6ff7ccbaf5-2400.webp",
+          "jpg": "dimore-gallery/DSC03972-9a6ff7ccbaf5-2400.jpg"
+        }
+      ]
+    },
+    "DSC03979.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "dimore-gallery/DSC03979-f90520baa971-600.webp",
+          "jpg": "dimore-gallery/DSC03979-f90520baa971-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "dimore-gallery/DSC03979-3bbe174b7851-1600.webp",
+          "jpg": "dimore-gallery/DSC03979-3bbe174b7851-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC03979-43b201e64deb-2400.webp",
+          "jpg": "dimore-gallery/DSC03979-43b201e64deb-2400.jpg"
+        }
+      ]
+    },
+    "DSC03983.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "dimore-gallery/DSC03983-0d09586b0d15-600.webp",
+          "jpg": "dimore-gallery/DSC03983-0d09586b0d15-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "dimore-gallery/DSC03983-0c9816b59f98-1600.webp",
+          "jpg": "dimore-gallery/DSC03983-0c9816b59f98-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC03983-a9b9254a2b87-2400.webp",
+          "jpg": "dimore-gallery/DSC03983-a9b9254a2b87-2400.jpg"
+        }
+      ]
+    },
+    "DSC03985.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "dimore-gallery/DSC03985-e78dc310c37f-600.webp",
+          "jpg": "dimore-gallery/DSC03985-e78dc310c37f-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC03985-5ac21f7da198-1600.webp",
+          "jpg": "dimore-gallery/DSC03985-5ac21f7da198-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "dimore-gallery/DSC03985-1843af304f95-2400.webp",
+          "jpg": "dimore-gallery/DSC03985-1843af304f95-2400.jpg"
+        }
+      ]
+    },
+    "DSC03986.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "dimore-gallery/DSC03986-7197f27b926b-600.webp",
+          "jpg": "dimore-gallery/DSC03986-7197f27b926b-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "dimore-gallery/DSC03986-5c51355b0675-1600.webp",
+          "jpg": "dimore-gallery/DSC03986-5c51355b0675-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC03986-e55cfecfcd31-2400.webp",
+          "jpg": "dimore-gallery/DSC03986-e55cfecfcd31-2400.jpg"
+        }
+      ]
+    },
+    "DSC03988.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "dimore-gallery/DSC03988-5e88fe747d4c-600.webp",
+          "jpg": "dimore-gallery/DSC03988-5e88fe747d4c-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "dimore-gallery/DSC03988-014f60fa4069-1600.webp",
+          "jpg": "dimore-gallery/DSC03988-014f60fa4069-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC03988-4713800af709-2400.webp",
+          "jpg": "dimore-gallery/DSC03988-4713800af709-2400.jpg"
+        }
+      ]
+    },
+    "DSC03990.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "dimore-gallery/DSC03990-da63bab5e4d0-600.webp",
+          "jpg": "dimore-gallery/DSC03990-da63bab5e4d0-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "dimore-gallery/DSC03990-d67942d00cdc-1600.webp",
+          "jpg": "dimore-gallery/DSC03990-d67942d00cdc-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC03990-b3552f982317-2400.webp",
+          "jpg": "dimore-gallery/DSC03990-b3552f982317-2400.jpg"
+        }
+      ]
+    },
+    "DSC03992.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "dimore-gallery/DSC03992-1059857c16c9-600.webp",
+          "jpg": "dimore-gallery/DSC03992-1059857c16c9-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "dimore-gallery/DSC03992-c31bf0eebff3-1600.webp",
+          "jpg": "dimore-gallery/DSC03992-c31bf0eebff3-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC03992-cf1b8ff2fddb-2400.webp",
+          "jpg": "dimore-gallery/DSC03992-cf1b8ff2fddb-2400.jpg"
+        }
+      ]
+    },
+    "DSC03993.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "dimore-gallery/DSC03993-f2167683bb67-600.webp",
+          "jpg": "dimore-gallery/DSC03993-f2167683bb67-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC03993-252a013f158d-1600.webp",
+          "jpg": "dimore-gallery/DSC03993-252a013f158d-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "dimore-gallery/DSC03993-a6d57d577229-2400.webp",
+          "jpg": "dimore-gallery/DSC03993-a6d57d577229-2400.jpg"
+        }
+      ]
+    },
+    "DSC03994.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "dimore-gallery/DSC03994-0d1d24db1472-600.webp",
+          "jpg": "dimore-gallery/DSC03994-0d1d24db1472-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC03994-925ef032199e-1600.webp",
+          "jpg": "dimore-gallery/DSC03994-925ef032199e-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "dimore-gallery/DSC03994-fc0f66a80c96-2400.webp",
+          "jpg": "dimore-gallery/DSC03994-fc0f66a80c96-2400.jpg"
+        }
+      ]
+    },
+    "DSC03999.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "dimore-gallery/DSC03999-212d028dbf3f-600.webp",
+          "jpg": "dimore-gallery/DSC03999-212d028dbf3f-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC03999-abbc0dbd6cfb-1600.webp",
+          "jpg": "dimore-gallery/DSC03999-abbc0dbd6cfb-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "dimore-gallery/DSC03999-1af26dab404b-2400.webp",
+          "jpg": "dimore-gallery/DSC03999-1af26dab404b-2400.jpg"
+        }
+      ]
+    },
+    "DSC04001.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "dimore-gallery/DSC04001-b83d08f9cbfc-600.webp",
+          "jpg": "dimore-gallery/DSC04001-b83d08f9cbfc-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC04001-0149cbc8d39e-1600.webp",
+          "jpg": "dimore-gallery/DSC04001-0149cbc8d39e-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "dimore-gallery/DSC04001-4124996739d3-2400.webp",
+          "jpg": "dimore-gallery/DSC04001-4124996739d3-2400.jpg"
+        }
+      ]
+    },
+    "DSC04003.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "dimore-gallery/DSC04003-87c015867139-600.webp",
+          "jpg": "dimore-gallery/DSC04003-87c015867139-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "dimore-gallery/DSC04003-21d1f4aaa910-1600.webp",
+          "jpg": "dimore-gallery/DSC04003-21d1f4aaa910-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC04003-fb65708fb63e-2400.webp",
+          "jpg": "dimore-gallery/DSC04003-fb65708fb63e-2400.jpg"
+        }
+      ]
+    },
+    "DSC04009.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "dimore-gallery/DSC04009-50855dd3da39-600.webp",
+          "jpg": "dimore-gallery/DSC04009-50855dd3da39-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "dimore-gallery/DSC04009-37646672269d-1600.webp",
+          "jpg": "dimore-gallery/DSC04009-37646672269d-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC04009-676bc0811a23-2400.webp",
+          "jpg": "dimore-gallery/DSC04009-676bc0811a23-2400.jpg"
+        }
+      ]
+    },
+    "DSC04011.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "dimore-gallery/DSC04011-295b3915a3c0-600.webp",
+          "jpg": "dimore-gallery/DSC04011-295b3915a3c0-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "dimore-gallery/DSC04011-56f14e2fa188-1600.webp",
+          "jpg": "dimore-gallery/DSC04011-56f14e2fa188-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "dimore-gallery/DSC04011-86ddb31adf28-2400.webp",
+          "jpg": "dimore-gallery/DSC04011-86ddb31adf28-2400.jpg"
+        }
+      ]
+    }
+  }
+}

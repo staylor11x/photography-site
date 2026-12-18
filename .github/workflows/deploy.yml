@@ -119,5 +119,3 @@ jobs:
             --cache-control="public, max-age=0, must-revalidate"
           gcloud storage objects update "gs://${GCS_BUCKET}/photography/_astro/**" \
             --cache-control="public, max-age=31536000, immutable"
-          gcloud storage objects update "gs://${GCS_BUCKET}/photography/images/**" \
-            --cache-control="public, max-age=86400"

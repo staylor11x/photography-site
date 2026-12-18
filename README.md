@@ -4,7 +4,7 @@ Personal photography website for curated collections.
 
 ## Status
 
-Phase 2 technical foundation is complete. The Astro site, homepage collection index, collection pages, content validation, responsive image pipeline, and GCS deployment workflow are implemented. The site builds for the `/photography/` path on the existing personal-site domain. Phase 3 is adding the first real collection through the local publishing workflow; see `docs/curating-a-collection.md`. The first live deployment and its separate WIF access setup are documented in `docs/deployment.md`.
+Phase 2 technical foundation and the Cloudflare R2 image-hosting migration are implemented. The Astro site, homepage collection index, collection pages, offline manifest validation, fingerprinted image pipeline, R2 staging/publish tooling, and GCS static-site deployment workflow are in place. The site builds for the `/photography/` path on the existing personal-site domain. Phase 3 continues adding real collections through the local publishing workflow; see `docs/curating-a-collection.md`. Image hosting setup is documented in `docs/r2-setup.md`, and static-site deployment and its separate WIF access setup are documented in `docs/deployment.md`.
 
 ## Development
 
@@ -22,12 +22,15 @@ The site is served under the `/photography/` base path in development, preview, 
 ## Repository structure
 
 - `src/` — Astro layouts, components, pages, and styles.
+- `site.config.yaml` — site-level image base URL for R2-hosted variants.
 - `content/collections/` — collection metadata in YAML.
-- `scripts/process_images.py` — local image derivative, manifest, and starter collection YAML generator.
-- `publishing/` — local, Git-ignored source exports used as image-processing input.
-- `public/images/` — website-ready image assets and collection manifests.
-- `firebase.json` and `.firebaserc` — legacy Firebase Hosting placeholders retained for a future Firebase Storage evaluation; not used by the active GCS deployment.
-- `docs/` — design specifications, deployment setup, and repository templates.
+- `content/manifests/` — committed fingerprinted image manifests.
+- `scripts/process_images.py` — local image derivative, manifest, YAML generator, and optional R2 publish/audit tooling.
+- `scripts/migrate_images.py` — one-off migration helper for existing derivatives.
+- `publishing/` — local, Git-ignored source exports, staged derivatives under `processed/`, and local migration backups.
+- `public/images/` — legacy committed image assets; ignored for new files after migration and removed from Git after upload verification and approval.
+- `firebase.json` and `.firebaserc` — legacy Firebase Hosting placeholders; not used by the active GCS/R2 deployment.
+- `docs/` — design specifications, deployment setup, R2 runbook, and repository templates.
 - `.github/` — agent definitions, instructions, and CI workflows.
 
 ## Collections
@@ -60,9 +63,9 @@ Layout presets control the collection page: `standard` uses the default single c
 
 Theme colours default to the Phase 1 off-white palette. The `dark` layout defaults to a dark background with light text. An explicit collection theme overrides those defaults.
 
-Build-time validation checks the YAML schema, required fields, duplicate slugs, layout values, colour values, image manifests, and cover/image variant references.
+Build-time validation checks the YAML schema, required fields, duplicate slugs, layout values, colour values, `site.config.yaml`, and offline image manifests in `content/manifests/` including safe fingerprinted variant paths and cover/image references. It does not read image binaries or require R2 credentials.
 
-Collections use processed responsive derivatives stored under `public/images/<slug>/`.
+Published image derivatives are hosted on Cloudflare R2 at `https://images.scott-taylor11.com/photography/images`; collection YAML keeps referencing stable manifest keys.
 
 ## Image processing
 
@@ -78,6 +81,12 @@ Run the processor with an input folder and collection slug:
 python scripts/process_images.py publishing/coastal-morning coastal-morning --theme travel
 ```
 
+This offline run stages derivatives and writes a manifest for validation; image binaries will not load until upload and verification, so do not commit the offline manifest. With `rclone` configured as described in [Cloudflare R2 setup](docs/r2-setup.md), use `--publish` to upload and verify first (or, for already-migrated staged collections, `python scripts/process_images.py --publish-staged`; add a slug to upload one):
+
+```bash
+python scripts/process_images.py publishing/coastal-morning coastal-morning --theme travel --publish
+```
+
 Input images are read from the given folder:
 
 ```text
@@ -88,26 +97,26 @@ publishing/coastal-morning/
 
 The script also generates a starter `content/collections/<slug>.yaml` with all source images in filename order, the first image as cover, and the current year. Edit the generated title, year, layout, description, and captions as needed. Existing YAML is left unchanged unless `--overwrite-yaml` is passed.
 
-Useful options include `--title`, `--year`, `--theme`, `--layout`, `--columns`, `--orientation`, `--description`, `--cover`, and `--no-yaml`.
+Useful options include `--title`, `--year`, `--theme`, `--layout`, `--columns`, `--orientation`, `--description`, `--cover`, `--no-yaml`, `--staging-dir`, `--manifest-dir`, and `--publish`. `--publish-staged` uploads and verifies existing `publishing/processed/` folders against their manifests without reprocessing. `--audit` compares all objects under the R2 image prefix with the manifests without modifying anything.
 
-The script writes WebP and JPEG derivatives with long edges of 600, 1600, and 2400 pixels, preserving aspect ratio without cropping. It strips EXIF/GPS and other source metadata, and writes a manifest consumed by the site:
+The script writes WebP and JPEG derivatives targeting long edges of 600, 1600, and 2400 pixels, preserving aspect ratio without cropping; smaller sources keep native dimensions and are not upscaled. It strips EXIF/GPS and other source metadata, creates a per-variant 12-hex-character SHA-256 fingerprint over dimensions plus WebP/JPEG bytes (each target gets its own hash; `<12-hex-hash>` below is a placeholder), and stages derivatives under ignored `publishing/processed/<slug>/`:
 
 ```text
-public/images/coastal-morning/
-  01-600.webp
-  01-600.jpg
-  01-1600.webp
-  01-1600.jpg
-  01-2400.webp
-  01-2400.jpg
-  02-600.webp
-  02-600.jpg
-  02-1600.webp
-  02-1600.jpg
-  02-2400.webp
-  02-2400.jpg
-  manifest.json
+publishing/processed/coastal-morning/
+  01-<12-hex-hash>-600.webp
+  01-<12-hex-hash>-600.jpg
+  01-<12-hex-hash>-1600.webp
+  01-<12-hex-hash>-1600.jpg
+  01-<12-hex-hash>-2400.webp
+  01-<12-hex-hash>-2400.jpg
+  02-<12-hex-hash>-600.webp
+  ...
+
+content/manifests/coastal-morning.json
+content/collections/coastal-morning.yaml
 ```
+
+Manifest variant paths are relative to `image_base_url`, for example `coastal-morning/01-<hash>-600.webp`; the R2 key adds the shared `photography/images/` prefix. With `--publish`, staged derivatives are uploaded with `rclone copy` to `r2:photography-images/photography/images/<slug>/`, verified with `rclone check`, and the manifest is written to `content/manifests/` only if upload and verification succeed. Offline runs remain usable without `rclone`; do not commit their offline manifest until the matching derivatives are uploaded and verified.
 
 The site renders `<picture>` elements with WebP and JPEG `srcset` candidates, `sizes` hints, and manifest width/height values to prevent layout shift. The first visible collection image is eager-loaded; lower images are lazy-loaded.
 
@@ -117,12 +126,12 @@ For the complete process from selecting photographs through local preview and Gi
 
 The site builds to `dist/` for the `/photography/` path and deploys to the `photography/` prefix of the existing GCS bucket `www.scott-taylor11.com` through GitHub Actions. The workflow validates and builds on pull requests and `main` pushes. Production sync is opt-in via `GCS_DEPLOY_ENABLED`, uses keyless Workload Identity Federation, syncs only to `gs://www.scott-taylor11.com/photography/`, and supports a dry-run workflow dispatch before the first live deploy.
 
-See `docs/deployment.md` for WIF expectations, repository variables, prefix-only dry-run and production commands, cache headers, Cloudflare/DNS assumptions, rollback, and troubleshooting.
+Published image derivatives are stored separately in Cloudflare R2 and served at `https://images.scott-taylor11.com/photography/images/<slug>/<file>` through the custom domain; image binaries are not part of `dist/`. Manual R2 provisioning and local `rclone` setup are documented in [Cloudflare R2 setup](docs/r2-setup.md), and the architecture rationale is in [Image storage evaluation](docs/image-storage-evaluation.md). The deploy workflow no longer applies GCS cache metadata to `/photography/images/**`; R2 serves fingerprinted images with one-year immutable caching. See `docs/deployment.md` for WIF expectations, repository variables, prefix-only dry-run and production commands, GCS cache headers, Cloudflare/DNS assumptions, rollback, and troubleshooting.
 
-Images remain static assets under `/photography/images/` for the initial version. See [Image storage evaluation](docs/image-storage-evaluation.md) for the evaluation of Cloudflare R2 as the preferred future image host (compared with Firebase Storage and a dedicated GCS bucket); the legacy Firebase Hosting files are not used by the active workflow.
+Legacy derivatives under `public/images/` remain until upload verification and explicit approval to remove them from Git; new files there are ignored.
 
 ## Notes
 
 - Photography is the focus; keep the interface minimal and editorial.
-- Publishing remains Git-based: prepared images plus a YAML file.
+- Publishing remains Git-based for metadata and website source: collection YAML and fingerprinted manifests are committed, while derivatives are uploaded to R2 and kept out of Git going forward.
 - This site is independent from the main personal site and personal photo archive.

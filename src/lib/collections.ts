@@ -1,8 +1,7 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, resolve, sep } from 'node:path';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'astro/zod';
-import { withBase } from './url';
 
 export type CollectionLayout = 'standard' | 'wide' | 'portrait' | 'dark' | 'grid';
 export type CollectionOrientation = 'landscape' | 'portrait';
@@ -66,8 +65,14 @@ export interface ThemeSummary {
 }
 
 const collectionsDirectory = join(process.cwd(), 'content', 'collections');
-const publicDirectory = join(process.cwd(), 'public');
-const publicRoot = resolve(publicDirectory);
+const manifestsDirectory = join(process.cwd(), 'content', 'manifests');
+const siteConfigPath = join(process.cwd(), 'site.config.yaml');
+const TARGET_LONG_EDGES = [600, 1600, 2400] as const;
+const fingerprintedFilenamePattern = /^([0-9a-f]{12})-(600|1600|2400)\.(webp|jpg)$/;
+
+const siteConfigSchema = z.object({
+  image_base_url: z.string().trim().min(1, 'must be a non-empty URL'),
+});
 
 const hexColour = z
   .string()
@@ -122,6 +127,10 @@ const manifestSchema = z.object({
 });
 
 type ImageManifest = z.infer<typeof manifestSchema>;
+type VariantPath = {
+  hash: string;
+  target: string;
+};
 
 const defaultColors: Record<CollectionLayout, CollectionColors> = {
   standard: { background: '#F3F1EB', foreground: '#292929' },
@@ -131,34 +140,10 @@ const defaultColors: Record<CollectionLayout, CollectionColors> = {
   grid: { background: '#F3F1EB', foreground: '#292929' },
 };
 
-interface ResolvedAsset {
-  filePath: string;
-  url: string;
-}
-
 function getCollectionFiles(): string[] {
   return readdirSync(collectionsDirectory)
     .filter((file) => file.endsWith('.yaml') || file.endsWith('.yml'))
     .sort();
-}
-
-function isFile(filePath: string): boolean {
-  try {
-    return statSync(filePath).isFile();
-  } catch {
-    return false;
-  }
-}
-
-function resolveAsset(slug: string, value: string): ResolvedAsset {
-  const assetPath = value.startsWith('/') ? value : `/images/${slug}/${value}`;
-  const filePath = resolve(publicRoot, `.${assetPath}`);
-
-  if (filePath !== publicRoot && !filePath.startsWith(`${publicRoot}${sep}`)) {
-    throw new Error(`asset path escapes public/: ${assetPath}`);
-  }
-
-  return { filePath, url: withBase(assetPath) };
 }
 
 function formatError(error: unknown): string {
@@ -185,13 +170,199 @@ function sortCollections(collections: Collection[]): Collection[] {
   });
 }
 
-function readManifest(slug: string, collectionFile: string, errors: string[]): ImageManifest | undefined {
-  const manifest = resolveAsset(slug, 'manifest.json');
-  const manifestFile = manifest.url;
-  const manifestPath = manifest.filePath;
+function readImageBaseUrl(errors: string[]): string | undefined {
+  if (!existsSync(siteConfigPath)) {
+    errors.push('site.config.yaml: file not found');
+    return undefined;
+  }
 
-  if (!isFile(manifestPath)) {
-    errors.push(`${collectionFile}: image manifest not found: ${manifestFile}`);
+  let source: unknown;
+  try {
+    source = parse(readFileSync(siteConfigPath, 'utf8'));
+  } catch (error) {
+    errors.push(`site.config.yaml: invalid YAML: ${formatError(error)}`);
+    return undefined;
+  }
+
+  const parsed = siteConfigSchema.safeParse(source);
+  if (!parsed.success) {
+    errors.push(...formatSchemaError('site.config.yaml', parsed.error));
+    return undefined;
+  }
+
+  const raw = parsed.data.image_base_url;
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    errors.push('site.config.yaml: image_base_url must be a valid absolute HTTPS URL');
+    return undefined;
+  }
+
+  if (url.protocol !== 'https:') {
+    errors.push('site.config.yaml: image_base_url must use HTTPS');
+    return undefined;
+  }
+  if (!url.hostname || url.username || url.password || url.search || url.hash) {
+    errors.push('site.config.yaml: image_base_url must be a plain HTTPS base URL without credentials, query, or fragment');
+    return undefined;
+  }
+
+  return raw.replace(/\/+$/, '');
+}
+
+function validateVariantPath(
+  slug: string,
+  sourceKey: string,
+  relativePath: string,
+  expectedExtension: 'webp' | 'jpg',
+  field: string,
+  manifestFile: string,
+  seenPaths: Set<string>,
+  errors: string[],
+): VariantPath | undefined {
+  const addError = (message: string) => errors.push(`${manifestFile}: ${field}: ${message}`);
+  const isUnsafe =
+    relativePath.length === 0 ||
+    relativePath.startsWith('/') ||
+    relativePath.includes('\\') ||
+    relativePath.includes('://') ||
+    relativePath.includes('?') ||
+    relativePath.includes('#') ||
+    /^[A-Za-z]:/.test(relativePath);
+
+  if (isUnsafe) {
+    addError(`unsafe relative path: ${JSON.stringify(relativePath)}`);
+    return undefined;
+  }
+
+  const segments = relativePath.split('/');
+  if (segments.some((segment) => segment === '' || segment === '.' || segment === '..')) {
+    addError(`unsafe relative path: ${JSON.stringify(relativePath)}`);
+    return undefined;
+  }
+  if (segments.length !== 2 || segments[0] !== slug) {
+    addError(`must be a relative path under "${slug}/": ${relativePath}`);
+    return undefined;
+  }
+
+  const sourceStem = sourceKey.replace(/\.[^./\\]+$/, '');
+  const prefix = `${sourceStem}-`;
+  if (sourceStem.length === 0 || !segments[1].startsWith(prefix)) {
+    addError(`must use a fingerprinted filename for "${sourceKey}": ${relativePath}`);
+    return undefined;
+  }
+
+  const match = fingerprintedFilenamePattern.exec(segments[1].slice(prefix.length));
+  if (!match || match[3] !== expectedExtension) {
+    addError(`must use "<stem>-<12-hex-hash>-<600|1600|2400>.${expectedExtension}": ${relativePath}`);
+    return undefined;
+  }
+
+  if (seenPaths.has(relativePath)) {
+    addError(`duplicate variant path: ${relativePath}`);
+    return undefined;
+  }
+  seenPaths.add(relativePath);
+
+  return { hash: match[1], target: match[2] };
+}
+
+function validateManifest(
+  slug: string,
+  manifest: ImageManifest,
+  manifestFile: string,
+  errors: string[],
+): void {
+  const entries = Object.entries(manifest.images);
+  if (entries.length === 0) {
+    errors.push(`${manifestFile}: images must contain at least one image`);
+    return;
+  }
+
+  const seenPaths = new Set<string>();
+
+  for (const [sourceKey, entry] of entries) {
+    if (
+      sourceKey.length === 0 ||
+      sourceKey !== sourceKey.trim() ||
+      sourceKey === '.' ||
+      sourceKey === '..' ||
+      sourceKey.includes('/') ||
+      sourceKey.includes('\\') ||
+      sourceKey.includes('\0')
+    ) {
+      errors.push(`${manifestFile}: unsafe image key: ${JSON.stringify(sourceKey)}`);
+      continue;
+    }
+
+    const targets = new Set<string>();
+
+    entry.variants.forEach((variant, index) => {
+      const field = `images[${JSON.stringify(sourceKey)}].variants[${index}]`;
+      const webp = validateVariantPath(
+        slug,
+        sourceKey,
+        variant.webp,
+        'webp',
+        `${field}.webp`,
+        manifestFile,
+        seenPaths,
+        errors,
+      );
+      const jpg = validateVariantPath(
+        slug,
+        sourceKey,
+        variant.jpg,
+        'jpg',
+        `${field}.jpg`,
+        manifestFile,
+        seenPaths,
+        errors,
+      );
+
+      if (!webp || !jpg) {
+        return;
+      }
+      if (webp.hash !== jpg.hash) {
+        errors.push(`${manifestFile}: ${field}: WebP and JPEG fingerprints must match`);
+      }
+      if (webp.target !== jpg.target) {
+        errors.push(`${manifestFile}: ${field}: WebP and JPEG target widths must match`);
+      }
+      if (targets.has(webp.target)) {
+        errors.push(`${manifestFile}: ${field}: duplicate target width ${webp.target}`);
+      } else {
+        targets.add(webp.target);
+      }
+    });
+
+    for (const target of TARGET_LONG_EDGES) {
+      if (!targets.has(String(target))) {
+        errors.push(
+          `${manifestFile}: images[${JSON.stringify(sourceKey)}].variants: missing ${target} WebP+JPEG target`,
+        );
+      }
+    }
+
+    let largest = entry.variants[0];
+    for (const variant of entry.variants) {
+      if (variant.width * variant.height > largest.width * largest.height) {
+        largest = variant;
+      }
+    }
+    if (largest && (entry.width !== largest.width || entry.height !== largest.height)) {
+      errors.push(`${manifestFile}: images[${JSON.stringify(sourceKey)}]: dimensions must match the largest variant`);
+    }
+  }
+}
+
+function readManifest(slug: string, collectionFile: string, errors: string[]): ImageManifest | undefined {
+  const relativeManifestPath = `content/manifests/${slug}.json`;
+  const manifestPath = join(manifestsDirectory, `${slug}.json`);
+
+  if (!existsSync(manifestPath)) {
+    errors.push(`${collectionFile}: image manifest not found: ${relativeManifestPath}`);
     return undefined;
   }
 
@@ -199,27 +370,29 @@ function readManifest(slug: string, collectionFile: string, errors: string[]): I
   try {
     source = JSON.parse(readFileSync(manifestPath, 'utf8'));
   } catch (error) {
-    errors.push(`${collectionFile}: invalid image manifest: ${formatError(error)}`);
+    errors.push(`${relativeManifestPath}: invalid JSON: ${formatError(error)}`);
     return undefined;
   }
 
   const parsed = manifestSchema.safeParse(source);
   if (!parsed.success) {
-    errors.push(...formatSchemaError(manifestFile, parsed.error));
+    errors.push(...formatSchemaError(relativeManifestPath, parsed.error));
     return undefined;
   }
 
-  if (parsed.data.collection !== slug) {
-    errors.push(`${collectionFile}: image manifest collection must be "${slug}"`);
+  const manifest = parsed.data;
+  if (manifest.collection !== slug) {
+    errors.push(`${relativeManifestPath}: image manifest collection must be "${slug}"`);
   }
 
-  return parsed.data;
+  validateManifest(slug, manifest, relativeManifestPath, errors);
+  return manifest;
 }
 
 function resolveManifestImage(
   collectionFile: string,
-  slug: string,
   manifest: ImageManifest,
+  imageBaseUrl: string,
   file: string,
   field: string,
   errors: string[],
@@ -230,27 +403,12 @@ function resolveManifestImage(
     return undefined;
   }
 
-  const variants: ResponsiveImageVariant[] = [];
-  for (const variant of entry.variants) {
-    try {
-      const webp = resolveAsset(slug, variant.webp);
-      const jpg = resolveAsset(slug, variant.jpg);
-      if (!isFile(webp.filePath)) {
-        errors.push(`${collectionFile}: ${field}: missing WebP variant: ${webp.url}`);
-      }
-      if (!isFile(jpg.filePath)) {
-        errors.push(`${collectionFile}: ${field}: missing JPEG variant: ${jpg.url}`);
-      }
-      variants.push({
-        width: variant.width,
-        height: variant.height,
-        webpUrl: webp.url,
-        jpgUrl: jpg.url,
-      });
-    } catch (error) {
-      errors.push(`${collectionFile}: ${field}: ${formatError(error)}`);
-    }
-  }
+  const variants: ResponsiveImageVariant[] = entry.variants.map((variant) => ({
+    width: variant.width,
+    height: variant.height,
+    webpUrl: `${imageBaseUrl}/${variant.webp}`,
+    jpgUrl: `${imageBaseUrl}/${variant.jpg}`,
+  }));
 
   const fallback = variants[variants.length - 1];
   return {
@@ -266,6 +424,11 @@ export function getCollections(): Collection[] {
   const errors: string[] = [];
   const collections: Collection[] = [];
   const slugs = new Map<string, string>();
+  const imageBaseUrl = readImageBaseUrl(errors);
+
+  if (!imageBaseUrl) {
+    throw new Error(`Site configuration validation failed:\n${errors.map((error) => `- ${error}`).join('\n')}`);
+  }
 
   for (const file of getCollectionFiles()) {
     const sourcePath = join(collectionsDirectory, file);
@@ -298,7 +461,7 @@ export function getCollections(): Collection[] {
     }
 
     const coverImage =
-      resolveManifestImage(file, input.slug, manifest, input.cover, 'cover', errors) ?? {
+      resolveManifestImage(file, manifest, imageBaseUrl, input.cover, 'cover', errors) ?? {
         file: input.cover,
         src: '',
         width: 0,
@@ -309,8 +472,8 @@ export function getCollections(): Collection[] {
     const images = input.images.map((image, index) => {
       const resolved = resolveManifestImage(
         file,
-        input.slug,
         manifest,
+        imageBaseUrl,
         image.file,
         `images[${index}].file`,
         errors,
