@@ -22,7 +22,7 @@ The site is served under the `/photography/` base path in development, preview, 
 ## Repository structure
 
 - `src/` — Astro layouts, components, pages, and styles.
-- `site.config.yaml` — site-level image base URL for R2-hosted variants.
+- `site.config.yaml` — site-level image base URL for R2-hosted variants and the ordered list of themes.
 - `content/collections/` — collection metadata in YAML.
 - `content/manifests/` — committed fingerprinted image manifests.
 - `scripts/process_images.py` — local image derivative, manifest, YAML generator, and optional R2 publish/audit tooling.
@@ -35,7 +35,13 @@ The site is served under the `/photography/` base path in development, preview, 
 
 ## Collections
 
-Each collection is defined by one YAML file in `content/collections/`. Collection pages are generated at `/photography/collections/<slug>/`. The homepage presents the `abstract` and `travel` themes; theme pages list the collections assigned to that theme at `/photography/<theme>/`.
+Each collection is defined by one YAML file in `content/collections/`. Collection pages are generated at `/photography/collections/<slug>/`.
+
+## Themes
+
+Themes are defined in order under `themes` in `site.config.yaml`; that order controls homepage theme cards and numbering. Slugs use lowercase letters, numbers, and hyphens, and display titles are derived from the slug (`street-photography` becomes `Street Photography`). Each collection's `theme` must match a configured slug. A configured theme appears on the homepage and gets a `/photography/<theme>/` page only once at least one collection uses it.
+
+## Collections
 
 Required fields:
 
@@ -43,7 +49,7 @@ Required fields:
 - `title`
 - `slug` — lowercase letters, numbers, and hyphens.
 - `year`
-- `theme` — `abstract` or `travel`.
+- `theme` — must match a slug listed under `themes` in `site.config.yaml`.
 - `cover`
 - `layout` — `standard`, `wide`, `portrait`, `dark`, or `grid`.
 - `images` — one or more entries with a `file` and optional `caption`.
@@ -63,13 +69,13 @@ Layout presets control the collection page: `standard` uses the default single c
 
 Theme colours default to the Phase 1 off-white palette. The `dark` layout defaults to a dark background with light text. An explicit collection theme overrides those defaults.
 
-Build-time validation checks the YAML schema, required fields, duplicate slugs, layout values, colour values, `site.config.yaml`, and offline image manifests in `content/manifests/` including safe fingerprinted variant paths and cover/image references. It does not read image binaries or require R2 credentials.
+Build-time validation checks the YAML schema, required fields, duplicate slugs, layout values, colour values, `site.config.yaml` (a non-empty, unique theme list with valid non-reserved slugs), collection theme membership, and offline image manifests in `content/manifests/` including safe fingerprinted variant paths and cover/image references. It does not read image binaries or require R2 credentials.
 
 Published image derivatives are hosted on Cloudflare R2 at `https://images.scott-taylor11.com/photography/images`; collection YAML keeps referencing stable manifest keys.
 
 ## Image processing
 
-Requires Python 3.11+ and Pillow 10.1.0. Install the documented dependency with:
+Requires Python 3.11+, Pillow 10.1.0, and PyYAML 6.0.2. Install the documented dependencies with:
 
 ```bash
 python -m pip install -r scripts/requirements.txt
@@ -116,7 +122,7 @@ content/manifests/coastal-morning.json
 content/collections/coastal-morning.yaml
 ```
 
-Manifest variant paths are relative to `image_base_url`, for example `coastal-morning/01-<hash>-600.webp`; the R2 key adds the shared `photography/images/` prefix. With `--publish`, staged derivatives are uploaded with `rclone copy` to `r2:photography-images/photography/images/<slug>/`, verified with `rclone check`, and the manifest is written to `content/manifests/` only if upload and verification succeed. Offline runs remain usable without `rclone`; do not commit their offline manifest until the matching derivatives are uploaded and verified.
+Manifest variant paths are relative to `image_base_url`, for example `coastal-morning/01-<hash>-600.webp`; the R2 key adds the shared `photography/images/` prefix. With `--publish`, staged derivatives are uploaded with `rclone copy` to `r2:photography-images/photography/images/<slug>/`. After the uploaded files pass a one-way checksum check, remote objects under that collection's prefix that are not in the staging folder are deleted, then an exact `rclone check` runs. The manifest is written to `content/manifests/` only if every step succeeds; cleanup never touches other collections. Offline runs remain usable without `rclone`; do not commit their offline manifest until the matching derivatives are uploaded and verified.
 
 The site renders `<picture>` elements with WebP and JPEG `srcset` candidates, `sizes` hints, and manifest width/height values to prevent layout shift. The first visible collection image is eager-loaded; lower images are lazy-loaded.
 

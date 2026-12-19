@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "collection": "glasgow-night-distopian",
+  "images": {
+    "01-DSC04210.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "glasgow-night-distopian/01-DSC04210-7b52c487a059-600.webp",
+          "jpg": "glasgow-night-distopian/01-DSC04210-7b52c487a059-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "glasgow-night-distopian/01-DSC04210-f3d15c946ffe-1600.webp",
+          "jpg": "glasgow-night-distopian/01-DSC04210-f3d15c946ffe-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "glasgow-night-distopian/01-DSC04210-1c9960d81a1a-2400.webp",
+          "jpg": "glasgow-night-distopian/01-DSC04210-1c9960d81a1a-2400.jpg"
+        }
+      ]
+    },
+    "02-DSC04216.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "glasgow-night-distopian/02-DSC04216-d8dba5c60679-600.webp",
+          "jpg": "glasgow-night-distopian/02-DSC04216-d8dba5c60679-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "glasgow-night-distopian/02-DSC04216-8bcc76804b35-1600.webp",
+          "jpg": "glasgow-night-distopian/02-DSC04216-8bcc76804b35-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "glasgow-night-distopian/02-DSC04216-ead67738e687-2400.webp",
+          "jpg": "glasgow-night-distopian/02-DSC04216-ead67738e687-2400.jpg"
+        }
+      ]
+    },
+    "03-DSC04237.jpg": {
+      "width": 2400,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 600,
+          "height": 600,
+          "webp": "glasgow-night-distopian/03-DSC04237-78b345594dc5-600.webp",
+          "jpg": "glasgow-night-distopian/03-DSC04237-78b345594dc5-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1600,
+          "webp": "glasgow-night-distopian/03-DSC04237-7f6b0aabb949-1600.webp",
+          "jpg": "glasgow-night-distopian/03-DSC04237-7f6b0aabb949-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 2400,
+          "webp": "glasgow-night-distopian/03-DSC04237-ba084db9d2dd-2400.webp",
+          "jpg": "glasgow-night-distopian/03-DSC04237-ba084db9d2dd-2400.jpg"
+        }
+      ]
+    }
+  }
+}

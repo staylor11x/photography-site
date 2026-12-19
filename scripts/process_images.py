@@ -10,6 +10,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
+import yaml
 from PIL import Image, ImageOps
 
 TARGET_LONG_EDGES = (600, 1600, 2400)
@@ -18,7 +19,8 @@ COLLECTION_NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 COLLECTION_LAYOUTS = ("standard", "wide", "portrait", "dark", "grid")
 COLLECTION_ORIENTATIONS = ("landscape", "portrait")
 COLLECTION_COLUMN_COUNTS = (1, 2, 3, 4)
-COLLECTION_THEMES = ("abstract", "travel")
+RESERVED_THEME_SLUGS = {"collections", "images"}
+DEFAULT_SITE_CONFIG = Path("site.config.yaml")
 DEFAULT_STAGING_DIR = Path("publishing/processed")
 DEFAULT_MANIFEST_DIR = Path("content/manifests")
 DEFAULT_RCLONE_REMOTE = "r2"
@@ -61,8 +63,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--year", type=int, help="Collection year (default: current year).")
     parser.add_argument(
         "--theme",
-        choices=COLLECTION_THEMES,
-        help="Theme for the generated collection YAML (required unless --no-yaml).",
+        metavar="THEME",
+        help="Theme defined under themes in site.config.yaml (required unless --no-yaml).",
     )
     parser.add_argument(
         "--layout",
@@ -92,7 +94,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--publish",
         action="store_true",
-        help="Upload staged derivatives with rclone, verify them, and only then write the manifest.",
+        help=(
+            "Upload staged derivatives with rclone, verify them, remove stale objects under "
+            "the collection prefix, verify again, and only then write the manifest."
+        ),
     )
     parser.add_argument(
         "--publish-staged",
@@ -101,8 +106,9 @@ def parse_args() -> argparse.Namespace:
         metavar="SLUG",
         help=(
             "Upload and verify already-staged derivatives for SLUG, or all staged "
-            "collections if omitted, using existing manifests. Uses default rclone, "
-            "bucket, key-prefix, and immutable cache settings."
+            "collections if omitted, using existing manifests. Removes stale objects "
+            "under each collection prefix. Uses default rclone, bucket, key-prefix, "
+            "and immutable cache settings."
         ),
     )
     parser.add_argument(
@@ -126,6 +132,44 @@ def parse_args() -> argparse.Namespace:
         help="Shared R2 object key prefix (default: photography/images).",
     )
     return parser.parse_args()
+
+
+def load_configured_themes(config_path: Path = DEFAULT_SITE_CONFIG) -> tuple[str, ...]:
+    if not config_path.is_file():
+        raise ValueError(f"Site config not found: {config_path}")
+
+    try:
+        config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as error:
+        raise ValueError(f"Invalid site config {config_path}: {error}") from error
+
+    if not isinstance(config, dict):
+        raise ValueError(f"Site config {config_path} must be a YAML mapping.")
+
+    themes = config.get("themes")
+    if not isinstance(themes, list) or not themes:
+        raise ValueError(f"Site config {config_path} must define a non-empty themes list.")
+
+    configured: list[str] = []
+    seen: set[str] = set()
+    for index, theme in enumerate(themes):
+        if not isinstance(theme, str):
+            raise ValueError(
+                f"Site config {config_path}: themes[{index}] must use lowercase letters, numbers, and hyphens."
+            )
+        theme = theme.strip()
+        if not COLLECTION_NAME_PATTERN.fullmatch(theme):
+            raise ValueError(
+                f"Site config {config_path}: themes[{index}] must use lowercase letters, numbers, and hyphens."
+            )
+        if theme in RESERVED_THEME_SLUGS:
+            raise ValueError(f"Site config {config_path}: theme '{theme}' is reserved.")
+        if theme in seen:
+            raise ValueError(f"Site config {config_path}: duplicate theme '{theme}'.")
+        seen.add(theme)
+        configured.append(theme)
+
+    return tuple(configured)
 
 
 def to_rgb(image: Image.Image) -> Image.Image:
@@ -235,9 +279,20 @@ def rclone_target(remote: str, bucket: str, key_prefix: str, collection: str | N
     return f"{remote}:" + "/".join(parts)
 
 
-def run_rclone(arguments: list[str], *, capture_stdout: bool = False) -> subprocess.CompletedProcess[str] | int:
+def run_rclone(
+    arguments: list[str],
+    *,
+    capture_stdout: bool = False,
+    input_text: str | None = None,
+) -> subprocess.CompletedProcess[str] | int:
     try:
-        result = subprocess.run(arguments, text=True, capture_output=True, check=False)
+        result = subprocess.run(
+            arguments,
+            text=True,
+            input=input_text,
+            capture_output=True,
+            check=False,
+        )
     except FileNotFoundError:
         print("rclone was not found on PATH; install and configure it before publishing or auditing.", file=sys.stderr)
         return 1
@@ -256,7 +311,29 @@ def run_rclone(arguments: list[str], *, capture_stdout: bool = False) -> subproc
     return result.returncode
 
 
+def list_remote_files(remote_target: str) -> set[str] | None:
+    result = run_rclone(
+        ["rclone", "lsf", "--recursive", "--files-only", f"{remote_target}/"],
+        capture_stdout=True,
+    )
+    if isinstance(result, int):
+        return None
+    if result.returncode != 0:
+        print(f"Could not list remote images under {remote_target}/.", file=sys.stderr)
+        return None
+    return {
+        line.strip().replace("\\", "/")
+        for line in result.stdout.splitlines()
+        if line.strip()
+    }
+
+
 def publish_derivatives(args: argparse.Namespace, collection: str, staging_folder: Path) -> int:
+    local_files = {path.name for path in staging_folder.iterdir() if path.is_file()}
+    if not local_files:
+        print(f"No staged derivative files found in {staging_folder}.", file=sys.stderr)
+        return 1
+
     remote_target = rclone_target(args.rclone_remote, args.r2_bucket, args.r2_key_prefix, collection)
     source = f"{staging_folder}/"
     destination = f"{remote_target}/"
@@ -274,6 +351,30 @@ def publish_derivatives(args: argparse.Namespace, collection: str, staging_folde
     copy_result = run_rclone(copy_command)
     if copy_result != 0:
         return int(copy_result)
+
+    upload_check_command = ["rclone", "check", "--one-way", "--checksum", source, destination]
+    print(f"Verifying uploaded derivatives at {destination}")
+    upload_check_result = run_rclone(upload_check_command)
+    if upload_check_result != 0:
+        return int(upload_check_result)
+
+    remote_files = list_remote_files(remote_target)
+    if remote_files is None:
+        return 1
+
+    stale_files = sorted(remote_files - local_files)
+    if stale_files:
+        print(f"Removing {len(stale_files)} stale remote derivative(s) from {destination}")
+        for name in stale_files:
+            print(f"  {name}")
+        delete_result = run_rclone(
+            ["rclone", "delete", destination, "--files-from-raw", "-"],
+            input_text="\n".join(stale_files) + "\n",
+        )
+        if delete_result != 0:
+            return int(delete_result)
+    else:
+        print(f"No stale remote derivatives to remove from {destination}")
 
     check_command = ["rclone", "check", source, destination, "--checksum"]
     print(f"Verifying remote derivatives at {destination}")
@@ -421,21 +522,10 @@ def audit_remote(args: argparse.Namespace, manifest_dir: Path) -> int:
         return 1
 
     remote_target = rclone_target(args.rclone_remote, args.r2_bucket, args.r2_key_prefix)
-    result = run_rclone(
-        ["rclone", "lsf", "--recursive", "--files-only", f"{remote_target}/"],
-        capture_stdout=True,
-    )
-    if isinstance(result, int):
-        return result
-    if result.returncode != 0:
-        print(f"Could not list remote images under {remote_target}/.", file=sys.stderr)
+    remote = list_remote_files(remote_target)
+    if remote is None:
         return 1
 
-    remote = {
-        line.strip().replace("\\", "/")
-        for line in result.stdout.splitlines()
-        if line.strip()
-    }
     missing = sorted(expected - remote)
     orphaned = sorted(remote - expected)
 
@@ -528,6 +618,20 @@ def main() -> int:
     if args.columns is not None and args.layout != "grid":
         print("--columns can only be used with --layout grid.", file=sys.stderr)
         return 1
+
+    if args.theme is not None:
+        try:
+            configured_themes = load_configured_themes()
+        except ValueError as error:
+            print(error, file=sys.stderr)
+            return 1
+        if args.theme not in configured_themes:
+            print(
+                f"Theme '{args.theme}' is not defined in site.config.yaml "
+                f"(available themes: {', '.join(configured_themes)}).",
+                file=sys.stderr,
+            )
+            return 1
 
     if not args.no_yaml and args.theme is None:
         print(

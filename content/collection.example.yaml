@@ -14,7 +14,7 @@ slug: example-collection
 # Required: collection year.
 year: 2026
 
-# Required: abstract or travel.
+# Required: must match a slug listed under themes in site.config.yaml.
 theme: travel
 
 # Optional: true on one collection per theme to use its cover on the homepage.

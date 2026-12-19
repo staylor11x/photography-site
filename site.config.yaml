@@ -1,1 +1,6 @@
 image_base_url: "https://images.scott-taylor11.com/photography/images"
+themes:
+  - abstract
+  - travel
+  - landscape
+  - cityscape

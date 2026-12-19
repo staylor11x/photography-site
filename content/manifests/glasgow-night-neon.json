@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "collection": "glasgow-night-neon",
+  "images": {
+    "01-DSC04157.jpg": {
+      "width": 2400,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 600,
+          "height": 600,
+          "webp": "glasgow-night-neon/01-DSC04157-9f5785b84e37-600.webp",
+          "jpg": "glasgow-night-neon/01-DSC04157-9f5785b84e37-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1600,
+          "webp": "glasgow-night-neon/01-DSC04157-aad37a61215b-1600.webp",
+          "jpg": "glasgow-night-neon/01-DSC04157-aad37a61215b-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 2400,
+          "webp": "glasgow-night-neon/01-DSC04157-2c781c655944-2400.webp",
+          "jpg": "glasgow-night-neon/01-DSC04157-2c781c655944-2400.jpg"
+        }
+      ]
+    },
+    "02-DSC04152.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "glasgow-night-neon/02-DSC04152-f1dff6a6dc22-600.webp",
+          "jpg": "glasgow-night-neon/02-DSC04152-f1dff6a6dc22-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "glasgow-night-neon/02-DSC04152-7c343884eaa7-1600.webp",
+          "jpg": "glasgow-night-neon/02-DSC04152-7c343884eaa7-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "glasgow-night-neon/02-DSC04152-d4464e731e6e-2400.webp",
+          "jpg": "glasgow-night-neon/02-DSC04152-d4464e731e6e-2400.jpg"
+        }
+      ]
+    },
+    "03-DSC04163.jpg": {
+      "width": 2400,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 600,
+          "height": 600,
+          "webp": "glasgow-night-neon/03-DSC04163-55eaf332377e-600.webp",
+          "jpg": "glasgow-night-neon/03-DSC04163-55eaf332377e-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1600,
+          "webp": "glasgow-night-neon/03-DSC04163-c8d29ac7f314-1600.webp",
+          "jpg": "glasgow-night-neon/03-DSC04163-c8d29ac7f314-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 2400,
+          "webp": "glasgow-night-neon/03-DSC04163-5098bf8520f3-2400.webp",
+          "jpg": "glasgow-night-neon/03-DSC04163-5098bf8520f3-2400.jpg"
+        }
+      ]
+    },
+    "04-DSC04205.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "glasgow-night-neon/04-DSC04205-a0eeb092c226-600.webp",
+          "jpg": "glasgow-night-neon/04-DSC04205-a0eeb092c226-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "glasgow-night-neon/04-DSC04205-a98d4523ebcb-1600.webp",
+          "jpg": "glasgow-night-neon/04-DSC04205-a98d4523ebcb-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "glasgow-night-neon/04-DSC04205-d40580e11234-2400.webp",
+          "jpg": "glasgow-night-neon/04-DSC04205-d40580e11234-2400.jpg"
+        }
+      ]
+    },
+    "05-DSC04162.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "glasgow-night-neon/05-DSC04162-476a8dbf7aa1-600.webp",
+          "jpg": "glasgow-night-neon/05-DSC04162-476a8dbf7aa1-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "glasgow-night-neon/05-DSC04162-f15ac0b378af-1600.webp",
+          "jpg": "glasgow-night-neon/05-DSC04162-f15ac0b378af-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "glasgow-night-neon/05-DSC04162-e941ab67d2a2-2400.webp",
+          "jpg": "glasgow-night-neon/05-DSC04162-e941ab67d2a2-2400.jpg"
+        }
+      ]
+    },
+    "06-DSC04232.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "glasgow-night-neon/06-DSC04232-973f66d09fe4-600.webp",
+          "jpg": "glasgow-night-neon/06-DSC04232-973f66d09fe4-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "glasgow-night-neon/06-DSC04232-3cfaabe4c6c8-1600.webp",
+          "jpg": "glasgow-night-neon/06-DSC04232-3cfaabe4c6c8-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "glasgow-night-neon/06-DSC04232-09de66686e5f-2400.webp",
+          "jpg": "glasgow-night-neon/06-DSC04232-09de66686e5f-2400.jpg"
+        }
+      ]
+    },
+    "07-DSC04249.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "glasgow-night-neon/07-DSC04249-77d6df6b41dd-600.webp",
+          "jpg": "glasgow-night-neon/07-DSC04249-77d6df6b41dd-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "glasgow-night-neon/07-DSC04249-e37200f91e3b-1600.webp",
+          "jpg": "glasgow-night-neon/07-DSC04249-e37200f91e3b-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "glasgow-night-neon/07-DSC04249-e292d729885f-2400.webp",
+          "jpg": "glasgow-night-neon/07-DSC04249-e292d729885f-2400.jpg"
+        }
+      ]
+    }
+  }
+}

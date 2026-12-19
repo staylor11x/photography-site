@@ -1,0 +1,16 @@
+schemaVersion: 1
+title: "Glasgow Monochrome"
+slug: glasgow-monochrome
+year: 2026
+theme: cityscape
+featured: true
+orientation: portrait
+cover: "01-DSC04150.jpg"
+layout: grid
+columns: 2
+images:
+  - file: "01-DSC04150.jpg"
+  - file: "02-DSC04140.jpg"
+  - file: "03-DSC04127.jpg"
+  - file: "04-DSC04126.jpg"
+  - file: "05-DSC04138.jpg"

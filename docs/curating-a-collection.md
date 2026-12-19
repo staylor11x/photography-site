@@ -10,7 +10,7 @@ The publishing flow has five parts:
 
 1. Put selected website-ready exports in a local input folder.
 2. Run the image processor to stage fingerprinted derivatives, build the manifest, and generate a starter collection YAML.
-3. Upload the staged derivatives to R2 and verify them; use `--publish` so the manifest is only finalized after verification.
+3. Upload the staged derivatives to R2, remove stale objects under that collection's prefix after the new files verify, and run the final checksum check; use `--publish` so the manifest is only finalized after verification.
 4. Review and edit the generated YAML metadata and captions.
 5. Validate, preview, and commit only the manifest, YAML, and website source.
 
@@ -22,22 +22,28 @@ publishing/processed/<slug>/        Staged fingerprinted derivatives, ignored
 publishing/backup/                  Local backups, ignored
 content/manifests/<slug>.json       Image manifest, committed
 content/collections/<slug>.yaml     Collection metadata, committed
-site.config.yaml                    R2 image base URL, committed
+site.config.yaml                    R2 base URL and ordered themes, committed
 ```
 
 ## Prerequisites
 
 - Node.js 22.23.4 or newer and npm.
 - Python 3.11 or newer.
-- Pillow 10.1.0, installed from the documented requirements file.
+- Pillow 10.1.0 and PyYAML 6.0.2, installed from the documented requirements file.
 - A small, deliberately selected set of exported photographs.
 - For uploading or auditing: `rclone` configured with the bucket-scoped R2 token as described in [Cloudflare R2 setup](r2-setup.md). Ordinary offline processing does not need `rclone` or credentials.
 
-Install the image-processing dependency from the repository root:
+Install the image-processing dependencies from the repository root:
 
 ```bash
 python -m pip install -r scripts/requirements.txt
 ```
+
+## Themes
+
+Themes are listed in order under `themes` in `site.config.yaml`; list order controls homepage theme cards and numbering. A theme's display title is derived from its slug (`street-photography` becomes `Street Photography`). Slugs use lowercase letters, numbers, and hyphens, must be unique, and cannot be `collections` or `images`.
+
+To add a theme, add its slug under `themes` in `site.config.yaml`, then assign collections to it with `--theme <slug>` or `theme: <slug>` in collection YAML. A theme with no collections is hidden and gets no generated theme page. To reorder themes, reorder the YAML list and run `npm run build`.
 
 ## 1. Choose the collection slug
 
@@ -128,7 +134,9 @@ This offline pass stages derivatives, writes `content/manifests/<slug>.json` for
 python scripts/process_images.py publishing/coastal-morning coastal-morning --theme travel --publish
 ```
 
-Use `--theme abstract` or `--theme travel` to assign the collection to its homepage theme. `--theme` is required when generating YAML; pass `--no-yaml` if you only want to process images.
+Do not load or refresh a preview using an offline manifest before `--publish` finishes. Cloudflare can cache a 404 for a requested image URL before its R2 object exists, and the one-year image cache will keep serving that miss even after upload succeeds. If that happens, purge that exact image URL in Cloudflare; rerunning the processor does not fix the cached response because the fingerprinted URL is unchanged.
+
+`--theme` must match a slug under `themes` in `site.config.yaml` and assigns the collection to that theme. It is required when generating YAML; pass `--no-yaml` if you only want to process images.
 
 The processor stages responsive derivatives with per-variant 12-hex-character SHA-256 fingerprints and writes a manifest. Each fingerprint covers the variant dimensions plus the WebP and JPEG bytes; every filename uses this pattern (`<12-hex-hash>` is a placeholder; each target gets a different hash):
 
@@ -165,7 +173,7 @@ The processor:
 - Writes WebP and JPEG versions of each variant.
 - Clears EXIF/GPS and other metadata before saving the derivatives.
 - Fingerprints each WebP/JPEG variant pair and writes a manifest that the site uses for responsive image markup and offline validation.
-- With `--publish`, uploads staged derivatives to `r2:photography-images/photography/images/<slug>/` using `rclone copy` with one-year immutable cache headers, verifies them with `rclone check`, and writes or replaces `content/manifests/<slug>.json` only after verification succeeds.
+- With `--publish`, uploads staged derivatives to `r2:photography-images/photography/images/<slug>/` using `rclone copy` with one-year immutable cache headers. Once the staged files pass a one-way checksum check, it removes remote objects under that collection's prefix that are not in the staging folder, runs an exact `rclone check`, and writes or replaces `content/manifests/<slug>.json` only after all steps succeed. Cleanup is scoped to the collection prefix and never removes objects from other collections.
 - Generates the starter YAML file unless `--no-yaml` is passed.
 
 The processor does not modify the source exports. An existing manifest is left unchanged if processing or `--publish` verification fails.
@@ -175,7 +183,7 @@ Optional YAML generation flags:
 ```text
 --title "Coastal Morning"      Collection title; defaults to the slug in title case
 --year 2026                    Collection year; defaults to the current year
---theme travel                 abstract or travel; required when generating YAML
+--theme travel                 slug under themes in site.config.yaml; required when generating YAML
 --layout wide                  standard, wide, portrait, dark, or grid; defaults to standard
 --columns 2                    Desktop column count for grid: 1, 2, 3, or 4; defaults to 3
 --orientation portrait         landscape or portrait; defaults to the cover image orientation
@@ -185,7 +193,7 @@ Optional YAML generation flags:
 --no-yaml                      Process images without generating a YAML file
 ```
 
-Other useful flags include `--staging-dir`, `--manifest-dir`, and `--publish`. The `--audit` mode compares every remote object under the shared `/photography/images/` prefix with all committed manifests; run it after publishing and before cleanup.
+Other useful flags include `--staging-dir`, `--manifest-dir`, and `--publish`. The `--audit` mode compares every remote object under the shared `/photography/images/` prefix with all committed manifests; run it after publishing to confirm no missing or orphaned objects remain.
 
 Example with metadata options:
 
@@ -252,7 +260,7 @@ Required fields:
 - `title` — display title.
 - `slug` — must match the YAML filename, output folder, and collection URL.
 - `year` — collection year.
-- `theme` — `abstract` or `travel`; assigns the collection to its homepage theme.
+- `theme` — must match a slug listed under `themes` in `site.config.yaml`; assigns the collection to that theme.
 - `cover` — manifest key for the collection cover image.
 - `layout` — `standard`, `wide`, `portrait`, `dark`, or `grid`.
 - `images` — one or more entries with a `file` and optional `caption`.
@@ -307,6 +315,8 @@ npm run build
 Validation reads `site.config.yaml` and `content/manifests/`; it does not read image binaries or contact R2. The build fails when:
 
 - `site.config.yaml` is missing or `image_base_url` is not a valid absolute HTTPS base URL without credentials, query, or fragment.
+- `themes` is missing or empty, or contains an invalid, duplicate, or reserved slug (`collections` or `images`).
+- A collection's `theme` does not match a slug listed under `themes` in `site.config.yaml`.
 - YAML is invalid, a required field is missing, a slug is duplicated, or a layout or colour value is invalid.
 - A manifest is missing, invalid JSON, or does not match its collection slug.
 - A manifest path is unsafe, does not use `<slug>/...` relative to the image base URL, lacks a 12-hex fingerprint, has a mismatched WebP/JPEG fingerprint or width, has duplicate variants, or does not cover exactly the `600`, `1600`, and `2400` targets.
@@ -368,17 +378,16 @@ Create a feature branch, commit the collection, push it, and open a pull request
 
 ## Rerunning the processor
 
-Rerunning the processor for the same source files produces the same fingerprinted derivative filenames. If sources are edited, added, removed, or renamed, new fingerprints and filenames are generated. The processor removes stale managed derivative files from the local staging folder automatically after generation, but old remote R2 objects remain until explicitly cleaned up. `--publish` uploads and verifies staged files but does not delete remote objects.
+Rerunning the processor for the same source files produces the same fingerprinted derivative filenames. If sources are edited, added, removed, or renamed, new fingerprints and filenames are generated. The processor removes stale managed derivative files from the local staging folder automatically after generation. With `--publish` or `--publish-staged`, stale remote derivatives under the collection's R2 prefix are also removed automatically: the new staged files are uploaded and one-way verified first, then any remote objects not in the staging folder are deleted, and an exact `rclone check` confirms the final state. Other collections are never touched.
 
 An existing `content/collections/<slug>.yaml` is left unchanged by default so captions and manual metadata are not lost. If the source selection changed, either add or remove the affected `images` entries manually, or pass `--overwrite-yaml` to regenerate the YAML from the current source files. Regenerating discards captions and other manual edits.
 
 If you change the source selection:
 
-1. Confirm which remote derivatives are no longer referenced by the updated manifest.
-2. Rerun the processor, using `--publish` when ready to upload and verify; it cleans stale managed files from the local staging folder.
-3. Update the YAML manually, or rerun with `--overwrite-yaml` and reapply intended metadata and captions.
-4. Run `npm run build` again.
-5. After verification and explicit approval to delete, remove only unreferenced stale derivatives, then run `--audit` and confirm it reports no missing or extra objects.
+1. Rerun the processor, using `--publish` when ready to upload and verify. It cleans stale managed files from the local staging folder, uploads the current files, verifies them, removes stale remote derivatives under that collection's prefix, and runs the final exact check.
+2. Update the YAML manually, or rerun with `--overwrite-yaml` and reapply intended metadata and captions.
+3. Run `npm run build` again.
+4. Run `--audit` and confirm it reports no missing or orphaned objects.
 
 Never delete or overwrite source photographs. If you are unsure, use a new slug instead.
 
@@ -396,9 +405,17 @@ Two source files share the same name without their extension, such as `01.jpg` a
 
 Use a slug such as `coastal-morning`, not `Coastal Morning`, `coastal_morning`, or `coastal/morning`.
 
+### Theme is not defined
+
+The processor and build only accept theme slugs listed under `themes` in `site.config.yaml`. Add the slug there or choose a configured theme, then run `npm run build`. Theme display titles come from the slug; use lowercase letters, numbers, and hyphens.
+
 ### Image not found in manifest
 
 The `cover` or `images[].file` value does not exactly match a source filename key in `content/manifests/<slug>.json`. Check spelling, extension, and case, and confirm the manifest was written after successful processing.
+
+### Image URL returns 404 even though the file is on R2
+
+Cloudflare may have cached a 404 response if the URL was requested before the upload completed, usually after previewing an offline manifest. Confirm the object exists with `rclone lsf` and `rclone check`, then purge that exact URL in Cloudflare (**Caching > Configuration > Purge Cache > Custom Purge**) and hard-refresh. Rerunning the processor alone does not clear the cached 404 because the fingerprinted URL is unchanged.
 
 ### Missing or invalid manifest
 
@@ -406,7 +423,7 @@ Run the processor and publish/verify it. The build fails if the manifest is miss
 
 ### Publish verification failed
 
-Check the `rclone` remote name (`r2`), bucket (`photography-images`), scoped token, and network access. The manifest is not written or replaced until `rclone copy` and `rclone check` both succeed; fix the issue and rerun `--publish`.
+Check the `rclone` remote name (`r2`), bucket (`photography-images`), scoped token, and network access. Stale remote objects are only removed after the uploaded files pass the one-way check, and the manifest is not written or replaced until the final exact `rclone check` succeeds; fix the issue and rerun `--publish`.
 
 ### Collection YAML already exists
 
@@ -422,12 +439,12 @@ Do not publish them. Rerun the processor from the selected source exports, then 
 
 ### Stale images after rerunning
 
-Old remote files remain when sources are removed or renamed; local staging files are cleaned automatically by the processor for the current selection. Update the manifest/YAML, and only remove unreferenced remote derivatives after verification and explicit approval. Run `--audit` before and after cleanup.
+When sources are removed or renamed, rerun with `--publish` to clean local and remote stale derivatives under that collection's prefix automatically. The new staged files are verified before stale remote objects are deleted. Run `--audit` afterward to confirm remote objects match the committed manifests.
 
 ## Collection checklist
 
 - [ ] Slug is lowercase and unique.
-- [ ] Collection `theme` is set to `abstract` or `travel`.
+- [ ] Collection `theme` is listed under `themes` in `site.config.yaml`.
 - [ ] Selected exports are in `publishing/<slug>/`.
 - [ ] Source filenames are sequential and lowercase.
 - [ ] R2 setup and local `rclone` are configured; upload approval was obtained.
@@ -438,7 +455,7 @@ Old remote files remain when sources are removed or renamed; local staging files
 - [ ] Generated YAML was reviewed and edited as needed.
 - [ ] YAML uses manifest keys for cover and images.
 - [ ] Image order and captions are intentional.
-- [ ] Layout and optional theme are deliberate.
+- [ ] Layout and optional metadata are deliberate.
 - [ ] `npm run build` passes.
 - [ ] Homepage and collection page were checked at desktop, tablet, and mobile widths.
 - [ ] Only `site.config.yaml` (if changed), the verified manifest, and the YAML are staged.

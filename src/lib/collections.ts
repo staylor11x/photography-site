@@ -5,7 +5,7 @@ import { z } from 'astro/zod';
 
 export type CollectionLayout = 'standard' | 'wide' | 'portrait' | 'dark' | 'grid';
 export type CollectionOrientation = 'landscape' | 'portrait';
-export type ThemeSlug = 'abstract' | 'travel';
+export type ThemeSlug = string;
 
 export interface CollectionColors {
   background: string;
@@ -70,8 +70,16 @@ const siteConfigPath = join(process.cwd(), 'site.config.yaml');
 const TARGET_LONG_EDGES = [600, 1600, 2400] as const;
 const fingerprintedFilenamePattern = /^([0-9a-f]{12})-(600|1600|2400)\.(webp|jpg)$/;
 
+const themeSlugSchema = z
+  .string()
+  .trim()
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'must use lowercase letters, numbers, and hyphens');
+
+const reservedThemeSlugs = new Set(['collections', 'images']);
+
 const siteConfigSchema = z.object({
   image_base_url: z.string().trim().min(1, 'must be a non-empty URL'),
+  themes: z.array(themeSlugSchema).min(1, 'must include at least one theme'),
 });
 
 const hexColour = z
@@ -86,7 +94,7 @@ const collectionSchema = z.object({
   description: z.string().trim().optional(),
   orientation: z.enum(['landscape', 'portrait']).optional(),
   cover: z.string().trim().min(1),
-  theme: z.enum(['abstract', 'travel']),
+  theme: themeSlugSchema,
   colors: z
     .object({
       background: hexColour.optional(),
@@ -132,6 +140,17 @@ type VariantPath = {
   target: string;
 };
 
+interface ThemeDefinition {
+  slug: ThemeSlug;
+  title: string;
+}
+
+interface SiteConfig {
+  imageBaseUrl: string;
+  themes: ThemeDefinition[];
+  themeSlugs: Set<string>;
+}
+
 const defaultColors: Record<CollectionLayout, CollectionColors> = {
   standard: { background: '#F3F1EB', foreground: '#292929' },
   wide: { background: '#F3F1EB', foreground: '#292929' },
@@ -170,7 +189,14 @@ function sortCollections(collections: Collection[]): Collection[] {
   });
 }
 
-function readImageBaseUrl(errors: string[]): string | undefined {
+function formatThemeTitle(slug: string): string {
+  return slug
+    .split('-')
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
+}
+
+function readSiteConfig(errors: string[]): SiteConfig | undefined {
   if (!existsSync(siteConfigPath)) {
     errors.push('site.config.yaml: file not found');
     return undefined;
@@ -208,7 +234,42 @@ function readImageBaseUrl(errors: string[]): string | undefined {
     return undefined;
   }
 
-  return raw.replace(/\/+$/, '');
+  const themes: ThemeDefinition[] = [];
+  const themeSlugs = new Set<string>();
+
+  parsed.data.themes.forEach((slug, index) => {
+    if (reservedThemeSlugs.has(slug)) {
+      errors.push(`site.config.yaml: themes.${index}: reserved theme slug "${slug}"`);
+      return;
+    }
+    if (themeSlugs.has(slug)) {
+      errors.push(`site.config.yaml: themes.${index}: duplicate theme "${slug}"`);
+      return;
+    }
+    themeSlugs.add(slug);
+    themes.push({ slug, title: formatThemeTitle(slug) });
+  });
+
+  if (themes.length !== parsed.data.themes.length) {
+    return undefined;
+  }
+
+  return {
+    imageBaseUrl: raw.replace(/\/+$/, ''),
+    themes,
+    themeSlugs,
+  };
+}
+
+function readRequiredSiteConfig(): SiteConfig {
+  const errors: string[] = [];
+  const siteConfig = readSiteConfig(errors);
+
+  if (!siteConfig) {
+    throw new Error(`Site configuration validation failed:\n${errors.map((error) => `- ${error}`).join('\n')}`);
+  }
+
+  return siteConfig;
 }
 
 function validateVariantPath(
@@ -421,14 +482,10 @@ function resolveManifestImage(
 }
 
 export function getCollections(): Collection[] {
+  const siteConfig = readRequiredSiteConfig();
   const errors: string[] = [];
   const collections: Collection[] = [];
   const slugs = new Map<string, string>();
-  const imageBaseUrl = readImageBaseUrl(errors);
-
-  if (!imageBaseUrl) {
-    throw new Error(`Site configuration validation failed:\n${errors.map((error) => `- ${error}`).join('\n')}`);
-  }
 
   for (const file of getCollectionFiles()) {
     const sourcePath = join(collectionsDirectory, file);
@@ -448,6 +505,11 @@ export function getCollections(): Collection[] {
     }
 
     const input = parsed.data;
+    if (!siteConfig.themeSlugs.has(input.theme)) {
+      errors.push(`${file}: theme "${input.theme}" is not defined in site.config.yaml`);
+      continue;
+    }
+
     const duplicate = slugs.get(input.slug);
     if (duplicate) {
       errors.push(`${file}: slug "${input.slug}" duplicates ${duplicate}`);
@@ -461,7 +523,7 @@ export function getCollections(): Collection[] {
     }
 
     const coverImage =
-      resolveManifestImage(file, manifest, imageBaseUrl, input.cover, 'cover', errors) ?? {
+      resolveManifestImage(file, manifest, siteConfig.imageBaseUrl, input.cover, 'cover', errors) ?? {
         file: input.cover,
         src: '',
         width: 0,
@@ -473,7 +535,7 @@ export function getCollections(): Collection[] {
       const resolved = resolveManifestImage(
         file,
         manifest,
-        imageBaseUrl,
+        siteConfig.imageBaseUrl,
         image.file,
         `images[${index}].file`,
         errors,
@@ -516,17 +578,12 @@ export function getCollectionSummaries(theme?: ThemeSlug): CollectionSummary[] {
     }));
 }
 
-const themeOrder: ThemeSlug[] = ['abstract', 'travel'];
-const themeTitles: Record<ThemeSlug, string> = {
-  abstract: 'Abstract',
-  travel: 'Travel',
-};
-
 export function getThemeSummaries(): ThemeSummary[] {
+  const siteConfig = readRequiredSiteConfig();
   const collections = getCollections();
 
-  return themeOrder.flatMap((slug) => {
-    const themeCollections = collections.filter((collection) => collection.theme === slug);
+  return siteConfig.themes.flatMap((theme) => {
+    const themeCollections = collections.filter((collection) => collection.theme === theme.slug);
     if (themeCollections.length === 0) {
       return [];
     }
@@ -534,8 +591,8 @@ export function getThemeSummaries(): ThemeSummary[] {
     const featured = themeCollections.find((collection) => collection.featured) ?? themeCollections[0];
     return [
       {
-        slug,
-        title: themeTitles[slug],
+        slug: theme.slug,
+        title: theme.title,
         coverImage: featured.coverImage,
       },
     ];

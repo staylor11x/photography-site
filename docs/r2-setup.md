@@ -178,8 +178,12 @@ python scripts/process_images.py --publish-staged jodipan
 ```
 
 `--publish-staged` checks that each staged folder matches its existing manifest
-before uploading, then runs `rclone copy --checksum` and `rclone check` for each
-collection. It does not reprocess images or rewrite manifests.
+before uploading. For each collection it runs `rclone copy --checksum`, verifies
+the uploaded files with `rclone check --one-way --checksum`, deletes remote
+objects under that collection's prefix that are not in the staged folder, then
+runs the exact `rclone check`. Deletion is limited to
+`r2:photography-images/photography/images/<slug>/` and never affects other
+collections. It does not reprocess images or rewrite manifests.
 
 For a new collection processed from `publishing/<slug>/`, use:
 
@@ -240,6 +244,9 @@ Without sharing secrets, confirm:
 - **Stale or missing images:** fingerprinted URLs avoid normal purges; confirm
   the object was uploaded under `photography/images/<slug>/` with the immutable
   cache header and that manifests were only committed after upload verification.
+  Cloudflare can also cache a 404 if the URL was requested before the object
+  existed; confirm the object with rclone, then purge that exact URL in
+  Cloudflare and hard-refresh.
 - **Token or rclone config exposed:** revoke the R2 token immediately, create a
   replacement, update the local config, and remove the exposed value from Git or
   any shared location before continuing.

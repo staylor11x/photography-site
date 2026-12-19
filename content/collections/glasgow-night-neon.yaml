@@ -1,0 +1,20 @@
+schemaVersion: 1
+title: "Glasgow Night Neon"
+slug: glasgow-night-neon
+year: 2026
+theme: cityscape
+orientation: landscape
+cover: "01-DSC04157.jpg"
+layout: grid
+columns: 2
+colors:
+  background: "#171717"
+  foreground: "#F3F1EB"
+images:
+  - file: "01-DSC04157.jpg"
+  - file: "02-DSC04152.jpg"
+  - file: "03-DSC04163.jpg"
+  - file: "04-DSC04205.jpg"
+  - file: "05-DSC04162.jpg"
+  - file: "06-DSC04232.jpg"
+  - file: "07-DSC04249.jpg"

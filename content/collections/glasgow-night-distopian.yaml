@@ -1,0 +1,16 @@
+schemaVersion: 1
+title: "Glasgow Night Distopian"
+slug: glasgow-night-distopian
+year: 2026
+theme: cityscape
+orientation: landscape
+cover: "01-DSC04210.jpg"
+layout: grid
+columns: 2
+colors:
+  background: "#171717"
+  foreground: "#F3F1EB"
+images:
+  - file: "01-DSC04210.jpg"
+  - file: "02-DSC04216.jpg"
+  - file: "03-DSC04237.jpg"
