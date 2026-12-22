@@ -17,11 +17,11 @@ npm run build
 npm run preview
 ```
 
-The site is served under the `/photography/` base path in development, preview, and production. Open `http://localhost:4321/photography/` (or the URL printed by Astro if it uses a different port).
+The site is served under the `/photography/` base path in development, preview, and production. Open `http://localhost:4321/photography/` (or the URL printed by Astro if it uses a different port). During `npm run dev`, Astro watches the content collections, themes, manifests, and `site.config.yaml`, so edits, additions, and removals refresh the preview without restarting.
 
 ## Repository structure
 
-- `src/` — Astro layouts, components, pages, and styles.
+- `src/` — Astro layouts, components, pages, styles, and `src/content.config.ts` content collection definitions.
 - `site.config.yaml` — site-level image base URL for R2-hosted variants.
 - `content/collections/` — collection metadata in YAML.
 - `content/themes/` — theme curation in one YAML file per theme.
@@ -34,9 +34,9 @@ The site is served under the `/photography/` base path in development, preview, 
 - `docs/` — design specifications, deployment setup, R2 runbook, and repository templates.
 - `.github/` — agent definitions, instructions, and CI workflows.
 
-## Collections
+## Content model
 
-Each collection is defined by one YAML file in `content/collections/`. Collection pages are generated at `/photography/collections/<slug>/`.
+Collection, theme, manifest, and site config files are loaded through Astro Content Collections (`src/content.config.ts`), with shared schemas in `src/lib/content-schemas.ts`. Each collection is defined by one YAML file in `content/collections/`, and collection pages are generated at `/photography/collections/<slug>/`.
 
 ## Themes
 

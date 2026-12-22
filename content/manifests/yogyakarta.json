@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "collection": "yogyakarta",
+  "images": {
+    "DSC01876.jpg": {
+      "width": 2400,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 600,
+          "height": 600,
+          "webp": "yogyakarta/DSC01876-0335fe221d41-600.webp",
+          "jpg": "yogyakarta/DSC01876-0335fe221d41-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1600,
+          "webp": "yogyakarta/DSC01876-392028978175-1600.webp",
+          "jpg": "yogyakarta/DSC01876-392028978175-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 2400,
+          "webp": "yogyakarta/DSC01876-03275118bdf2-2400.webp",
+          "jpg": "yogyakarta/DSC01876-03275118bdf2-2400.jpg"
+        }
+      ]
+    },
+    "DSC01880.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "yogyakarta/DSC01880-5c284cf77bd0-600.webp",
+          "jpg": "yogyakarta/DSC01880-5c284cf77bd0-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "yogyakarta/DSC01880-0439b9c90284-1600.webp",
+          "jpg": "yogyakarta/DSC01880-0439b9c90284-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "yogyakarta/DSC01880-28e6682f70fc-2400.webp",
+          "jpg": "yogyakarta/DSC01880-28e6682f70fc-2400.jpg"
+        }
+      ]
+    },
+    "DSC01887.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "yogyakarta/DSC01887-d8d58ece0e00-600.webp",
+          "jpg": "yogyakarta/DSC01887-d8d58ece0e00-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "yogyakarta/DSC01887-208f3ff41857-1600.webp",
+          "jpg": "yogyakarta/DSC01887-208f3ff41857-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "yogyakarta/DSC01887-b153085d4560-2400.webp",
+          "jpg": "yogyakarta/DSC01887-b153085d4560-2400.jpg"
+        }
+      ]
+    },
+    "DSC01899.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "yogyakarta/DSC01899-658f978dc23a-600.webp",
+          "jpg": "yogyakarta/DSC01899-658f978dc23a-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "yogyakarta/DSC01899-c03f376f5ce9-1600.webp",
+          "jpg": "yogyakarta/DSC01899-c03f376f5ce9-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "yogyakarta/DSC01899-e0d681b8c5fc-2400.webp",
+          "jpg": "yogyakarta/DSC01899-e0d681b8c5fc-2400.jpg"
+        }
+      ]
+    },
+    "DSC01914.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "yogyakarta/DSC01914-726aa5742296-600.webp",
+          "jpg": "yogyakarta/DSC01914-726aa5742296-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "yogyakarta/DSC01914-f2a2af060820-1600.webp",
+          "jpg": "yogyakarta/DSC01914-f2a2af060820-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "yogyakarta/DSC01914-651a7aef2194-2400.webp",
+          "jpg": "yogyakarta/DSC01914-651a7aef2194-2400.jpg"
+        }
+      ]
+    },
+    "DSC01955.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "yogyakarta/DSC01955-4c68e7baa60c-600.webp",
+          "jpg": "yogyakarta/DSC01955-4c68e7baa60c-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "yogyakarta/DSC01955-971b0bfbb701-1600.webp",
+          "jpg": "yogyakarta/DSC01955-971b0bfbb701-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "yogyakarta/DSC01955-db0c9b21dcd4-2400.webp",
+          "jpg": "yogyakarta/DSC01955-db0c9b21dcd4-2400.jpg"
+        }
+      ]
+    },
+    "DSC01957.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "yogyakarta/DSC01957-760256467a99-600.webp",
+          "jpg": "yogyakarta/DSC01957-760256467a99-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "yogyakarta/DSC01957-3cb26671d014-1600.webp",
+          "jpg": "yogyakarta/DSC01957-3cb26671d014-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "yogyakarta/DSC01957-ed7381f600c0-2400.webp",
+          "jpg": "yogyakarta/DSC01957-ed7381f600c0-2400.jpg"
+        }
+      ]
+    },
+    "DSC01958.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "yogyakarta/DSC01958-fba3eb1063be-600.webp",
+          "jpg": "yogyakarta/DSC01958-fba3eb1063be-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "yogyakarta/DSC01958-e2b9ada89c76-1600.webp",
+          "jpg": "yogyakarta/DSC01958-e2b9ada89c76-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "yogyakarta/DSC01958-1407b9fa9648-2400.webp",
+          "jpg": "yogyakarta/DSC01958-1407b9fa9648-2400.jpg"
+        }
+      ]
+    },
+    "DSC01959.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "yogyakarta/DSC01959-a1c1f6c73c42-600.webp",
+          "jpg": "yogyakarta/DSC01959-a1c1f6c73c42-600.jpg"
+        },
+        {
+          "width": 1066,
+          "height": 1600,
+          "webp": "yogyakarta/DSC01959-5897a093c51d-1600.webp",
+          "jpg": "yogyakarta/DSC01959-5897a093c51d-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "yogyakarta/DSC01959-90ad8be52a95-2400.webp",
+          "jpg": "yogyakarta/DSC01959-90ad8be52a95-2400.jpg"
+        }
+      ]
+    },
+    "DSC01960.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "yogyakarta/DSC01960-7e2fd2beef45-600.webp",
+          "jpg": "yogyakarta/DSC01960-7e2fd2beef45-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "yogyakarta/DSC01960-13aebcc723ed-1600.webp",
+          "jpg": "yogyakarta/DSC01960-13aebcc723ed-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "yogyakarta/DSC01960-74a095362859-2400.webp",
+          "jpg": "yogyakarta/DSC01960-74a095362859-2400.jpg"
+        }
+      ]
+    },
+    "DSC01961.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "yogyakarta/DSC01961-8668430c0daa-600.webp",
+          "jpg": "yogyakarta/DSC01961-8668430c0daa-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1066,
+          "webp": "yogyakarta/DSC01961-40f2ca40e9d2-1600.webp",
+          "jpg": "yogyakarta/DSC01961-40f2ca40e9d2-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "yogyakarta/DSC01961-beba7d8ab3bb-2400.webp",
+          "jpg": "yogyakarta/DSC01961-beba7d8ab3bb-2400.jpg"
+        }
+      ]
+    }
+  }
+}

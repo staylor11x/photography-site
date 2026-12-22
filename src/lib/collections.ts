@@ -1,7 +1,11 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { parse } from 'yaml';
+import { getCollection } from 'astro:content';
 import { z } from 'astro/zod';
+import {
+  reservedThemeSlugs,
+  siteConfigSchema,
+  themeSlugSchema,
+  type ImageManifest,
+} from './content-schemas';
 
 export type CollectionLayout = 'standard' | 'wide' | 'portrait' | 'dark' | 'grid';
 export type CollectionOrientation = 'landscape' | 'portrait';
@@ -70,90 +74,9 @@ export interface ThemeSummary {
   coverImage: ResponsiveImage;
 }
 
-const collectionsDirectory = join(process.cwd(), 'content', 'collections');
-const themesDirectory = join(process.cwd(), 'content', 'themes');
-const manifestsDirectory = join(process.cwd(), 'content', 'manifests');
-const siteConfigPath = join(process.cwd(), 'site.config.yaml');
 const TARGET_LONG_EDGES = [600, 1600, 2400] as const;
 const fingerprintedFilenamePattern = /^([0-9a-f]{12})-(600|1600|2400)\.(webp|jpg)$/;
 
-const themeSlugSchema = z
-  .string()
-  .trim()
-  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'must use lowercase letters, numbers, and hyphens');
-
-const reservedThemeSlugs = new Set(['collections', 'images']);
-
-const siteConfigSchema = z
-  .object({
-    image_base_url: z.string().trim().min(1, 'must be a non-empty URL'),
-  })
-  .strict();
-
-const hexColour = z
-  .string()
-  .regex(/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/, 'must be a 3-, 6-, or 8-digit hex colour');
-
-const collectionSchema = z
-  .object({
-    schemaVersion: z.literal(1),
-    title: z.string().trim().min(1),
-    slug: z.string().trim().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
-    year: z.number().int(),
-    description: z.string().trim().optional(),
-    orientation: z.enum(['landscape', 'portrait']).optional(),
-    cover: z.string().trim().min(1),
-    colors: z
-      .object({
-        background: hexColour.optional(),
-        foreground: hexColour.optional(),
-      })
-      .optional(),
-    layout: z.enum(['standard', 'wide', 'portrait', 'dark', 'grid']),
-    columns: z.number().int().min(1).max(4).optional(),
-    images: z
-      .array(
-        z.object({
-          file: z.string().trim().min(1),
-          caption: z.string().trim().optional(),
-          fullRow: z.boolean().optional(),
-          center: z.boolean().optional(),
-        }),
-      )
-      .min(1),
-  })
-  .strict();
-
-const themeFileSchema = z
-  .object({
-    schemaVersion: z.literal(1),
-    title: z.string().trim().min(1).optional(),
-    order: z.number().int(),
-    featured: themeSlugSchema.optional(),
-    collections: z.array(themeSlugSchema).min(1),
-  })
-  .strict();
-
-const manifestVariantSchema = z.object({
-  width: z.number().int().positive(),
-  height: z.number().int().positive(),
-  webp: z.string().trim().min(1),
-  jpg: z.string().trim().min(1),
-});
-
-const manifestImageSchema = z.object({
-  width: z.number().int().positive(),
-  height: z.number().int().positive(),
-  variants: z.array(manifestVariantSchema).min(1),
-});
-
-const manifestSchema = z.object({
-  schemaVersion: z.literal(1),
-  collection: z.string().trim().min(1),
-  images: z.record(z.string(), manifestImageSchema),
-});
-
-type ImageManifest = z.infer<typeof manifestSchema>;
 type VariantPath = {
   hash: string;
   target: string;
@@ -171,28 +94,12 @@ const defaultColors: Record<CollectionLayout, CollectionColors> = {
   grid: { background: '#F3F1EB', foreground: '#292929' },
 };
 
-function getCollectionFiles(): string[] {
-  return readdirSync(collectionsDirectory)
-    .filter((file) => file.endsWith('.yaml') || file.endsWith('.yml'))
-    .sort();
-}
-
-function getThemeFiles(): string[] {
-  if (!existsSync(themesDirectory)) {
-    return [];
-  }
-
-  return readdirSync(themesDirectory)
-    .filter((file) => file.endsWith('.yaml') || file.endsWith('.yml'))
-    .sort();
-}
-
 function themeSlugFromFile(file: string): string {
   return file.replace(/\.(?:yaml|yml)$/, '');
 }
 
-function formatError(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
+function manifestSlugFromFile(file: string): string {
+  return file.replace(/\.json$/, '');
 }
 
 function formatSchemaError(file: string, error: z.ZodError): string[] {
@@ -213,21 +120,16 @@ function formatThemeTitle(slug: string): string {
     .join(' ');
 }
 
-function readSiteConfig(errors: string[]): SiteConfig | undefined {
-  if (!existsSync(siteConfigPath)) {
+async function readSiteConfig(errors: string[]): Promise<SiteConfig | undefined> {
+  const entries = await getCollection('siteConfig');
+  const [entry] = [...entries].sort((a, b) => a.id.localeCompare(b.id));
+
+  if (!entry) {
     errors.push('site.config.yaml: file not found');
     return undefined;
   }
 
-  let source: unknown;
-  try {
-    source = parse(readFileSync(siteConfigPath, 'utf8'));
-  } catch (error) {
-    errors.push(`site.config.yaml: invalid YAML: ${formatError(error)}`);
-    return undefined;
-  }
-
-  const parsed = siteConfigSchema.safeParse(source);
+  const parsed = siteConfigSchema.safeParse(entry.data);
   if (!parsed.success) {
     errors.push(...formatSchemaError('site.config.yaml', parsed.error));
     return undefined;
@@ -256,9 +158,9 @@ function readSiteConfig(errors: string[]): SiteConfig | undefined {
   };
 }
 
-function readRequiredSiteConfig(): SiteConfig {
+async function readRequiredSiteConfig(): Promise<SiteConfig> {
   const errors: string[] = [];
-  const siteConfig = readSiteConfig(errors);
+  const siteConfig = await readSiteConfig(errors);
 
   if (!siteConfig) {
     throw new Error(`Site configuration validation failed:\n${errors.map((error) => `- ${error}`).join('\n')}`);
@@ -413,30 +315,20 @@ function validateManifest(
   }
 }
 
-function readManifest(slug: string, collectionFile: string, errors: string[]): ImageManifest | undefined {
+function readManifest(
+  slug: string,
+  collectionFile: string,
+  manifestsBySlug: Map<string, ImageManifest>,
+  errors: string[],
+): ImageManifest | undefined {
   const relativeManifestPath = `content/manifests/${slug}.json`;
-  const manifestPath = join(manifestsDirectory, `${slug}.json`);
+  const manifest = manifestsBySlug.get(slug);
 
-  if (!existsSync(manifestPath)) {
+  if (!manifest) {
     errors.push(`${collectionFile}: image manifest not found: ${relativeManifestPath}`);
     return undefined;
   }
 
-  let source: unknown;
-  try {
-    source = JSON.parse(readFileSync(manifestPath, 'utf8'));
-  } catch (error) {
-    errors.push(`${relativeManifestPath}: invalid JSON: ${formatError(error)}`);
-    return undefined;
-  }
-
-  const parsed = manifestSchema.safeParse(source);
-  if (!parsed.success) {
-    errors.push(...formatSchemaError(relativeManifestPath, parsed.error));
-    return undefined;
-  }
-
-  const manifest = parsed.data;
   if (manifest.collection !== slug) {
     errors.push(`${relativeManifestPath}: image manifest collection must be "${slug}"`);
   }
@@ -476,30 +368,28 @@ function resolveManifestImage(
   };
 }
 
-export function getCollections(): Collection[] {
-  const siteConfig = readRequiredSiteConfig();
+export async function getCollections(): Promise<Collection[]> {
+  const [siteConfig, collectionEntries, manifestEntries] = await Promise.all([
+    readRequiredSiteConfig(),
+    getCollection('photoCollections'),
+    getCollection('imageManifests'),
+  ]);
   const errors: string[] = [];
   const collections: Collection[] = [];
   const slugs = new Map<string, string>();
+  const manifestsBySlug = new Map(
+    manifestEntries.map((entry) => [manifestSlugFromFile(entry.id), entry.data]),
+  );
 
-  for (const file of getCollectionFiles()) {
-    const sourcePath = join(collectionsDirectory, file);
-    let source: unknown;
+  for (const entry of [...collectionEntries].sort((a, b) => a.id.localeCompare(b.id))) {
+    const file = entry.id;
+    const input = entry.data;
+    const expectedSlug = themeSlugFromFile(file);
 
-    try {
-      source = parse(readFileSync(sourcePath, 'utf8'));
-    } catch (error) {
-      errors.push(`${file}: invalid YAML: ${formatError(error)}`);
-      continue;
+    if (input.slug !== expectedSlug) {
+      errors.push(`${file}: slug "${input.slug}" must match filename "${expectedSlug}"`);
     }
 
-    const parsed = collectionSchema.safeParse(source);
-    if (!parsed.success) {
-      errors.push(...formatSchemaError(file, parsed.error));
-      continue;
-    }
-
-    const input = parsed.data;
     const duplicate = slugs.get(input.slug);
     if (duplicate) {
       errors.push(`${file}: slug "${input.slug}" duplicates ${duplicate}`);
@@ -507,7 +397,7 @@ export function getCollections(): Collection[] {
       slugs.set(input.slug, file);
     }
 
-    const manifest = readManifest(input.slug, file, errors);
+    const manifest = readManifest(input.slug, file, manifestsBySlug, errors);
     if (!manifest) {
       continue;
     }
@@ -554,9 +444,9 @@ export function getCollections(): Collection[] {
   return sortCollections(collections);
 }
 
-function readThemes(collections: Collection[], errors: string[]): Theme[] {
-  const files = getThemeFiles();
-  if (files.length === 0) {
+async function readThemes(collections: Collection[], errors: string[]): Promise<Theme[]> {
+  const entries = await getCollection('themes');
+  if (entries.length === 0) {
     errors.push('content/themes: no theme files found');
     return [];
   }
@@ -567,7 +457,8 @@ function readThemes(collections: Collection[], errors: string[]): Theme[] {
   const referencedCollections = new Set<string>();
   const themes: Theme[] = [];
 
-  for (const file of files) {
+  for (const entry of [...entries].sort((a, b) => a.id.localeCompare(b.id))) {
+    const file = entry.id;
     const relativeFile = `content/themes/${file}`;
     const slug = themeSlugFromFile(file);
     const slugResult = themeSlugSchema.safeParse(slug);
@@ -589,21 +480,7 @@ function readThemes(collections: Collection[], errors: string[]): Theme[] {
     }
     seenThemeSlugs.set(slug, relativeFile);
 
-    let source: unknown;
-    try {
-      source = parse(readFileSync(join(themesDirectory, file), 'utf8'));
-    } catch (error) {
-      errors.push(`${relativeFile}: invalid YAML: ${formatError(error)}`);
-      continue;
-    }
-
-    const parsed = themeFileSchema.safeParse(source);
-    if (!parsed.success) {
-      errors.push(...formatSchemaError(relativeFile, parsed.error));
-      continue;
-    }
-
-    const input = parsed.data;
+    const input = entry.data;
     const duplicateOrder = seenOrders.get(input.order);
     if (duplicateOrder) {
       errors.push(`${relativeFile}: order: ${input.order} duplicates ${duplicateOrder}`);
@@ -655,10 +532,10 @@ function readThemes(collections: Collection[], errors: string[]): Theme[] {
   return themes.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
 }
 
-export function getThemes(): Theme[] {
-  const collections = getCollections();
+export async function getThemes(): Promise<Theme[]> {
+  const collections = await getCollections();
   const errors: string[] = [];
-  const themes = readThemes(collections, errors);
+  const themes = await readThemes(collections, errors);
 
   if (errors.length > 0) {
     throw new Error(`Theme validation failed:\n${errors.map((error) => `- ${error}`).join('\n')}`);
@@ -667,10 +544,10 @@ export function getThemes(): Theme[] {
   return themes;
 }
 
-export function getCollectionSummaries(themeSlug?: ThemeSlug): CollectionSummary[] {
+export async function getCollectionSummaries(themeSlug?: ThemeSlug): Promise<CollectionSummary[]> {
   const collections = themeSlug
-    ? (getThemes().find((theme) => theme.slug === themeSlug)?.collections ?? [])
-    : getCollections();
+    ? ((await getThemes()).find((theme) => theme.slug === themeSlug)?.collections ?? [])
+    : await getCollections();
 
   return collections.map((collection) => ({
     title: collection.title,
@@ -681,8 +558,8 @@ export function getCollectionSummaries(themeSlug?: ThemeSlug): CollectionSummary
   }));
 }
 
-export function getThemeSummaries(): ThemeSummary[] {
-  return getThemes().flatMap((theme) => {
+export async function getThemeSummaries(): Promise<ThemeSummary[]> {
+  return (await getThemes()).flatMap((theme) => {
     const featured =
       (theme.featured ? theme.collections.find((collection) => collection.slug === theme.featured) : undefined) ??
       theme.collections[0];
