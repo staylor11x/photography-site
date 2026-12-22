@@ -6,7 +6,17 @@ import { getThemeSummaries } from '../lib/collections';
 
 const themes = getThemeSummaries();
 const archiveYear = new Date().getFullYear();
-const biography = 'One day I will add a bio';
+const biography = `I created this site to fuse two of my hobbies together, while also producing the added benefit of not having to engage with social media. I am a Software Engineer by trade and although I do enjoy my work, I don't often get the opportunity to let my creative spirit loose.
+
+Here I have the opportunity to create any design I want, organise the photos and display them in a way that I feel is the best experience for the viewer. It will be a continually morphing site, becoming whatever I need it to be.
+
+The reason that I got into Software Engineering is that it's such an amazing concept to be able to build whatever you like with nothing but a laptop, photography in my mind is somewhat the same. You don't need any (super) expensive equipment or the latest camera, all you need is something to capture with, preferably a dedicated camera. When you've got this, you can take photos of anything you like, and turn them into whatever you like.
+
+In my mind there are very little rules when it comes to photography, if it looks good to me and I'm enjoying the process of capturing, selecting, editing and making collections, then I'm happy.
+
+If you've found this website I hope you enjoy it.`;
+
+const biographyParagraphs = biography.split('\n\n').map((paragraph) => paragraph.trim()).filter(Boolean);
 ---
 
 <BaseLayout title="Photography">
@@ -14,7 +24,11 @@ const biography = 'One day I will add a bio';
   <main class="site-main">
     <section class="home-intro" aria-labelledby="home-title">
       <h1 class="home-title" id="home-title">Welcome</h1>
-      <p class="home-biography">{biography}</p>
+      <div class="home-biography">
+        {biographyParagraphs.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
     </section>
     <section class="archive" aria-label="Photography themes">
       <div class="theme-grid">

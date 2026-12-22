@@ -26,7 +26,7 @@ function layoutGrid(container: HTMLElement) {
 
 function initCollectionGrid() {
   const containers = Array.from(
-    document.querySelectorAll<HTMLElement>('.collection-page[data-layout="grid"] .collection-images'),
+    document.querySelectorAll<HTMLElement>('.collection-page[data-layout="grid"] .collection-grid-group'),
   );
   if (containers.length === 0) return;
 

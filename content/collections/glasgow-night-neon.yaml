@@ -2,7 +2,6 @@ schemaVersion: 1
 title: "Glasgow Night Neon"
 slug: glasgow-night-neon
 year: 2026
-theme: cityscape
 orientation: landscape
 cover: "01-DSC04157.jpg"
 layout: grid

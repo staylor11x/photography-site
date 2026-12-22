@@ -2,7 +2,6 @@ schemaVersion: 1
 title: "Glasgow Night Distopian"
 slug: glasgow-night-distopian
 year: 2026
-theme: cityscape
 orientation: landscape
 cover: "01-DSC04210.jpg"
 layout: grid

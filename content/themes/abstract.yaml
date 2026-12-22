@@ -1,0 +1,6 @@
+schemaVersion: 1
+title: Abstract
+order: 1
+collections:
+  - dimore-gallery
+  - glasgow-blur

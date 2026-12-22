@@ -2,7 +2,6 @@ schemaVersion: 1
 title: "Dimore Gallery"
 slug: dimore-gallery
 year: 2026
-theme: abstract
 orientation: landscape
 cover: "DSC03990.jpg"
 layout: grid

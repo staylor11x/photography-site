@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "collection": "bromo",
+  "images": {
+    "01-DSC02114.jpg": {
+      "width": 2400,
+      "height": 1200,
+      "variants": [
+        {
+          "width": 600,
+          "height": 300,
+          "webp": "bromo/01-DSC02114-707ef605b26a-600.webp",
+          "jpg": "bromo/01-DSC02114-707ef605b26a-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 800,
+          "webp": "bromo/01-DSC02114-8305517ed865-1600.webp",
+          "jpg": "bromo/01-DSC02114-8305517ed865-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1200,
+          "webp": "bromo/01-DSC02114-895efd9a4c37-2400.webp",
+          "jpg": "bromo/01-DSC02114-895efd9a4c37-2400.jpg"
+        }
+      ]
+    },
+    "02-DSC02127.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "bromo/02-DSC02127-631d08fb146d-600.webp",
+          "jpg": "bromo/02-DSC02127-631d08fb146d-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "bromo/02-DSC02127-f3780c445caa-1600.webp",
+          "jpg": "bromo/02-DSC02127-f3780c445caa-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "bromo/02-DSC02127-be3a27cb8ed7-2400.webp",
+          "jpg": "bromo/02-DSC02127-be3a27cb8ed7-2400.jpg"
+        }
+      ]
+    },
+    "03DSC02138.jpg": {
+      "width": 2400,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 600,
+          "height": 600,
+          "webp": "bromo/03DSC02138-730c87fd3e68-600.webp",
+          "jpg": "bromo/03DSC02138-730c87fd3e68-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1600,
+          "webp": "bromo/03DSC02138-bd9061cb8161-1600.webp",
+          "jpg": "bromo/03DSC02138-bd9061cb8161-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 2400,
+          "webp": "bromo/03DSC02138-ab0870343988-2400.webp",
+          "jpg": "bromo/03DSC02138-ab0870343988-2400.jpg"
+        }
+      ]
+    },
+    "04-DSC02156.jpg": {
+      "width": 2400,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 600,
+          "height": 600,
+          "webp": "bromo/04-DSC02156-4de5e68dddfb-600.webp",
+          "jpg": "bromo/04-DSC02156-4de5e68dddfb-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1600,
+          "webp": "bromo/04-DSC02156-6c73f2365615-1600.webp",
+          "jpg": "bromo/04-DSC02156-6c73f2365615-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 2400,
+          "webp": "bromo/04-DSC02156-389f1f4e9741-2400.webp",
+          "jpg": "bromo/04-DSC02156-389f1f4e9741-2400.jpg"
+        }
+      ]
+    },
+    "05-DSC02162.jpg": {
+      "width": 2400,
+      "height": 1137,
+      "variants": [
+        {
+          "width": 600,
+          "height": 284,
+          "webp": "bromo/05-DSC02162-759ffc764162-600.webp",
+          "jpg": "bromo/05-DSC02162-759ffc764162-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 758,
+          "webp": "bromo/05-DSC02162-79ab9884caa4-1600.webp",
+          "jpg": "bromo/05-DSC02162-79ab9884caa4-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1137,
+          "webp": "bromo/05-DSC02162-66b1898dae10-2400.webp",
+          "jpg": "bromo/05-DSC02162-66b1898dae10-2400.jpg"
+        }
+      ]
+    },
+    "06-DSC02166.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "bromo/06-DSC02166-f7116dd5f812-600.webp",
+          "jpg": "bromo/06-DSC02166-f7116dd5f812-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "bromo/06-DSC02166-43bccaae735d-1600.webp",
+          "jpg": "bromo/06-DSC02166-43bccaae735d-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "bromo/06-DSC02166-70df9d6dc445-2400.webp",
+          "jpg": "bromo/06-DSC02166-70df9d6dc445-2400.jpg"
+        }
+      ]
+    },
+    "07-DSC02170.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "bromo/07-DSC02170-c6ac7c2410da-600.webp",
+          "jpg": "bromo/07-DSC02170-c6ac7c2410da-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "bromo/07-DSC02170-e4da3bfef4e8-1600.webp",
+          "jpg": "bromo/07-DSC02170-e4da3bfef4e8-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "bromo/07-DSC02170-ca62d71da5ad-2400.webp",
+          "jpg": "bromo/07-DSC02170-ca62d71da5ad-2400.jpg"
+        }
+      ]
+    }
+  }
+}

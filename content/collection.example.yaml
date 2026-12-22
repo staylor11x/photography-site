@@ -14,16 +14,6 @@ slug: example-collection
 # Required: collection year.
 year: 2026
 
-# Required: must match a slug listed under themes in site.config.yaml.
-theme: travel
-
-# Optional: true on one collection per theme to use its cover on the homepage.
-featured: true
-
-# Optional: list position within its theme; lower numbers appear first.
-# Collections without an order appear after numbered collections.
-order: 1
-
 # Optional: landscape or portrait (defaults to landscape).
 orientation: landscape
 
@@ -49,3 +39,9 @@ images:
   - file: "DSC0001.jpg"
     caption: "Optional caption for the first image."
   - file: "DSC0002.jpg"
+    caption: "Optional caption for the second image."
+    # Set fullRow: true to give this photo its own full-width row in grid layouts.
+    fullRow: true
+  - file: "DSC0003.jpg"
+    # Set center: true to give this photo its own centered row at normal column width.
+    center: true

@@ -2,7 +2,6 @@ schemaVersion: 1
 title: "Milano"
 slug: milano
 year: 2026
-theme: travel
 orientation: landscape
 cover: "DSC03675.jpg"
 layout: grid

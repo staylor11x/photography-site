@@ -1,0 +1,33 @@
+schemaVersion: 1
+title: "Jakarta"
+slug: jakarta
+year: 2026
+orientation: portrait
+cover: "DSC01705.jpg"
+layout: grid
+columns: 2
+images:
+  - file: "DSC01705.jpg"
+  - file: "DSC01710.jpg"
+  - file: "DSC01711.jpg"
+  - file: "DSC01712.jpg"
+  - file: "DSC01716.jpg"
+  - file: "DSC01722.jpg"
+  - file: "DSC01724.jpg"
+  - file: "DSC01726.jpg"
+  - file: "DSC01730.jpg"
+  - file: "DSC01740.jpg"
+  - file: "DSC01747.jpg"
+  - file: "DSC01750.jpg"
+  - file: "DSC01759.jpg"
+  - file: "DSC01769.jpg"
+  - file: "DSC01783.jpg"
+    center: true
+  - file: "DSC01792.jpg"
+    fullRow: true
+  - file: "DSC01795.jpg"
+  - file: "DSC01796.jpg"
+  - file: "DSC01797.jpg"
+  - file: "DSC01826.jpg"
+  - file: "DSC01844.jpg"
+    center: true

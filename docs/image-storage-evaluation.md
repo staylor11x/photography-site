@@ -239,7 +239,7 @@ Implemented behavior:
   manifest for validation; `--publish` uploads and verifies before writing or
   replacing it, so committed metadata never points at unuploaded objects.
 - Fingerprinted filenames make re-runs idempotent at the URL level.
-- Existing flags (`--theme`, `--layout`, `--no-yaml`, `--overwrite-yaml`, etc.)
+- Existing collection-generation flags (`--layout`, `--no-yaml`, `--overwrite-yaml`, etc.)
   continue to work, and `--audit` compares the remote prefix with all manifests.
 
 ### Upload mechanism: rclone vs AWS CLI

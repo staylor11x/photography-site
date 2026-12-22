@@ -22,8 +22,9 @@ The site is served under the `/photography/` base path in development, preview, 
 ## Repository structure
 
 - `src/` — Astro layouts, components, pages, and styles.
-- `site.config.yaml` — site-level image base URL for R2-hosted variants and the ordered list of themes.
+- `site.config.yaml` — site-level image base URL for R2-hosted variants.
 - `content/collections/` — collection metadata in YAML.
+- `content/themes/` — theme curation in one YAML file per theme.
 - `content/manifests/` — committed fingerprinted image manifests.
 - `scripts/process_images.py` — local image derivative, manifest, YAML generator, and optional R2 publish/audit tooling.
 - `scripts/migrate_images.py` — one-off migration helper for existing derivatives.
@@ -39,7 +40,19 @@ Each collection is defined by one YAML file in `content/collections/`. Collectio
 
 ## Themes
 
-Themes are defined in order under `themes` in `site.config.yaml`; that order controls homepage theme cards and numbering. Slugs use lowercase letters, numbers, and hyphens, and display titles are derived from the slug (`street-photography` becomes `Street Photography`). Each collection's `theme` must match a configured slug. A configured theme appears on the homepage and gets a `/photography/<theme>/` page only once at least one collection uses it.
+Themes are defined by YAML files in `content/themes/`, one file per theme; the filename is the theme slug and URL path. Each file sets a unique `order` for homepage theme cards and numbering, an optional `title` (otherwise derived from the slug, so `street-photography` becomes `Street Photography`), an optional `featured` collection cover, and an ordered list of collection slugs. A collection can appear in multiple theme files. Slugs use lowercase letters, numbers, and hyphens and cannot be `collections` or `images`. See `content/theme.example.yaml` for an annotated example.
+
+```yaml
+# content/themes/travel.yaml
+schemaVersion: 1
+title: Travel
+order: 2
+featured: venezia
+collections:
+  - venezia
+  - milano
+  - jakarta
+```
 
 ## Collections
 
@@ -49,27 +62,26 @@ Required fields:
 - `title`
 - `slug` — lowercase letters, numbers, and hyphens.
 - `year`
-- `theme` — must match a slug listed under `themes` in `site.config.yaml`.
 - `cover`
 - `layout` — `standard`, `wide`, `portrait`, `dark`, or `grid`.
-- `images` — one or more entries with a `file` and optional `caption`.
+- `images` — one or more entries with a `file` and optional `caption`, `fullRow`, and `center`.
 
 Optional fields:
 
 - `description`
 - `orientation` — `landscape` or `portrait`; defaults to `landscape`.
 - `columns` — desktop column count for the `grid` layout: `1`, `2`, `3`, or `4`; defaults to `3`.
-- `featured` — marks the collection whose cover represents its theme on the homepage; use one per theme.
-- `order` — controls list position within its theme; lower numbers appear first. Collections without an `order` follow numbered collections, then fall back to newest year and title.
 - `colors.background` and `colors.foreground` — 3-, 6-, or 8-digit hex colours.
+- `fullRow` — on an image entry, set `true` to make the photo occupy its own full-width row in `grid` layouts at every breakpoint. Defaults to `false`; ignored in single-column layouts.
+- `center` — on an image entry, set `true` to give the photo its own row in `grid` layouts while keeping its normal grid-column width centered, including the portrait height cap. Defaults to `false`; ignored in single-column layouts.
 
 Cover and image `file` values reference keys in the collection's image manifest, such as `01.jpg`. See `content/collection.example.yaml` for an annotated example with every available option.
 
-Layout presets control the collection page: `standard` uses the default single column, `wide` allows a wider single column, `portrait` uses a narrower single column, `grid` uses the configured desktop column count (`columns`, 1–4) in a flowing masonry layout, collapsing to at most two columns on tablets and one on mobile, and `dark` keeps the standard width with a dark theme. Portrait images in one- or two-column grids are capped in height so more of the frame fits on screen.
+Layout presets control the collection page: `standard` uses the default single column, `wide` allows a wider single column, `portrait` uses a narrower single column, `grid` uses the configured desktop column count (`columns`, 1–4) in a flowing masonry layout, collapsing to at most two columns on tablets and one on mobile, and `dark` keeps the standard width with a dark theme. Portrait images in one- or two-column grids are capped in height so more of the frame fits on screen. An image entry with `center: true` breaks out into its own row centered at normal column width, while `fullRow: true` enlarges it to full width.
 
 Theme colours default to the Phase 1 off-white palette. The `dark` layout defaults to a dark background with light text. An explicit collection theme overrides those defaults.
 
-Build-time validation checks the YAML schema, required fields, duplicate slugs, layout values, colour values, `site.config.yaml` (a non-empty, unique theme list with valid non-reserved slugs), collection theme membership, and offline image manifests in `content/manifests/` including safe fingerprinted variant paths and cover/image references. It does not read image binaries or require R2 credentials.
+Build-time validation checks the collection and theme YAML schemas, required fields, duplicate slugs, layout values, colour values, theme ordering and featured rules, collection references (including duplicate collection entries and collections not assigned to any theme), `site.config.yaml`, and offline image manifests in `content/manifests/` including safe fingerprinted variant paths and cover/image references. It does not read image binaries or require R2 credentials.
 
 Published image derivatives are hosted on Cloudflare R2 at `https://images.scott-taylor11.com/photography/images`; collection YAML keeps referencing stable manifest keys.
 
@@ -84,13 +96,13 @@ python -m pip install -r scripts/requirements.txt
 Run the processor with an input folder and collection slug:
 
 ```bash
-python scripts/process_images.py publishing/coastal-morning coastal-morning --theme travel
+python scripts/process_images.py publishing/coastal-morning coastal-morning
 ```
 
 This offline run stages derivatives and writes a manifest for validation; image binaries will not load until upload and verification, so do not commit the offline manifest. With `rclone` configured as described in [Cloudflare R2 setup](docs/r2-setup.md), use `--publish` to upload and verify first (or, for already-migrated staged collections, `python scripts/process_images.py --publish-staged`; add a slug to upload one):
 
 ```bash
-python scripts/process_images.py publishing/coastal-morning coastal-morning --theme travel --publish
+python scripts/process_images.py publishing/coastal-morning coastal-morning --publish
 ```
 
 Input images are read from the given folder:
@@ -101,9 +113,9 @@ publishing/coastal-morning/
   02.jpg
 ```
 
-The script also generates a starter `content/collections/<slug>.yaml` with all source images in filename order, the first image as cover, and the current year. Edit the generated title, year, layout, description, and captions as needed. Existing YAML is left unchanged unless `--overwrite-yaml` is passed.
+The script also generates a starter `content/collections/<slug>.yaml` with all source images in filename order, the first image as cover, and the current year. Theme membership is managed separately: add the new collection slug to the relevant `content/themes/<theme>.yaml` file(s). Edit the generated title, year, layout, description, and captions as needed. Existing YAML is left unchanged unless `--overwrite-yaml` is passed.
 
-Useful options include `--title`, `--year`, `--theme`, `--layout`, `--columns`, `--orientation`, `--description`, `--cover`, `--no-yaml`, `--staging-dir`, `--manifest-dir`, and `--publish`. `--publish-staged` uploads and verifies existing `publishing/processed/` folders against their manifests without reprocessing. `--audit` compares all objects under the R2 image prefix with the manifests without modifying anything.
+Useful options include `--title`, `--year`, `--layout`, `--columns`, `--orientation`, `--description`, `--cover`, `--no-yaml`, `--staging-dir`, `--manifest-dir`, and `--publish`. `--publish-staged` uploads and verifies existing `publishing/processed/` folders against their manifests without reprocessing. `--audit` compares all objects under the R2 image prefix with the manifests without modifying anything.
 
 The script writes WebP and JPEG derivatives targeting long edges of 600, 1600, and 2400 pixels, preserving aspect ratio without cropping; smaller sources keep native dimensions and are not upscaled. It strips EXIF/GPS and other source metadata, creates a per-variant 12-hex-character SHA-256 fingerprint over dimensions plus WebP/JPEG bytes (each target gets its own hash; `<12-hex-hash>` below is a placeholder), and stages derivatives under ignored `publishing/processed/<slug>/`:
 

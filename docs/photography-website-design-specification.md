@@ -224,9 +224,9 @@ This is a starting point, not a requirement to preserve every directory. If imag
 
 ## 5. YAML content model
 
-Each collection has one YAML file in `content/collections/`.
+Each collection has one YAML file in `content/collections/`. Each theme has one YAML file in `content/themes/`.
 
-Example:
+Collection example:
 
 ```yaml
 schemaVersion: 1
@@ -234,7 +234,6 @@ schemaVersion: 1
 title: Indonesia
 slug: indonesia
 year: 2026
-theme: travel
 
 description: >
   A collection of photographs from travelling
@@ -255,6 +254,18 @@ images:
     caption: "Optional caption."
 ```
 
+Theme example:
+
+```yaml
+schemaVersion: 1
+title: Travel
+order: 2
+featured: indonesia
+collections:
+  - indonesia
+  - jakarta
+```
+
 ### Content model principles
 
 - Use sensible defaults; most collections should need very little configuration.
@@ -262,6 +273,7 @@ images:
 - Image order in the YAML file is the display order.
 - Captions and descriptions are optional.
 - A collection chooses its own layout preset and may optionally override its colours.
+- Themes own homepage order, collection order, and the featured collection cover; a collection may belong to multiple themes.
 - Do not add per-image configuration unless a real presentation requirement appears.
 - Validate the YAML at build time.
 - Check that the cover and every referenced image exist.

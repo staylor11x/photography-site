@@ -2,9 +2,6 @@ schemaVersion: 1
 title: "Venezia"
 slug: venezia
 year: 2026
-theme: travel
-featured: true
-order: 1
 orientation: landscape
 cover: "DSC03691.jpg"
 layout: grid

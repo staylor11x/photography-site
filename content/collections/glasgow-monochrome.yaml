@@ -2,8 +2,6 @@ schemaVersion: 1
 title: "Glasgow Monochrome"
 slug: glasgow-monochrome
 year: 2026
-theme: cityscape
-featured: true
 orientation: portrait
 cover: "01-DSC04150.jpg"
 layout: grid

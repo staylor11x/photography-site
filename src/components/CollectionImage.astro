@@ -9,13 +9,15 @@ interface Props {
 }
 
 const { image, collectionTitle, sizes, priority = false } = Astro.props;
+const fullRow = image.fullRow === true;
+const center = image.center === true && !fullRow;
 const alt = image.caption ? '' : `${collectionTitle} photograph`;
 const webpSrcset = image.variants.map((variant) => `${variant.webpUrl} ${variant.width}w`).join(', ');
 const jpgSrcset = image.variants.map((variant) => `${variant.jpgUrl} ${variant.width}w`).join(', ');
 const orientation = image.height > image.width ? 'portrait' : 'landscape';
 ---
 
-<figure class="collection-figure" data-orientation={orientation}>
+<figure class="collection-figure" data-orientation={orientation} data-full-row={fullRow ? 'true' : undefined} data-center={center ? 'true' : undefined}>
   <picture>
     <source type="image/webp" srcset={webpSrcset} sizes={sizes} />
     <img

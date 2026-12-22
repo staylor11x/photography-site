@@ -1,0 +1,19 @@
+schemaVersion: 1
+title: "Mt Bromo"
+slug: bromo
+year: 2026
+orientation: landscape
+cover: "01-DSC02114.jpg"
+layout: grid
+columns: 2
+images:
+  - file: "01-DSC02114.jpg"
+    fullRow: true
+  - file: "02-DSC02127.jpg"
+  - file: "03DSC02138.jpg"
+  - file: "04-DSC02156.jpg"
+    center: true
+  - file: "05-DSC02162.jpg"
+    fullRow: true
+  - file: "06-DSC02166.jpg"
+  - file: "07-DSC02170.jpg"

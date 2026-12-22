@@ -1,0 +1,11 @@
+schemaVersion: 1
+title: Travel
+order: 2
+featured: venezia
+collections:
+  - venezia
+  - milano
+  - jakarta
+  - jodipan
+  - bromo
+  - kl-night

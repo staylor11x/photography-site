@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 1,
+  "collection": "jakarta",
+  "images": {
+    "DSC01705.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "jakarta/DSC01705-70ae25026c16-600.webp",
+          "jpg": "jakarta/DSC01705-70ae25026c16-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "jakarta/DSC01705-239287b7e121-1600.webp",
+          "jpg": "jakarta/DSC01705-239287b7e121-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "jakarta/DSC01705-f6e5b4ad31df-2400.webp",
+          "jpg": "jakarta/DSC01705-f6e5b4ad31df-2400.jpg"
+        }
+      ]
+    },
+    "DSC01710.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "jakarta/DSC01710-873eafbcb2c4-600.webp",
+          "jpg": "jakarta/DSC01710-873eafbcb2c4-600.jpg"
+        },
+        {
+          "width": 1066,
+          "height": 1600,
+          "webp": "jakarta/DSC01710-f993f5ef2bf7-1600.webp",
+          "jpg": "jakarta/DSC01710-f993f5ef2bf7-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "jakarta/DSC01710-65a4a15e2175-2400.webp",
+          "jpg": "jakarta/DSC01710-65a4a15e2175-2400.jpg"
+        }
+      ]
+    },
+    "DSC01711.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "jakarta/DSC01711-31356c00d8fb-600.webp",
+          "jpg": "jakarta/DSC01711-31356c00d8fb-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "jakarta/DSC01711-08027f91ed19-1600.webp",
+          "jpg": "jakarta/DSC01711-08027f91ed19-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "jakarta/DSC01711-6a15e1806f64-2400.webp",
+          "jpg": "jakarta/DSC01711-6a15e1806f64-2400.jpg"
+        }
+      ]
+    },
+    "DSC01712.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "jakarta/DSC01712-88357b93436b-600.webp",
+          "jpg": "jakarta/DSC01712-88357b93436b-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "jakarta/DSC01712-9a21973a965a-1600.webp",
+          "jpg": "jakarta/DSC01712-9a21973a965a-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "jakarta/DSC01712-4c561ee3b922-2400.webp",
+          "jpg": "jakarta/DSC01712-4c561ee3b922-2400.jpg"
+        }
+      ]
+    },
+    "DSC01716.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "jakarta/DSC01716-a4ae659c620b-600.webp",
+          "jpg": "jakarta/DSC01716-a4ae659c620b-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "jakarta/DSC01716-286d40088af8-1600.webp",
+          "jpg": "jakarta/DSC01716-286d40088af8-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "jakarta/DSC01716-4e2f5101dacc-2400.webp",
+          "jpg": "jakarta/DSC01716-4e2f5101dacc-2400.jpg"
+        }
+      ]
+    },
+    "DSC01722.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "jakarta/DSC01722-01f63340c61f-600.webp",
+          "jpg": "jakarta/DSC01722-01f63340c61f-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "jakarta/DSC01722-b912cead7b80-1600.webp",
+          "jpg": "jakarta/DSC01722-b912cead7b80-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "jakarta/DSC01722-1e4a38f15600-2400.webp",
+          "jpg": "jakarta/DSC01722-1e4a38f15600-2400.jpg"
+        }
+      ]
+    },
+    "DSC01724.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "jakarta/DSC01724-fd9a08930006-600.webp",
+          "jpg": "jakarta/DSC01724-fd9a08930006-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "jakarta/DSC01724-9845045a80ec-1600.webp",
+          "jpg": "jakarta/DSC01724-9845045a80ec-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "jakarta/DSC01724-bbdbfa206756-2400.webp",
+          "jpg": "jakarta/DSC01724-bbdbfa206756-2400.jpg"
+        }
+      ]
+    },
+    "DSC01726.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "jakarta/DSC01726-79dd5803ecfa-600.webp",
+          "jpg": "jakarta/DSC01726-79dd5803ecfa-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "jakarta/DSC01726-f840ef796880-1600.webp",
+          "jpg": "jakarta/DSC01726-f840ef796880-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "jakarta/DSC01726-8ff615ce783c-2400.webp",
+          "jpg": "jakarta/DSC01726-8ff615ce783c-2400.jpg"
+        }
+      ]
+    },
+    "DSC01730.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "jakarta/DSC01730-3ca321c25210-600.webp",
+          "jpg": "jakarta/DSC01730-3ca321c25210-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "jakarta/DSC01730-2c183ce9d624-1600.webp",
+          "jpg": "jakarta/DSC01730-2c183ce9d624-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "jakarta/DSC01730-983bedeaaa10-2400.webp",
+          "jpg": "jakarta/DSC01730-983bedeaaa10-2400.jpg"
+        }
+      ]
+    },
+    "DSC01740.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "jakarta/DSC01740-3c25b0cc0f89-600.webp",
+          "jpg": "jakarta/DSC01740-3c25b0cc0f89-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "jakarta/DSC01740-9ec379b81a57-1600.webp",
+          "jpg": "jakarta/DSC01740-9ec379b81a57-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "jakarta/DSC01740-a1c4c2fd1334-2400.webp",
+          "jpg": "jakarta/DSC01740-a1c4c2fd1334-2400.jpg"
+        }
+      ]
+    },
+    "DSC01747.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "jakarta/DSC01747-e3ed2cdeebba-600.webp",
+          "jpg": "jakarta/DSC01747-e3ed2cdeebba-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "jakarta/DSC01747-a39ae6ad6eb7-1600.webp",
+          "jpg": "jakarta/DSC01747-a39ae6ad6eb7-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "jakarta/DSC01747-6719ada32658-2400.webp",
+          "jpg": "jakarta/DSC01747-6719ada32658-2400.jpg"
+        }
+      ]
+    },
+    "DSC01750.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "jakarta/DSC01750-285a1158b087-600.webp",
+          "jpg": "jakarta/DSC01750-285a1158b087-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "jakarta/DSC01750-ef88e2f61ea1-1600.webp",
+          "jpg": "jakarta/DSC01750-ef88e2f61ea1-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "jakarta/DSC01750-d269a4e97501-2400.webp",
+          "jpg": "jakarta/DSC01750-d269a4e97501-2400.jpg"
+        }
+      ]
+    },
+    "DSC01759.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "jakarta/DSC01759-307483af13be-600.webp",
+          "jpg": "jakarta/DSC01759-307483af13be-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "jakarta/DSC01759-97df3335434b-1600.webp",
+          "jpg": "jakarta/DSC01759-97df3335434b-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "jakarta/DSC01759-e98368f6d642-2400.webp",
+          "jpg": "jakarta/DSC01759-e98368f6d642-2400.jpg"
+        }
+      ]
+    },
+    "DSC01769.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "jakarta/DSC01769-a3c98dd726ad-600.webp",
+          "jpg": "jakarta/DSC01769-a3c98dd726ad-600.jpg"
+        },
+        {
+          "width": 1066,
+          "height": 1600,
+          "webp": "jakarta/DSC01769-5e007e311095-1600.webp",
+          "jpg": "jakarta/DSC01769-5e007e311095-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "jakarta/DSC01769-23c5c86871b6-2400.webp",
+          "jpg": "jakarta/DSC01769-23c5c86871b6-2400.jpg"
+        }
+      ]
+    },
+    "DSC01783.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "jakarta/DSC01783-de85ca0968af-600.webp",
+          "jpg": "jakarta/DSC01783-de85ca0968af-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "jakarta/DSC01783-f8f7aed5f742-1600.webp",
+          "jpg": "jakarta/DSC01783-f8f7aed5f742-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "jakarta/DSC01783-85d118eb990f-2400.webp",
+          "jpg": "jakarta/DSC01783-85d118eb990f-2400.jpg"
+        }
+      ]
+    },
+    "DSC01792.jpg": {
+      "width": 2400,
+      "height": 1237,
+      "variants": [
+        {
+          "width": 600,
+          "height": 309,
+          "webp": "jakarta/DSC01792-05bdf62db9ce-600.webp",
+          "jpg": "jakarta/DSC01792-05bdf62db9ce-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 825,
+          "webp": "jakarta/DSC01792-5de92556dc82-1600.webp",
+          "jpg": "jakarta/DSC01792-5de92556dc82-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1237,
+          "webp": "jakarta/DSC01792-34f30f910f95-2400.webp",
+          "jpg": "jakarta/DSC01792-34f30f910f95-2400.jpg"
+        }
+      ]
+    },
+    "DSC01795.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "jakarta/DSC01795-ac6d710b7b38-600.webp",
+          "jpg": "jakarta/DSC01795-ac6d710b7b38-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "jakarta/DSC01795-a321c595d24b-1600.webp",
+          "jpg": "jakarta/DSC01795-a321c595d24b-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "jakarta/DSC01795-d44c17a3d0fc-2400.webp",
+          "jpg": "jakarta/DSC01795-d44c17a3d0fc-2400.jpg"
+        }
+      ]
+    },
+    "DSC01796.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "jakarta/DSC01796-4f76f5dda730-600.webp",
+          "jpg": "jakarta/DSC01796-4f76f5dda730-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "jakarta/DSC01796-96b5268cc476-1600.webp",
+          "jpg": "jakarta/DSC01796-96b5268cc476-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "jakarta/DSC01796-adc7a9923404-2400.webp",
+          "jpg": "jakarta/DSC01796-adc7a9923404-2400.jpg"
+        }
+      ]
+    },
+    "DSC01797.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "jakarta/DSC01797-f5a1a74f3b8f-600.webp",
+          "jpg": "jakarta/DSC01797-f5a1a74f3b8f-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "jakarta/DSC01797-3298e2e3a34c-1600.webp",
+          "jpg": "jakarta/DSC01797-3298e2e3a34c-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "jakarta/DSC01797-6e02570d92d1-2400.webp",
+          "jpg": "jakarta/DSC01797-6e02570d92d1-2400.jpg"
+        }
+      ]
+    },
+    "DSC01826.jpg": {
+      "width": 2400,
+      "height": 1252,
+      "variants": [
+        {
+          "width": 600,
+          "height": 313,
+          "webp": "jakarta/DSC01826-db681be1614c-600.webp",
+          "jpg": "jakarta/DSC01826-db681be1614c-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 834,
+          "webp": "jakarta/DSC01826-b5019bfd9aef-1600.webp",
+          "jpg": "jakarta/DSC01826-b5019bfd9aef-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1252,
+          "webp": "jakarta/DSC01826-5dac59ad9631-2400.webp",
+          "jpg": "jakarta/DSC01826-5dac59ad9631-2400.jpg"
+        }
+      ]
+    },
+    "DSC01844.jpg": {
+      "width": 1600,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "webp": "jakarta/DSC01844-e69c246ceb5f-600.webp",
+          "jpg": "jakarta/DSC01844-e69c246ceb5f-600.jpg"
+        },
+        {
+          "width": 1067,
+          "height": 1600,
+          "webp": "jakarta/DSC01844-7a8ab6ba56ee-1600.webp",
+          "jpg": "jakarta/DSC01844-7a8ab6ba56ee-1600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 2400,
+          "webp": "jakarta/DSC01844-e167fe248e6c-2400.webp",
+          "jpg": "jakarta/DSC01844-e167fe248e6c-2400.jpg"
+        }
+      ]
+    }
+  }
+}

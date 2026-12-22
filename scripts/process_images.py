@@ -10,7 +10,6 @@ import sys
 from datetime import date
 from pathlib import Path
 
-import yaml
 from PIL import Image, ImageOps
 
 TARGET_LONG_EDGES = (600, 1600, 2400)
@@ -19,8 +18,6 @@ COLLECTION_NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 COLLECTION_LAYOUTS = ("standard", "wide", "portrait", "dark", "grid")
 COLLECTION_ORIENTATIONS = ("landscape", "portrait")
 COLLECTION_COLUMN_COUNTS = (1, 2, 3, 4)
-RESERVED_THEME_SLUGS = {"collections", "images"}
-DEFAULT_SITE_CONFIG = Path("site.config.yaml")
 DEFAULT_STAGING_DIR = Path("publishing/processed")
 DEFAULT_MANIFEST_DIR = Path("content/manifests")
 DEFAULT_RCLONE_REMOTE = "r2"
@@ -61,11 +58,6 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--title", help="Collection title (default: derived from the collection slug).")
     parser.add_argument("--year", type=int, help="Collection year (default: current year).")
-    parser.add_argument(
-        "--theme",
-        metavar="THEME",
-        help="Theme defined under themes in site.config.yaml (required unless --no-yaml).",
-    )
     parser.add_argument(
         "--layout",
         choices=COLLECTION_LAYOUTS,
@@ -132,44 +124,6 @@ def parse_args() -> argparse.Namespace:
         help="Shared R2 object key prefix (default: photography/images).",
     )
     return parser.parse_args()
-
-
-def load_configured_themes(config_path: Path = DEFAULT_SITE_CONFIG) -> tuple[str, ...]:
-    if not config_path.is_file():
-        raise ValueError(f"Site config not found: {config_path}")
-
-    try:
-        config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
-    except (OSError, yaml.YAMLError) as error:
-        raise ValueError(f"Invalid site config {config_path}: {error}") from error
-
-    if not isinstance(config, dict):
-        raise ValueError(f"Site config {config_path} must be a YAML mapping.")
-
-    themes = config.get("themes")
-    if not isinstance(themes, list) or not themes:
-        raise ValueError(f"Site config {config_path} must define a non-empty themes list.")
-
-    configured: list[str] = []
-    seen: set[str] = set()
-    for index, theme in enumerate(themes):
-        if not isinstance(theme, str):
-            raise ValueError(
-                f"Site config {config_path}: themes[{index}] must use lowercase letters, numbers, and hyphens."
-            )
-        theme = theme.strip()
-        if not COLLECTION_NAME_PATTERN.fullmatch(theme):
-            raise ValueError(
-                f"Site config {config_path}: themes[{index}] must use lowercase letters, numbers, and hyphens."
-            )
-        if theme in RESERVED_THEME_SLUGS:
-            raise ValueError(f"Site config {config_path}: theme '{theme}' is reserved.")
-        if theme in seen:
-            raise ValueError(f"Site config {config_path}: duplicate theme '{theme}'.")
-        seen.add(theme)
-        configured.append(theme)
-
-    return tuple(configured)
 
 
 def to_rgb(image: Image.Image) -> Image.Image:
@@ -556,7 +510,6 @@ def build_collection_yaml(
     collection: str,
     title: str,
     year: int,
-    theme: str,
     orientation: str,
     cover: str,
     layout: str,
@@ -569,7 +522,6 @@ def build_collection_yaml(
         f"title: {yaml_quote(title)}",
         f"slug: {collection}",
         f"year: {year}",
-        f"theme: {theme}",
         f"orientation: {orientation}",
     ]
     if description:
@@ -617,27 +569,6 @@ def main() -> int:
 
     if args.columns is not None and args.layout != "grid":
         print("--columns can only be used with --layout grid.", file=sys.stderr)
-        return 1
-
-    if args.theme is not None:
-        try:
-            configured_themes = load_configured_themes()
-        except ValueError as error:
-            print(error, file=sys.stderr)
-            return 1
-        if args.theme not in configured_themes:
-            print(
-                f"Theme '{args.theme}' is not defined in site.config.yaml "
-                f"(available themes: {', '.join(configured_themes)}).",
-                file=sys.stderr,
-            )
-            return 1
-
-    if not args.no_yaml and args.theme is None:
-        print(
-            "--theme is required when generating collection YAML (use --no-yaml to skip YAML).",
-            file=sys.stderr,
-        )
         return 1
 
     if not COLLECTION_NAME_PATTERN.fullmatch(collection):
@@ -730,7 +661,6 @@ def main() -> int:
         collection=collection,
         title=args.title or default_title(collection),
         year=args.year if args.year is not None else date.today().year,
-        theme=args.theme,
         orientation=orientation,
         cover=cover,
         layout=args.layout,

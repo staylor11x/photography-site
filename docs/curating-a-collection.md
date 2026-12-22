@@ -22,7 +22,8 @@ publishing/processed/<slug>/        Staged fingerprinted derivatives, ignored
 publishing/backup/                  Local backups, ignored
 content/manifests/<slug>.json       Image manifest, committed
 content/collections/<slug>.yaml     Collection metadata, committed
-site.config.yaml                    R2 base URL and ordered themes, committed
+content/themes/<theme>.yaml         Theme curation, committed
+site.config.yaml                    R2 base URL, committed
 ```
 
 ## Prerequisites
@@ -41,9 +42,31 @@ python -m pip install -r scripts/requirements.txt
 
 ## Themes
 
-Themes are listed in order under `themes` in `site.config.yaml`; list order controls homepage theme cards and numbering. A theme's display title is derived from its slug (`street-photography` becomes `Street Photography`). Slugs use lowercase letters, numbers, and hyphens, must be unique, and cannot be `collections` or `images`.
+Themes are defined by one YAML file per theme in `content/themes/`; the filename is the theme slug and URL path. A theme's display title defaults to the slug title-cased (`street-photography` becomes `Street Photography`) and can be overridden with `title`. Slugs use lowercase letters, numbers, and hyphens, must be unique, and cannot be `collections` or `images`.
 
-To add a theme, add its slug under `themes` in `site.config.yaml`, then assign collections to it with `--theme <slug>` or `theme: <slug>` in collection YAML. A theme with no collections is hidden and gets no generated theme page. To reorder themes, reorder the YAML list and run `npm run build`.
+Each theme file has a unique integer `order` for homepage ordering, an optional `featured` collection slug, and a non-empty `collections` list in display order:
+
+```yaml
+# content/themes/travel.yaml
+schemaVersion: 1
+title: Travel
+order: 2
+featured: venezia
+collections:
+  - venezia
+  - milano
+  - jakarta
+```
+
+A collection can be listed in multiple theme files. `featured` must be one of that file's collections and defaults to the first collection when omitted. Add a collection to a theme by adding its slug to the desired position in the theme file; reorder collections by reordering that list. Reorder themes by changing their `order` values and run `npm run build`. Theme files must reference existing collections, and every collection must appear in at least one theme.
+
+Theme file fields:
+
+- `schemaVersion` — currently `1`.
+- `title` — optional display title; defaults to the title-cased filename slug.
+- `order` — required unique integer for homepage ordering; lower numbers appear first.
+- `featured` — optional collection slug whose cover represents the theme on the homepage; must be listed under `collections`; defaults to the first collection.
+- `collections` — required non-empty list of existing collection slugs in display order.
 
 ## 1. Choose the collection slug
 
@@ -119,24 +142,24 @@ The `publishing/` folder is ignored by Git. Do not stage or commit its contents.
 Run the processor from the repository root for an offline staging pass:
 
 ```bash
-python scripts/process_images.py publishing/<slug> <slug> --theme travel
+python scripts/process_images.py publishing/<slug> <slug>
 ```
 
 Example:
 
 ```bash
-python scripts/process_images.py publishing/coastal-morning coastal-morning --theme travel
+python scripts/process_images.py publishing/coastal-morning coastal-morning
 ```
 
 This offline pass stages derivatives, writes `content/manifests/<slug>.json` for validation, and generates the starter YAML. It does not upload or verify R2 objects, so image binaries will not load until published and verified, and you should not commit that offline manifest. Once [Cloudflare R2 setup](r2-setup.md) is complete, run with `--publish` (and only with approval to upload) to upload, verify, and then write the manifest:
 
 ```bash
-python scripts/process_images.py publishing/coastal-morning coastal-morning --theme travel --publish
+python scripts/process_images.py publishing/coastal-morning coastal-morning --publish
 ```
 
 Do not load or refresh a preview using an offline manifest before `--publish` finishes. Cloudflare can cache a 404 for a requested image URL before its R2 object exists, and the one-year image cache will keep serving that miss even after upload succeeds. If that happens, purge that exact image URL in Cloudflare; rerunning the processor does not fix the cached response because the fingerprinted URL is unchanged.
 
-`--theme` must match a slug under `themes` in `site.config.yaml` and assigns the collection to that theme. It is required when generating YAML; pass `--no-yaml` if you only want to process images.
+Theme membership is managed separately in `content/themes/<slug>.yaml`: add the new collection slug to each theme where it should appear, in the desired display order. The processor does not edit theme files.
 
 The processor stages responsive derivatives with per-variant 12-hex-character SHA-256 fingerprints and writes a manifest. Each fingerprint covers the variant dimensions plus the WebP and JPEG bytes; every filename uses this pattern (`<12-hex-hash>` is a placeholder; each target gets a different hash):
 
@@ -163,7 +186,7 @@ It also creates a starter collection YAML file:
 content/collections/<slug>.yaml
 ```
 
-The generated YAML includes every source image in filename order, uses the first image as the cover, derives the title from the slug, uses the current year, sets the selected `theme`, and sets the default layout to `standard`.
+The generated YAML includes every source image in filename order, uses the first image as the cover, derives the title from the slug, uses the current year, and sets the default layout to `standard`.
 
 The processor:
 
@@ -183,7 +206,6 @@ Optional YAML generation flags:
 ```text
 --title "Coastal Morning"      Collection title; defaults to the slug in title case
 --year 2026                    Collection year; defaults to the current year
---theme travel                 slug under themes in site.config.yaml; required when generating YAML
 --layout wide                  standard, wide, portrait, dark, or grid; defaults to standard
 --columns 2                    Desktop column count for grid: 1, 2, 3, or 4; defaults to 3
 --orientation portrait         landscape or portrait; defaults to the cover image orientation
@@ -198,7 +220,7 @@ Other useful flags include `--staging-dir`, `--manifest-dir`, and `--publish`. T
 Example with metadata options:
 
 ```bash
-python scripts/process_images.py publishing/coastal-morning coastal-morning --title "Coastal Morning" --year 2026 --theme travel --layout wide --description "A study of early light along the coast."
+python scripts/process_images.py publishing/coastal-morning coastal-morning --title "Coastal Morning" --year 2026 --layout wide --description "A study of early light along the coast."
 ```
 
 If `content/collections/<slug>.yaml` already exists, the processor leaves it unchanged so manual captions and metadata are not lost. To regenerate it from scratch, pass `--overwrite-yaml`.
@@ -230,7 +252,6 @@ schemaVersion: 1
 title: "Coastal Morning"
 slug: coastal-morning
 year: 2026
-theme: travel
 orientation: landscape
 description: "A short editorial description of the collection."
 cover: "01.jpg"
@@ -239,15 +260,20 @@ images:
   - file: "01.jpg"
   - file: "02.jpg"
     caption: "Optional caption for the second image."
+    fullRow: true
   - file: "03.jpg"
+    center: true
 ```
 
 Edit the generated values as needed:
 
-- Set the final `title`, `year`, `theme`, `layout`, and optional `description`.
-- To choose which collection cover represents a theme on the homepage, add `featured: true` to one collection per theme.
+- Set the final `title`, `year`, `layout`, and optional `description`.
+- Add the collection slug to each relevant `content/themes/<theme>.yaml` file, in the position where it should appear on that theme’s page.
+- To choose which collection cover represents a theme on the homepage, set the theme file’s `featured` value to that collection’s slug.
 - For `grid`, set `columns` to `1`, `2`, `3`, or `4` for the desktop column count (defaults to `3`). Tablet screens drop to at most two columns and mobile screens drop to one. The grid flows images into the shortest column and caps portrait height when one or two columns are shown.
 - Add captions to individual images under `images`.
+- Add `fullRow: true` to an image entry in a `grid` collection to give that photo its own full-width row at every breakpoint.
+- Add `center: true` to an image entry in a `grid` collection to give that photo its own row centered at normal grid-column width, keeping the portrait height cap.
 - Add optional `colors.background` and `colors.foreground` overrides.
 - Reorder entries under `images` to change display order.
 - Change `cover` if a different image should represent the collection on the homepage.
@@ -260,7 +286,6 @@ Required fields:
 - `title` — display title.
 - `slug` — must match the YAML filename, output folder, and collection URL.
 - `year` — collection year.
-- `theme` — must match a slug listed under `themes` in `site.config.yaml`; assigns the collection to that theme.
 - `cover` — manifest key for the collection cover image.
 - `layout` — `standard`, `wide`, `portrait`, `dark`, or `grid`.
 - `images` — one or more entries with a `file` and optional `caption`.
@@ -272,16 +297,16 @@ Optional fields:
 - `description` — short collection introduction.
 - `orientation` — `landscape` or `portrait`; defaults to `landscape`.
 - `columns` — desktop column count for `grid`: `1`, `2`, `3`, or `4`; defaults to `3`.
-- `featured` — set to `true` on one collection per theme to use its cover on the homepage.
-- `order` — controls list position within its theme; lower numbers appear first. Collections without an `order` follow numbered collections, then fall back to newest year and title.
 - `colors.background` and `colors.foreground` — 3-, 6-, or 8-digit hex colours.
+- `fullRow` — set `true` on an image entry in a `grid` collection so the photo takes up its own full-width row at every breakpoint. Defaults to `false`; ignored in single-column layouts.
+- `center` — set `true` on an image entry in a `grid` collection so the photo gets its own row, centered at normal grid-column width with the portrait height cap retained. Defaults to `false`; ignored in single-column layouts.
 
 Layout presets:
 
 - `standard` — default single column, up to 68rem wide.
 - `wide` — wider single column, up to 92rem wide.
 - `portrait` — narrower single column, up to 44rem wide.
-- `grid` — flows images into the configured desktop column count (`columns`) with shorter images filling gaps beneath taller neighbours, at most two columns on tablets, and one on mobile. Portrait height is capped when one or two columns are visible.
+- `grid` — flows images into the configured desktop column count (`columns`) with shorter images filling gaps beneath taller neighbours, at most two columns on tablets, and one on mobile. Portrait height is capped when one or two columns are visible. `center: true` gives an image its own centered row at normal column width; `fullRow: true` gives it a full-width row.
 - `dark` — standard width with dark background and light text by default.
 
 Use manifest keys for `cover` and `file`:
@@ -315,9 +340,9 @@ npm run build
 Validation reads `site.config.yaml` and `content/manifests/`; it does not read image binaries or contact R2. The build fails when:
 
 - `site.config.yaml` is missing or `image_base_url` is not a valid absolute HTTPS base URL without credentials, query, or fragment.
-- `themes` is missing or empty, or contains an invalid, duplicate, or reserved slug (`collections` or `images`).
-- A collection's `theme` does not match a slug listed under `themes` in `site.config.yaml`.
-- YAML is invalid, a required field is missing, a slug is duplicated, or a layout or colour value is invalid.
+- A collection or theme file is invalid: a required field is missing, a slug is duplicated, or a layout or colour value is invalid.
+- A theme file has an invalid, duplicate, or reserved filename slug; a duplicate `order`; an empty `collections` list; a duplicate collection within its list; a missing collection reference; or a `featured` slug not listed under `collections`.
+- A collection is not referenced by any theme file.
 - A manifest is missing, invalid JSON, or does not match its collection slug.
 - A manifest path is unsafe, does not use `<slug>/...` relative to the image base URL, lacks a 12-hex fingerprint, has a mismatched WebP/JPEG fingerprint or width, has duplicate variants, or does not cover exactly the `600`, `1600`, and `2400` targets.
 - The product dimensions do not match the largest variant.
@@ -405,9 +430,9 @@ Two source files share the same name without their extension, such as `01.jpg` a
 
 Use a slug such as `coastal-morning`, not `Coastal Morning`, `coastal_morning`, or `coastal/morning`.
 
-### Theme is not defined
+### Theme or collection reference is invalid
 
-The processor and build only accept theme slugs listed under `themes` in `site.config.yaml`. Add the slug there or choose a configured theme, then run `npm run build`. Theme display titles come from the slug; use lowercase letters, numbers, and hyphens.
+Theme files live in `content/themes/<slug>.yaml`. Each must have a unique `order`, a non-empty `collections` list of existing collection slugs, and, if set, a `featured` slug from that list. Every collection must appear in at least one theme file. Fix the reported theme or collection YAML, then run `npm run build`.
 
 ### Image not found in manifest
 
@@ -444,7 +469,7 @@ When sources are removed or renamed, rerun with `--publish` to clean local and r
 ## Collection checklist
 
 - [ ] Slug is lowercase and unique.
-- [ ] Collection `theme` is listed under `themes` in `site.config.yaml`.
+- [ ] Collection is listed in the relevant `content/themes/<theme>.yaml` file(s) in the desired order.
 - [ ] Selected exports are in `publishing/<slug>/`.
 - [ ] Source filenames are sequential and lowercase.
 - [ ] R2 setup and local `rclone` are configured; upload approval was obtained.

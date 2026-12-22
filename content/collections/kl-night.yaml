@@ -1,0 +1,41 @@
+schemaVersion: 1
+title: "Kuala Lumpur [Night]"
+slug: kl-night
+year: 2026
+orientation: landscape
+cover: "DSC03012.jpg"
+layout: grid
+columns: 2
+colors:
+  background: "#171717"
+  foreground: "#F3F1EB"
+images:
+  - file: "DSC03012.jpg"
+  - file: "DSC03033.jpg"
+  - file: "DSC03046.jpg"
+  - file: "DSC03054.jpg"
+  - file: "DSC03066.jpg"
+  - file: "DSC03094.jpg"
+    fullRow: true
+  - file: "DSC03095.jpg"
+  - file: "DSC03098.jpg"
+  - file: "DSC03232.jpg"
+  - file: "DSC03258.jpg"
+  - file: "DSC03281.jpg"
+  - file: "DSC03319.jpg"
+  - file: "DSC03322.jpg"
+  - file: "DSC03327.jpg"
+  - file: "DSC03347.jpg"
+  - file: "DSC03350.jpg"
+  - file: "DSC03358.jpg"
+  - file: "DSC03361.jpg"
+  - file: "DSC03374.jpg"
+  - file: "DSC03386.jpg"
+  - file: "DSC03391.jpg"
+  - file: "DSC03395.jpg"
+  - file: "DSC03403.jpg"
+    center: true
+  - file: "DSC03411.jpg"
+  - file: "DSC03417.jpg"
+  - file: "PXL_20260922_133820403.jpg"
+    fullRow: true

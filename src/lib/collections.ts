@@ -29,6 +29,8 @@ export interface ResponsiveImage {
 
 export interface CollectionImage extends ResponsiveImage {
   caption?: string;
+  fullRow?: boolean;
+  center?: boolean;
 }
 
 export interface Collection {
@@ -40,10 +42,7 @@ export interface Collection {
   orientation: CollectionOrientation;
   cover: string;
   coverImage: ResponsiveImage;
-  theme: ThemeSlug;
   colors: CollectionColors;
-  featured: boolean;
-  order?: number;
   layout: CollectionLayout;
   columns: number;
   images: CollectionImage[];
@@ -54,8 +53,15 @@ export interface CollectionSummary {
   slug: string;
   year: number;
   orientation: CollectionOrientation;
-  theme: ThemeSlug;
   coverImage: ResponsiveImage;
+}
+
+export interface Theme {
+  slug: ThemeSlug;
+  title: string;
+  order: number;
+  featured?: ThemeSlug;
+  collections: Collection[];
 }
 
 export interface ThemeSummary {
@@ -65,6 +71,7 @@ export interface ThemeSummary {
 }
 
 const collectionsDirectory = join(process.cwd(), 'content', 'collections');
+const themesDirectory = join(process.cwd(), 'content', 'themes');
 const manifestsDirectory = join(process.cwd(), 'content', 'manifests');
 const siteConfigPath = join(process.cwd(), 'site.config.yaml');
 const TARGET_LONG_EDGES = [600, 1600, 2400] as const;
@@ -77,43 +84,55 @@ const themeSlugSchema = z
 
 const reservedThemeSlugs = new Set(['collections', 'images']);
 
-const siteConfigSchema = z.object({
-  image_base_url: z.string().trim().min(1, 'must be a non-empty URL'),
-  themes: z.array(themeSlugSchema).min(1, 'must include at least one theme'),
-});
+const siteConfigSchema = z
+  .object({
+    image_base_url: z.string().trim().min(1, 'must be a non-empty URL'),
+  })
+  .strict();
 
 const hexColour = z
   .string()
   .regex(/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/, 'must be a 3-, 6-, or 8-digit hex colour');
 
-const collectionSchema = z.object({
-  schemaVersion: z.literal(1),
-  title: z.string().trim().min(1),
-  slug: z.string().trim().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
-  year: z.number().int(),
-  description: z.string().trim().optional(),
-  orientation: z.enum(['landscape', 'portrait']).optional(),
-  cover: z.string().trim().min(1),
-  theme: themeSlugSchema,
-  colors: z
-    .object({
-      background: hexColour.optional(),
-      foreground: hexColour.optional(),
-    })
-    .optional(),
-  featured: z.boolean().optional(),
-  order: z.number().int().optional(),
-  layout: z.enum(['standard', 'wide', 'portrait', 'dark', 'grid']),
-  columns: z.number().int().min(1).max(4).optional(),
-  images: z
-    .array(
-      z.object({
-        file: z.string().trim().min(1),
-        caption: z.string().trim().optional(),
-      }),
-    )
-    .min(1),
-});
+const collectionSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    title: z.string().trim().min(1),
+    slug: z.string().trim().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    year: z.number().int(),
+    description: z.string().trim().optional(),
+    orientation: z.enum(['landscape', 'portrait']).optional(),
+    cover: z.string().trim().min(1),
+    colors: z
+      .object({
+        background: hexColour.optional(),
+        foreground: hexColour.optional(),
+      })
+      .optional(),
+    layout: z.enum(['standard', 'wide', 'portrait', 'dark', 'grid']),
+    columns: z.number().int().min(1).max(4).optional(),
+    images: z
+      .array(
+        z.object({
+          file: z.string().trim().min(1),
+          caption: z.string().trim().optional(),
+          fullRow: z.boolean().optional(),
+          center: z.boolean().optional(),
+        }),
+      )
+      .min(1),
+  })
+  .strict();
+
+const themeFileSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    title: z.string().trim().min(1).optional(),
+    order: z.number().int(),
+    featured: themeSlugSchema.optional(),
+    collections: z.array(themeSlugSchema).min(1),
+  })
+  .strict();
 
 const manifestVariantSchema = z.object({
   width: z.number().int().positive(),
@@ -140,15 +159,8 @@ type VariantPath = {
   target: string;
 };
 
-interface ThemeDefinition {
-  slug: ThemeSlug;
-  title: string;
-}
-
 interface SiteConfig {
   imageBaseUrl: string;
-  themes: ThemeDefinition[];
-  themeSlugs: Set<string>;
 }
 
 const defaultColors: Record<CollectionLayout, CollectionColors> = {
@@ -165,6 +177,20 @@ function getCollectionFiles(): string[] {
     .sort();
 }
 
+function getThemeFiles(): string[] {
+  if (!existsSync(themesDirectory)) {
+    return [];
+  }
+
+  return readdirSync(themesDirectory)
+    .filter((file) => file.endsWith('.yaml') || file.endsWith('.yml'))
+    .sort();
+}
+
+function themeSlugFromFile(file: string): string {
+  return file.replace(/\.(?:yaml|yml)$/, '');
+}
+
 function formatError(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
@@ -177,16 +203,7 @@ function formatSchemaError(file: string, error: z.ZodError): string[] {
 }
 
 function sortCollections(collections: Collection[]): Collection[] {
-  return collections.sort((a, b) => {
-    const aOrder = a.order ?? Number.MAX_SAFE_INTEGER;
-    const bOrder = b.order ?? Number.MAX_SAFE_INTEGER;
-
-    if (aOrder !== bOrder) {
-      return aOrder - bOrder;
-    }
-
-    return b.year - a.year || a.title.localeCompare(b.title);
-  });
+  return collections.sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
 }
 
 function formatThemeTitle(slug: string): string {
@@ -234,30 +251,8 @@ function readSiteConfig(errors: string[]): SiteConfig | undefined {
     return undefined;
   }
 
-  const themes: ThemeDefinition[] = [];
-  const themeSlugs = new Set<string>();
-
-  parsed.data.themes.forEach((slug, index) => {
-    if (reservedThemeSlugs.has(slug)) {
-      errors.push(`site.config.yaml: themes.${index}: reserved theme slug "${slug}"`);
-      return;
-    }
-    if (themeSlugs.has(slug)) {
-      errors.push(`site.config.yaml: themes.${index}: duplicate theme "${slug}"`);
-      return;
-    }
-    themeSlugs.add(slug);
-    themes.push({ slug, title: formatThemeTitle(slug) });
-  });
-
-  if (themes.length !== parsed.data.themes.length) {
-    return undefined;
-  }
-
   return {
     imageBaseUrl: raw.replace(/\/+$/, ''),
-    themes,
-    themeSlugs,
   };
 }
 
@@ -505,11 +500,6 @@ export function getCollections(): Collection[] {
     }
 
     const input = parsed.data;
-    if (!siteConfig.themeSlugs.has(input.theme)) {
-      errors.push(`${file}: theme "${input.theme}" is not defined in site.config.yaml`);
-      continue;
-    }
-
     const duplicate = slugs.get(input.slug);
     if (duplicate) {
       errors.push(`${file}: slug "${input.slug}" duplicates ${duplicate}`);
@@ -549,7 +539,6 @@ export function getCollections(): Collection[] {
       orientation: input.orientation ?? 'landscape',
       columns: input.columns ?? 3,
       coverImage,
-      featured: input.featured ?? false,
       colors: {
         background: input.colors?.background ?? defaults.background,
         foreground: input.colors?.foreground ?? defaults.foreground,
@@ -565,30 +554,143 @@ export function getCollections(): Collection[] {
   return sortCollections(collections);
 }
 
-export function getCollectionSummaries(theme?: ThemeSlug): CollectionSummary[] {
-  return getCollections()
-    .filter((collection) => !theme || collection.theme === theme)
-    .map((collection) => ({
-      title: collection.title,
-      slug: collection.slug,
-      year: collection.year,
-      orientation: collection.orientation,
-      theme: collection.theme,
-      coverImage: collection.coverImage,
-    }));
+function readThemes(collections: Collection[], errors: string[]): Theme[] {
+  const files = getThemeFiles();
+  if (files.length === 0) {
+    errors.push('content/themes: no theme files found');
+    return [];
+  }
+
+  const collectionsBySlug = new Map(collections.map((collection) => [collection.slug, collection]));
+  const seenThemeSlugs = new Map<string, string>();
+  const seenOrders = new Map<number, string>();
+  const referencedCollections = new Set<string>();
+  const themes: Theme[] = [];
+
+  for (const file of files) {
+    const relativeFile = `content/themes/${file}`;
+    const slug = themeSlugFromFile(file);
+    const slugResult = themeSlugSchema.safeParse(slug);
+
+    if (!slugResult.success) {
+      errors.push(`${relativeFile}: filename: ${slugResult.error.issues[0]?.message ?? 'invalid theme slug'}`);
+      continue;
+    }
+
+    if (reservedThemeSlugs.has(slug)) {
+      errors.push(`${relativeFile}: filename: reserved theme slug "${slug}"`);
+      continue;
+    }
+
+    const duplicateFile = seenThemeSlugs.get(slug);
+    if (duplicateFile) {
+      errors.push(`${relativeFile}: theme "${slug}" duplicates ${duplicateFile}`);
+      continue;
+    }
+    seenThemeSlugs.set(slug, relativeFile);
+
+    let source: unknown;
+    try {
+      source = parse(readFileSync(join(themesDirectory, file), 'utf8'));
+    } catch (error) {
+      errors.push(`${relativeFile}: invalid YAML: ${formatError(error)}`);
+      continue;
+    }
+
+    const parsed = themeFileSchema.safeParse(source);
+    if (!parsed.success) {
+      errors.push(...formatSchemaError(relativeFile, parsed.error));
+      continue;
+    }
+
+    const input = parsed.data;
+    const duplicateOrder = seenOrders.get(input.order);
+    if (duplicateOrder) {
+      errors.push(`${relativeFile}: order: ${input.order} duplicates ${duplicateOrder}`);
+    } else {
+      seenOrders.set(input.order, relativeFile);
+    }
+
+    const seenCollections = new Set<string>();
+    const themeCollections: Collection[] = [];
+
+    for (const [index, collectionSlug] of input.collections.entries()) {
+      if (seenCollections.has(collectionSlug)) {
+        errors.push(`${relativeFile}: collections.${index}: duplicate collection "${collectionSlug}"`);
+        continue;
+      }
+      seenCollections.add(collectionSlug);
+
+      const collection = collectionsBySlug.get(collectionSlug);
+      if (!collection) {
+        errors.push(
+          `${relativeFile}: collections.${index}: collection "${collectionSlug}" was not found in content/collections`,
+        );
+        continue;
+      }
+
+      referencedCollections.add(collectionSlug);
+      themeCollections.push(collection);
+    }
+
+    if (input.featured !== undefined && !seenCollections.has(input.featured)) {
+      errors.push(`${relativeFile}: featured: "${input.featured}" must be listed under collections`);
+    }
+
+    themes.push({
+      slug,
+      title: input.title ?? formatThemeTitle(slug),
+      order: input.order,
+      featured: input.featured,
+      collections: themeCollections,
+    });
+  }
+
+  for (const collection of collections) {
+    if (!referencedCollections.has(collection.slug)) {
+      errors.push(`content/collections/${collection.slug}.yaml: collection is not referenced by any theme in content/themes`);
+    }
+  }
+
+  return themes.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+}
+
+export function getThemes(): Theme[] {
+  const collections = getCollections();
+  const errors: string[] = [];
+  const themes = readThemes(collections, errors);
+
+  if (errors.length > 0) {
+    throw new Error(`Theme validation failed:\n${errors.map((error) => `- ${error}`).join('\n')}`);
+  }
+
+  return themes;
+}
+
+export function getCollectionSummaries(themeSlug?: ThemeSlug): CollectionSummary[] {
+  const collections = themeSlug
+    ? (getThemes().find((theme) => theme.slug === themeSlug)?.collections ?? [])
+    : getCollections();
+
+  return collections.map((collection) => ({
+    title: collection.title,
+    slug: collection.slug,
+    year: collection.year,
+    orientation: collection.orientation,
+    coverImage: collection.coverImage,
+  }));
 }
 
 export function getThemeSummaries(): ThemeSummary[] {
-  const siteConfig = readRequiredSiteConfig();
-  const collections = getCollections();
+  return getThemes().flatMap((theme) => {
+    const featured =
+      (theme.featured ? theme.collections.find((collection) => collection.slug === theme.featured) : undefined) ??
+      theme.collections[0];
 
-  return siteConfig.themes.flatMap((theme) => {
-    const themeCollections = collections.filter((collection) => collection.theme === theme.slug);
-    if (themeCollections.length === 0) {
+    if (!featured) {
       return [];
     }
 
-    const featured = themeCollections.find((collection) => collection.featured) ?? themeCollections[0];
     return [
       {
         slug: theme.slug,

@@ -11,7 +11,7 @@ export function getStaticPaths() {
 }
 
 const { collection } = Astro.props;
-const sizes =
+const baseSizes =
   collection.layout === 'wide'
     ? '(min-width: 92rem) 92rem, 100vw'
     : collection.layout === 'portrait'
@@ -21,19 +21,72 @@ const sizes =
           ? '100vw'
           : `(min-width: 56.25rem) ${Math.floor(100 / collection.columns)}vw, (min-width: 37.5rem) 45vw, 100vw`
         : '(min-width: 68rem) 68rem, 100vw';
+
+function imageSizes(image: { fullRow?: boolean }): string {
+  return image.fullRow === true && collection.layout === 'grid' ? '100vw' : baseSizes;
+}
+
+const gridGroups = [];
+
+if (collection.layout === 'grid') {
+  let currentGroup = [];
+  for (const [index, image] of collection.images.entries()) {
+    const isFullRow = image.fullRow === true;
+    const isCentered = image.center === true;
+    if (isFullRow || isCentered) {
+      if (currentGroup.length > 0) {
+        gridGroups.push({ type: 'group', images: currentGroup });
+        currentGroup = [];
+      }
+      gridGroups.push({ type: isFullRow ? 'fullRow' : 'center', image, index });
+    } else {
+      currentGroup.push({ image, index });
+    }
+  }
+  if (currentGroup.length > 0) {
+    gridGroups.push({ type: 'group', images: currentGroup });
+  }
+}
 ---
 
 <CollectionLayout collection={collection}>
   <div class="collection-images">
     {
-      collection.images.map((image, index) => (
-        <CollectionImage
-          image={image}
-          collectionTitle={collection.title}
-          sizes={sizes}
-          priority={index === 0}
-        />
-      ))
+      collection.layout === 'grid'
+        ? gridGroups.map((group) => {
+            if (group.type === 'fullRow' || group.type === 'center') {
+              return (
+                <CollectionImage
+                  image={group.image}
+                  collectionTitle={collection.title}
+                  sizes={imageSizes(group.image)}
+                  priority={group.index === 0}
+                />
+              );
+            }
+            return (
+              <div class="collection-grid-group">
+                {
+                  group.images.map(({ image, index }) => (
+                    <CollectionImage
+                      image={image}
+                      collectionTitle={collection.title}
+                      sizes={imageSizes(image)}
+                      priority={index === 0}
+                    />
+                  ))
+                }
+              </div>
+            );
+          })
+        : collection.images.map((image, index) => (
+            <CollectionImage
+              image={image}
+              collectionTitle={collection.title}
+              sizes={imageSizes(image)}
+              priority={index === 0}
+            />
+          ))
     }
   </div>
 </CollectionLayout>

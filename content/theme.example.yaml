@@ -1,0 +1,26 @@
+# Example theme configuration showing all available options.
+# Copy this file to content/themes/<slug>.yaml and update the values.
+# The filename becomes the theme slug and URL path.
+# This file is not loaded by the site because it sits outside content/themes/.
+
+# Required: schema version (currently only 1 is supported).
+schemaVersion: 1
+
+# Optional: display title; defaults to the title-cased filename slug.
+title: Travel
+
+# Required: homepage ordering; lower numbers appear first. Must be unique.
+order: 2
+
+# Optional: collection slug whose cover represents this theme on the homepage.
+# Must be listed under collections; defaults to the first collection.
+featured: venezia
+
+# Required: one or more collection slugs in display order on the theme page.
+# Slugs must match files in content/collections/ and be unique within this file.
+collections:
+  - venezia
+  - milano
+  - jakarta
+  - jodipan
+  - bromo
