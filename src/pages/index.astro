@@ -4,7 +4,7 @@ import Header from '../components/Header.astro';
 import ThemeCard from '../components/ThemeCard.astro';
 import { getThemeSummaries } from '../lib/collections';
 
-const themes = getThemeSummaries();
+const themes = await getThemeSummaries();
 const archiveYear = new Date().getFullYear();
 const biography = `I created this site to fuse two of my hobbies together, while also producing the added benefit of not having to engage with social media. I am a Software Engineer by trade and although I do enjoy my work, I don't often get the opportunity to let my creative spirit loose.
 

@@ -354,7 +354,7 @@ Start the development server:
 npm run dev
 ```
 
-Open `http://localhost:4321/photography/` (or the URL printed by Astro if it uses a different port).
+Open `http://localhost:4321/photography/` (or the URL printed by Astro if it uses a different port). Astro Content Collections watch `content/collections/`, `content/themes/`, `content/manifests/`, and `site.config.yaml`; editing, adding, or removing any of them refreshes the preview without restarting. Invalid YAML or schema errors are shown in the dev overlay and recover after the file is fixed.
 
 Images load from the configured R2 base URL, so complete the R2 setup and publish/verify the derivatives first. The build and page markup can still be checked offline, but image binaries will not load from a local `dist/` or `public/` path.
 

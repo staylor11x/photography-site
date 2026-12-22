@@ -106,11 +106,12 @@ Then apply the cache metadata described above if deploying manually; the GitHub 
 
 ```bash
 npm ci
+npm run dev
 npm run build
 npm run preview
 ```
 
-Open `http://localhost:4321/photography/` for local preview. The build fails on invalid or missing `site.config.yaml`, invalid collection or theme YAML, duplicate or reserved theme filenames, duplicate theme order values, missing or duplicate theme collection references, invalid layout or colour values, duplicate slugs, missing or invalid offline manifests, unsafe or duplicate variant paths, missing target widths, or missing referenced images. It does not read local image binaries.
+Open `http://localhost:4321/photography/` for local preview; during `npm run dev`, edits to collections, themes, manifests, and `site.config.yaml` refresh automatically through Astro Content Collections. The build fails on invalid or missing `site.config.yaml`, invalid collection or theme YAML, duplicate or reserved theme filenames, duplicate theme order values, missing or duplicate theme collection references, invalid layout or colour values, duplicate slugs, missing or invalid offline manifests, unsafe or duplicate variant paths, missing target widths, or missing referenced images. It does not read local image binaries.
 
 ## Current limitations
 

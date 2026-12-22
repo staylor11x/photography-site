@@ -5,15 +5,16 @@ import CollectionCard from '../components/CollectionCard.astro';
 import { getCollectionSummaries, getThemeSummaries } from '../lib/collections';
 import { withBase } from '../lib/url';
 
-export function getStaticPaths() {
-  return getThemeSummaries().map((theme) => ({
+export async function getStaticPaths() {
+  const themes = await getThemeSummaries();
+  return themes.map((theme) => ({
     params: { theme: theme.slug },
     props: { theme },
   }));
 }
 
 const { theme } = Astro.props;
-const collections = getCollectionSummaries(theme.slug);
+const collections = await getCollectionSummaries(theme.slug);
 ---
 
 <BaseLayout title={`${theme.title} — Photography`}>

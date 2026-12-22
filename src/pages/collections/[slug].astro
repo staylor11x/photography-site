@@ -3,8 +3,9 @@ import CollectionLayout from '../../layouts/CollectionLayout.astro';
 import CollectionImage from '../../components/CollectionImage.astro';
 import { getCollections } from '../../lib/collections';
 
-export function getStaticPaths() {
-  return getCollections().map((collection) => ({
+export async function getStaticPaths() {
+  const collections = await getCollections();
+  return collections.map((collection) => ({
     params: { slug: collection.slug },
     props: { collection },
   }));
