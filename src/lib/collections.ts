@@ -5,6 +5,7 @@ import {
   siteConfigSchema,
   themeSlugSchema,
   type ImageManifest,
+  type ImageSize,
 } from './content-schemas';
 
 export type CollectionLayout = 'standard' | 'wide' | 'portrait' | 'dark' | 'grid';
@@ -35,6 +36,7 @@ export interface CollectionImage extends ResponsiveImage {
   caption?: string;
   fullRow?: boolean;
   center?: boolean;
+  size?: ImageSize;
 }
 
 export interface Collection {

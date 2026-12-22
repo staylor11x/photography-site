@@ -38,9 +38,12 @@ colors:
 images:
   - file: "DSC0001.jpg"
     caption: "Optional caption for the first image."
+    # Optional: xs, s, m, l, or xl; relative to the image's normal width.
+    size: s
   - file: "DSC0002.jpg"
     caption: "Optional caption for the second image."
     # Set fullRow: true to give this photo its own full-width row in grid layouts.
+    # Its height is capped at the viewport height minus 12rem.
     fullRow: true
   - file: "DSC0003.jpg"
     # Set center: true to give this photo its own centered row at normal column width.

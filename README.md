@@ -64,7 +64,7 @@ Required fields:
 - `year`
 - `cover`
 - `layout` — `standard`, `wide`, `portrait`, `dark`, or `grid`.
-- `images` — one or more entries with a `file` and optional `caption`, `fullRow`, and `center`.
+- `images` — one or more entries with a `file` and optional `caption`, `size`, `fullRow`, and `center`.
 
 Optional fields:
 
@@ -72,12 +72,13 @@ Optional fields:
 - `orientation` — `landscape` or `portrait`; defaults to `landscape`.
 - `columns` — desktop column count for the `grid` layout: `1`, `2`, `3`, or `4`; defaults to `3`.
 - `colors.background` and `colors.foreground` — 3-, 6-, or 8-digit hex colours.
-- `fullRow` — on an image entry, set `true` to make the photo occupy its own full-width row in `grid` layouts at every breakpoint. Defaults to `false`; ignored in single-column layouts.
+- `fullRow` — on an image entry, set `true` to make the photo occupy its own full-width row in `grid` layouts at every breakpoint. The image height is capped at the viewport height minus 12rem and centered if the cap narrows it. Defaults to `false`; ignored in single-column layouts.
 - `center` — on an image entry, set `true` to give the photo its own row in `grid` layouts while keeping its normal grid-column width centered, including the portrait height cap. Defaults to `false`; ignored in single-column layouts.
+- `size` — on an image entry, set `xs`, `s`, `m`, `l`, or `xl` to limit the photo to 25%, 40%, 60%, 80%, or 100% of its normal width. Defaults to 100%; ignored when `fullRow` is `true`.
 
 Cover and image `file` values reference keys in the collection's image manifest, such as `01.jpg`. See `content/collection.example.yaml` for an annotated example with every available option.
 
-Layout presets control the collection page: `standard` uses the default single column, `wide` allows a wider single column, `portrait` uses a narrower single column, `grid` uses the configured desktop column count (`columns`, 1–4) in a flowing masonry layout, collapsing to at most two columns on tablets and one on mobile, and `dark` keeps the standard width with a dark theme. Portrait images in one- or two-column grids are capped in height so more of the frame fits on screen. An image entry with `center: true` breaks out into its own row centered at normal column width, while `fullRow: true` enlarges it to full width.
+Layout presets control the collection page: `standard` uses the default single column, `wide` allows a wider single column, `portrait` uses a narrower single column, `grid` uses the configured desktop column count (`columns`, 1–4) in a flowing masonry layout, collapsing to at most two columns on tablets and one on mobile, and `dark` keeps the standard width with a dark theme. Portrait images in one- or two-column grids are capped in height so more of the frame fits on screen. An image entry with `center: true` breaks out into its own row centered at normal column width, while `fullRow: true` enlarges it to full width with its height capped to fit a laptop screen. `size` shrinks a photo within its normal slot, which is useful for square or unusually tall images.
 
 Theme colours default to the Phase 1 off-white palette. The `dark` layout defaults to a dark background with light text. An explicit collection theme overrides those defaults.
 

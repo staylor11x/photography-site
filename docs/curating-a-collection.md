@@ -272,8 +272,9 @@ Edit the generated values as needed:
 - To choose which collection cover represents a theme on the homepage, set the theme file’s `featured` value to that collection’s slug.
 - For `grid`, set `columns` to `1`, `2`, `3`, or `4` for the desktop column count (defaults to `3`). Tablet screens drop to at most two columns and mobile screens drop to one. The grid flows images into the shortest column and caps portrait height when one or two columns are shown.
 - Add captions to individual images under `images`.
-- Add `fullRow: true` to an image entry in a `grid` collection to give that photo its own full-width row at every breakpoint.
+- Add `fullRow: true` to an image entry in a `grid` collection to give that photo its own full-width row at every breakpoint. Its height is capped at the viewport height minus 12rem, so tall images still fit a laptop screen.
 - Add `center: true` to an image entry in a `grid` collection to give that photo its own row centered at normal grid-column width, keeping the portrait height cap.
+- Add `size: xs`, `s`, `m`, `l`, or `xl` to reduce a photo to 25%, 40%, 60%, 80%, or 100% of its normal width. This is useful for square images that would otherwise dominate a grid column. `fullRow: true` takes precedence.
 - Add optional `colors.background` and `colors.foreground` overrides.
 - Reorder entries under `images` to change display order.
 - Change `cover` if a different image should represent the collection on the homepage.
@@ -298,15 +299,16 @@ Optional fields:
 - `orientation` — `landscape` or `portrait`; defaults to `landscape`.
 - `columns` — desktop column count for `grid`: `1`, `2`, `3`, or `4`; defaults to `3`.
 - `colors.background` and `colors.foreground` — 3-, 6-, or 8-digit hex colours.
-- `fullRow` — set `true` on an image entry in a `grid` collection so the photo takes up its own full-width row at every breakpoint. Defaults to `false`; ignored in single-column layouts.
+- `fullRow` — set `true` on an image entry in a `grid` collection so the photo takes up its own full-width row at every breakpoint. The image height is capped at the viewport height minus 12rem and centered when the cap narrows it. Defaults to `false`; ignored in single-column layouts.
 - `center` — set `true` on an image entry in a `grid` collection so the photo gets its own row, centered at normal grid-column width with the portrait height cap retained. Defaults to `false`; ignored in single-column layouts.
+- `size` — set `xs`, `s`, `m`, `l`, or `xl` on an image entry to limit the photo to 25%, 40%, 60%, 80%, or 100% of its normal width. Defaults to 100%; ignored when `fullRow` is `true`.
 
 Layout presets:
 
 - `standard` — default single column, up to 68rem wide.
 - `wide` — wider single column, up to 92rem wide.
 - `portrait` — narrower single column, up to 44rem wide.
-- `grid` — flows images into the configured desktop column count (`columns`) with shorter images filling gaps beneath taller neighbours, at most two columns on tablets, and one on mobile. Portrait height is capped when one or two columns are visible. `center: true` gives an image its own centered row at normal column width; `fullRow: true` gives it a full-width row.
+- `grid` — flows images into the configured desktop column count (`columns`) with shorter images filling gaps beneath taller neighbours, at most two columns on tablets, and one on mobile. Portrait height is capped when one or two columns are visible. `center: true` gives an image its own centered row at normal column width; `fullRow: true` gives it a full-width row with its height capped to fit a laptop screen. `size` limits an image within its normal slot.
 - `dark` — standard width with dark background and light text by default.
 
 Use manifest keys for `cover` and `file`:

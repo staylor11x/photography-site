@@ -8,13 +8,15 @@ layout: grid
 columns: 2
 images:
   - file: "DSC01880.jpg"
-  # - file: "DSC01876.jpg"
+  - file: "DSC01876.jpg"
+    size: m
   - file: "DSC01887.jpg"
   - file: "DSC01899.jpg"
   - file: "DSC01914.jpg"
   - file: "DSC01955.jpg"
   - file: "DSC01957.jpg"
   - file: "DSC01958.jpg"
+    fullRow: true
   - file: "DSC01959.jpg"
   - file: "DSC01960.jpg"
   - file: "DSC01961.jpg"

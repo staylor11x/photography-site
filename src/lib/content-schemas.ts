@@ -17,6 +17,8 @@ const hexColour = z
   .string()
   .regex(/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/, 'must be a 3-, 6-, or 8-digit hex colour');
 
+export const imageSizeSchema = z.enum(['xs', 's', 'm', 'l', 'xl']);
+
 export const collectionSchema = z
   .object({
     schemaVersion: z.literal(1),
@@ -41,6 +43,7 @@ export const collectionSchema = z
           caption: z.string().trim().optional(),
           fullRow: z.boolean().optional(),
           center: z.boolean().optional(),
+          size: imageSizeSchema.optional(),
         }),
       )
       .min(1),
@@ -80,3 +83,4 @@ export type CollectionInput = z.infer<typeof collectionSchema>;
 export type ThemeFileInput = z.infer<typeof themeFileSchema>;
 export type ImageManifest = z.infer<typeof manifestSchema>;
 export type SiteConfigInput = z.infer<typeof siteConfigSchema>;
+export type ImageSize = z.infer<typeof imageSizeSchema>;
