@@ -1,0 +1,22 @@
+schemaVersion: 1
+title: "Brussels Protest"
+slug: brussels-protest
+year: 2026
+orientation: landscape
+cover: "DSC01036.jpg"
+layout: grid
+columns: 2
+images:
+  - file: "DSC01040.jpg"
+  - file: "DSC01027.jpg"
+  - file: "DSC01036.jpg"
+  - file: "DSC01051.jpg"
+  - file: "DSC00969.jpg"
+  - file: "DSC00974.jpg"
+  - file: "DSC00988.jpg"
+  - file: "DSC00994.jpg"
+  - file: "DSC01011.jpg"
+  - file: "DSC01013.jpg"
+  - file: "DSC01015.jpg"
+  - file: "DSC01020.jpg"
+  - file: "DSC01076.jpg"

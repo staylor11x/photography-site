@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "collection": "brussels-protest",
+  "images": {
+    "DSC00969.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "brussels-protest/DSC00969-e942fce67fd2-600.webp",
+          "jpg": "brussels-protest/DSC00969-e942fce67fd2-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "brussels-protest/DSC00969-fefbfbadabff-1600.webp",
+          "jpg": "brussels-protest/DSC00969-fefbfbadabff-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "brussels-protest/DSC00969-3366edf751bb-2400.webp",
+          "jpg": "brussels-protest/DSC00969-3366edf751bb-2400.jpg"
+        }
+      ]
+    },
+    "DSC00974.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "brussels-protest/DSC00974-bad86eca200f-600.webp",
+          "jpg": "brussels-protest/DSC00974-bad86eca200f-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "brussels-protest/DSC00974-24f325805627-1600.webp",
+          "jpg": "brussels-protest/DSC00974-24f325805627-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "brussels-protest/DSC00974-c6e699b11922-2400.webp",
+          "jpg": "brussels-protest/DSC00974-c6e699b11922-2400.jpg"
+        }
+      ]
+    },
+    "DSC00988.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "brussels-protest/DSC00988-c7d7e90c36bb-600.webp",
+          "jpg": "brussels-protest/DSC00988-c7d7e90c36bb-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "brussels-protest/DSC00988-5d3d8ecf544c-1600.webp",
+          "jpg": "brussels-protest/DSC00988-5d3d8ecf544c-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "brussels-protest/DSC00988-8a9adb774da6-2400.webp",
+          "jpg": "brussels-protest/DSC00988-8a9adb774da6-2400.jpg"
+        }
+      ]
+    },
+    "DSC00994.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "brussels-protest/DSC00994-221b8f3b0246-600.webp",
+          "jpg": "brussels-protest/DSC00994-221b8f3b0246-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "brussels-protest/DSC00994-d391e2708193-1600.webp",
+          "jpg": "brussels-protest/DSC00994-d391e2708193-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "brussels-protest/DSC00994-1eead4008cfd-2400.webp",
+          "jpg": "brussels-protest/DSC00994-1eead4008cfd-2400.jpg"
+        }
+      ]
+    },
+    "DSC01011.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "brussels-protest/DSC01011-22eee43dddda-600.webp",
+          "jpg": "brussels-protest/DSC01011-22eee43dddda-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "brussels-protest/DSC01011-589261264923-1600.webp",
+          "jpg": "brussels-protest/DSC01011-589261264923-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "brussels-protest/DSC01011-74f84a04e962-2400.webp",
+          "jpg": "brussels-protest/DSC01011-74f84a04e962-2400.jpg"
+        }
+      ]
+    },
+    "DSC01013.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "brussels-protest/DSC01013-ebad59a61e5a-600.webp",
+          "jpg": "brussels-protest/DSC01013-ebad59a61e5a-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "brussels-protest/DSC01013-95b41c39bbaa-1600.webp",
+          "jpg": "brussels-protest/DSC01013-95b41c39bbaa-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "brussels-protest/DSC01013-d26a7fd199ec-2400.webp",
+          "jpg": "brussels-protest/DSC01013-d26a7fd199ec-2400.jpg"
+        }
+      ]
+    },
+    "DSC01015.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "brussels-protest/DSC01015-c36a4511d0c9-600.webp",
+          "jpg": "brussels-protest/DSC01015-c36a4511d0c9-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "brussels-protest/DSC01015-31456316176e-1600.webp",
+          "jpg": "brussels-protest/DSC01015-31456316176e-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "brussels-protest/DSC01015-a1ce514d2d1d-2400.webp",
+          "jpg": "brussels-protest/DSC01015-a1ce514d2d1d-2400.jpg"
+        }
+      ]
+    },
+    "DSC01020.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "brussels-protest/DSC01020-98e3d1f27899-600.webp",
+          "jpg": "brussels-protest/DSC01020-98e3d1f27899-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "brussels-protest/DSC01020-aa020fc3fdb1-1600.webp",
+          "jpg": "brussels-protest/DSC01020-aa020fc3fdb1-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "brussels-protest/DSC01020-4aedbf565e6a-2400.webp",
+          "jpg": "brussels-protest/DSC01020-4aedbf565e6a-2400.jpg"
+        }
+      ]
+    },
+    "DSC01027.jpg": {
+      "width": 2400,
+      "height": 2400,
+      "variants": [
+        {
+          "width": 600,
+          "height": 600,
+          "webp": "brussels-protest/DSC01027-20b1d405bb0b-600.webp",
+          "jpg": "brussels-protest/DSC01027-20b1d405bb0b-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1600,
+          "webp": "brussels-protest/DSC01027-635a59188d09-1600.webp",
+          "jpg": "brussels-protest/DSC01027-635a59188d09-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 2400,
+          "webp": "brussels-protest/DSC01027-e5d2e1d41f05-2400.webp",
+          "jpg": "brussels-protest/DSC01027-e5d2e1d41f05-2400.jpg"
+        }
+      ]
+    },
+    "DSC01036.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "brussels-protest/DSC01036-61f07343171c-600.webp",
+          "jpg": "brussels-protest/DSC01036-61f07343171c-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "brussels-protest/DSC01036-0655d4ff5948-1600.webp",
+          "jpg": "brussels-protest/DSC01036-0655d4ff5948-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "brussels-protest/DSC01036-36d75caf0268-2400.webp",
+          "jpg": "brussels-protest/DSC01036-36d75caf0268-2400.jpg"
+        }
+      ]
+    },
+    "DSC01040.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "brussels-protest/DSC01040-3fc4b9ca583a-600.webp",
+          "jpg": "brussels-protest/DSC01040-3fc4b9ca583a-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "brussels-protest/DSC01040-25474f06be36-1600.webp",
+          "jpg": "brussels-protest/DSC01040-25474f06be36-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "brussels-protest/DSC01040-19ec16cd5d62-2400.webp",
+          "jpg": "brussels-protest/DSC01040-19ec16cd5d62-2400.jpg"
+        }
+      ]
+    },
+    "DSC01051.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "brussels-protest/DSC01051-297a5751cd23-600.webp",
+          "jpg": "brussels-protest/DSC01051-297a5751cd23-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "brussels-protest/DSC01051-e5eb37e92480-1600.webp",
+          "jpg": "brussels-protest/DSC01051-e5eb37e92480-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "brussels-protest/DSC01051-2e83dbb79155-2400.webp",
+          "jpg": "brussels-protest/DSC01051-2e83dbb79155-2400.jpg"
+        }
+      ]
+    },
+    "DSC01076.jpg": {
+      "width": 2400,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 600,
+          "height": 400,
+          "webp": "brussels-protest/DSC01076-b737b0174b36-600.webp",
+          "jpg": "brussels-protest/DSC01076-b737b0174b36-600.jpg"
+        },
+        {
+          "width": 1600,
+          "height": 1067,
+          "webp": "brussels-protest/DSC01076-19fec3815b90-1600.webp",
+          "jpg": "brussels-protest/DSC01076-19fec3815b90-1600.jpg"
+        },
+        {
+          "width": 2400,
+          "height": 1600,
+          "webp": "brussels-protest/DSC01076-60108905cb23-2400.webp",
+          "jpg": "brussels-protest/DSC01076-60108905cb23-2400.jpg"
+        }
+      ]
+    }
+  }
+}
